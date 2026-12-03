@@ -39,26 +39,26 @@ PageBase {
     ]
 
     readonly property string asciiPicture:
-        "┌─────────────────────┐\n" +
-        "│ On a schedule       │\n" +
-        "│ weekdays 09:00      │\n" +
-        "└──────────┬──────────┘\n" +
-        "           │ event\n" +
-        "           ▼\n" +
-        "┌─────────────────────┐\n" +
-        "│ Template            │\n" +
-        "└──────────┬──────────┘\n" +
-        "           │ text\n" +
-        "           ▼\n" +
-        "┌─────────────────────┐\n" +
-        "│ Agent (Codex)       │\n" +
-        "└────┬───────────┬────┘\n" +
-        "     │ text      │ text\n" +
-        "     ▼           ▼\n" +
-        "┌──────────┐ ┌──────────────┐\n" +
-        "│ Write a  │ │ Post to      │\n" +
-        "│ page     │ │ Slack        │\n" +
-        "└──────────┘ └──────────────┘"
+        "+---------------------+\n" +
+        "| On a schedule       |\n" +
+        "| weekdays 09:00      |\n" +
+        "+----------+----------+\n" +
+        "           | event\n" +
+        "           v\n" +
+        "+---------------------+\n" +
+        "| Template            |\n" +
+        "+----------+----------+\n" +
+        "           | text\n" +
+        "           v\n" +
+        "+---------------------+\n" +
+        "| Agent (Codex)       |\n" +
+        "+----+-----------+----+\n" +
+        "     | text      | text\n" +
+        "     v           v\n" +
+        "+----------+ +--------------+\n" +
+        "| Write a  | | Post to      |\n" +
+        "| page     | | Slack        |\n" +
+        "+----------+ +--------------+"
 
     // =========================================================================
     // 1. Hero
@@ -120,7 +120,7 @@ PageBase {
 
         Text {
             width: Math.min(page.width, Theme.measure)
-            text: t`Flows are graphs of typed nodes that run on your Master Control: triggers, agents, state and effects. Wire them together, press Run, and inspect what every node did.`
+            text: t`Flows are graphs of typed nodes (triggers, agents, state and effects) that run on the MC, the server on your own machine. Wire them together, press Run, and inspect what every node did.`
             color: Theme.textMuted
             font.family: Theme.sans
             font.pixelSize: page.wide ? Theme.subtitleSize : Theme.bodySize
@@ -775,7 +775,7 @@ PageBase {
 
                 Text {
                     width: Math.min(parent.width, Theme.measure)
-                    text: t`Download HAL-C2 for desktop or terminal and run flows on your own Master Control.`
+                    text: t`Start the MC on your machine, then build and edit flows from the desktop or terminal client.`
                     color: Theme.textMuted
                     font.family: Theme.sans
                     font.pixelSize: Theme.bodySize
