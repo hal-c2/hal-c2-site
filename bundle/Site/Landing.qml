@@ -677,7 +677,7 @@ PageBase {
 
                     Text {
                         width: parent.width
-                        text: t`Install the desktop app for Linux or macOS, connect the coding agents you already pay for, and start running them side by side.`
+                        text: t`Run the MC on Linux or macOS, connect the coding agents you already pay for, and start running them side by side.`
                         color: Theme.textMuted
                         font.family: Theme.sans
                         font.pixelSize: Theme.bodySize
