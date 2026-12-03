@@ -29,3 +29,7 @@ ShellsPage 1.0 ShellsPage.qml
 PluginsPage 1.0 PluginsPage.qml
 FlowsPage 1.0 FlowsPage.qml
 DownloadPage 1.0 DownloadPage.qml
+CodeBlock 1.0 CodeBlock.qml
+ProvidersCard 1.0 ProvidersCard.qml
+ProvidersWorkflows 1.0 ProvidersWorkflows.qml
+DownloadPlatformCard 1.0 DownloadPlatformCard.qml
