@@ -19,3 +19,13 @@
   70% { opacity: 1; clip-path: inset(0 0 8% 0); filter: drop-shadow(0 2px 0 rgba(122,162,247,.35)); }
   100% { opacity: 1; clip-path: inset(0); filter: none; }
 }
+
+/* Frosted vibrancy for the Glass shell's translucent sidebar and phone sheet. */
+:root[data-ljos-shell="glass"] [data-object-name="glassSidebar"],
+:root[data-ljos-shell="glass"] [data-object-name="glassPhoneSheet"] {
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+:root[data-ljos-shell="glass"] [data-object-name="glassSpecular"] {
+  pointer-events: none;
+}
