@@ -29,3 +29,6 @@ ShellsPage 1.0 ShellsPage.qml
 PluginsPage 1.0 PluginsPage.qml
 FlowsPage 1.0 FlowsPage.qml
 DownloadPage 1.0 DownloadPage.qml
+LandingAppMock 1.0 LandingAppMock.qml
+LandingPillarCard 1.0 LandingPillarCard.qml
+LandingEssentials 1.0 LandingEssentials.qml
