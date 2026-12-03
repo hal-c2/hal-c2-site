@@ -18,7 +18,7 @@ Rectangle {
     property bool copied: false
 
     readonly property bool hasHeader: block.label.length > 0 || (block.copyable && block.code.length > 0)
-    readonly property int headerHeight: hasHeader ? 40 : 0
+    readonly property int headerHeight: hasHeader ? (Theme.narrow ? Theme.target + Theme.xs : 40) : 0
     readonly property int padX: Theme.m
     readonly property int padY: Theme.m
 
@@ -64,6 +64,7 @@ Rectangle {
             width: Math.max(0, (copyBtn.visible ? copyBtn.x - Theme.s : parent.width - block.padX) - block.padX)
             elide: Text.ElideRight
             text: block.label
+            Accessible.description: text
             color: Theme.textMuted
             font.family: Theme.mono
             font.size: Theme.captionSize
@@ -75,16 +76,18 @@ Rectangle {
             visible: block.copyable && block.code.length > 0
             x: parent.width - width - Theme.xs
             anchors.verticalCenter: parent.verticalCenter
-            height: 28
-            width: copyLabel.implicitWidth + 20
+            height: Theme.narrow ? Theme.target : 28
+            width: Math.max(Theme.narrow ? Theme.target : 0, copyLabel.implicitWidth + 20)
             radius: Theme.radiusSmall
             fill: copyArea.pressed ? Theme.surfacePressed : copyArea.containsMouse ? Theme.surfaceHover : "transparent"
-            border.width: 1
-            border.color: block.copied ? Theme.accent : Theme.divider
+            border.width: copyBtn.activeFocus ? 2 : 1
+            border.color: copyBtn.activeFocus ? Theme.focusRing : (block.copied ? Theme.accent : Theme.divider)
 
             activeFocusOnTab: true
             Accessible.role: Accessible.Button
-            Accessible.name: block.copied ? t`Copied` : t`Copy commands`
+            Accessible.name: block.copied
+                ? (block.label.length > 0 ? t`Copied ${block.label}` : t`Copied`)
+                : (block.label.length > 0 ? t`Copy ${block.label}` : t`Copy commands`)
             Accessible.onPressAction: () => block.copyText()
             Keys.onPressed: (event) => {
                 if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {

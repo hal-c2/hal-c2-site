@@ -16,6 +16,7 @@ Item {
     id: link
 
     property string label: ""
+    property string accessibleName: ""
     property string to: "/"
     readonly property string href: Nav.at(Content.base, to)
     property bool current: false
@@ -37,7 +38,7 @@ Item {
 
     activeFocusOnTab: true
     Accessible.role: Accessible.Link
-    Accessible.name: label
+    Accessible.name: accessibleName.length > 0 ? accessibleName : label
     Accessible.selected: current
     Accessible.onPressAction: () => link.follow()
     Keys.onPressed: (event) => {
@@ -45,6 +46,18 @@ Item {
             link.follow();
             event.accepted = true;
         }
+    }
+
+    Rectangle {
+        visible: link.activeFocus
+        x: -6
+        y: Math.max(0, (link.height - words.implicitHeight) / 2 - 4)
+        width: link.width + 12
+        height: Math.min(link.height, words.implicitHeight + 8)
+        radius: Theme.radiusSmall
+        fill: "transparent"
+        border.width: 2
+        border.color: Theme.focusRing
     }
 
     Text {
@@ -56,7 +69,7 @@ Item {
         font.family: Theme.sans
         font.size: link.size
         font.weight: link.current ? Font.DemiBold : Font.Normal
-        font.underline: area.containsMouse
+        font.underline: area.containsMouse || link.activeFocus
         lineHeightMode: Text.FixedHeight
         lineHeight: link.line
         wrap: Text.Wrap

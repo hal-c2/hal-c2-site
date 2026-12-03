@@ -19,6 +19,7 @@ Item {
     property int logoHeight: 30
     // Only the avatar, where a bar has no room for the word.
     property bool markOnly: false
+    property string accessibleName: ""
     readonly property string href: Nav.at(Content.base, "/")
     readonly property int wordHeight: Math.round(logoHeight * 0.52)
 
@@ -26,13 +27,25 @@ Item {
     implicitHeight: Math.max(logoHeight, Theme.target)
     activeFocusOnTab: true
     Accessible.role: Accessible.Link
-    Accessible.name: t`HAL-C2, home`
+    Accessible.name: accessibleName.length > 0 ? accessibleName : t`HAL-C2, home`
     Accessible.onPressAction: () => Nav.go(home.href)
     Keys.onPressed: (event) => {
         if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
             Nav.go(home.href);
             event.accepted = true;
         }
+    }
+
+    Rectangle {
+        visible: home.activeFocus
+        x: -4
+        y: 2
+        width: parent.width + 8
+        height: parent.height - 4
+        radius: Theme.radiusSmall
+        fill: "transparent"
+        border.width: 2
+        border.color: Theme.focusRing
     }
 
     Text {

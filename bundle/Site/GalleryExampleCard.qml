@@ -143,7 +143,7 @@ Panel {
             Rectangle {
                 id: viewBtn
                 width: Math.min(viewLabel.implicitWidth + 24, parent.width)
-                height: 36
+                height: Theme.narrow ? Theme.target : 36
                 radius: Theme.brackets ? 0 : Theme.radiusSmall
                 fill: card.codeSelected ? Theme.surfaceSelected
                     : viewMouse.containsMouse ? Theme.surfaceHover : Theme.surfaceRaised
@@ -181,7 +181,7 @@ Panel {
                 id: tryBtn
                 visible: card.example.siteShell !== ""
                 width: Math.min(tryLabel.implicitWidth + 24, parent.width)
-                height: 36
+                height: Theme.narrow ? Theme.target : 36
                 radius: Theme.brackets ? 0 : Theme.radiusSmall
                 fill: card.isLiveShell ? Theme.accent
                     : tryMouse.containsMouse ? Theme.accentHover : Theme.surfaceRaised

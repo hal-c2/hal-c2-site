@@ -45,8 +45,8 @@ Panel {
 
             Rectangle {
                 id: tile
-                width: 42
-                height: 42
+                width: card.logo.length === 0 ? Math.max(42, monogramText.implicitWidth + 12) : 42
+                height: card.logo.length === 0 ? Math.max(42, monogramText.implicitHeight + 8) : 42
                 radius: Theme.radiusSmall
                 fill: card.logo.length > 0
                     ? (card.logoTone === "light"
@@ -79,6 +79,7 @@ Panel {
 
                 // Neat mono monogram for providers without a logo file.
                 Text {
+                    id: monogramText
                     visible: card.logo.length === 0
                     anchors.centerIn: parent
                     text: card.monogram
@@ -113,7 +114,7 @@ Panel {
                     Item {
                         visible: card.badge.length > 0
                         width: badgeText.implicitWidth + 14
-                        height: 22
+                        height: Math.max(22, badgeText.implicitHeight + 6)
 
                         Rectangle {
                             anchors.fill: parent

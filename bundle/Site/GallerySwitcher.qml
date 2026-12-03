@@ -97,11 +97,11 @@ Column {
 
                 Behavior on fill {
                     enabled: !Theme.calm
-                    ColorAnimation { duration: 140 }
+                    ColorAnimation { duration: 90 }
                 }
                 Behavior on border.color {
                     enabled: !Theme.calm
-                    ColorAnimation { duration: 140 }
+                    ColorAnimation { duration: 90 }
                 }
 
                 Column {

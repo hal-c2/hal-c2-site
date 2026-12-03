@@ -50,6 +50,7 @@ Rectangle {
                 Brand {
                     route: footer.route
                     logoHeight: 32
+                    accessibleName: t`HAL-C2, home (footer)`
                 }
                 Text {
                     width: parent.width
@@ -81,10 +82,10 @@ Rectangle {
                         font.capitalization: Font.AllUppercase
                         Accessible.ignored: true
                     }
-                    NavLink { label: t`Providers`; to: "/providers/"; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
-                    NavLink { label: t`Shells`; to: "/shells/"; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
-                    NavLink { label: t`Plugins`; to: "/plugins/"; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
-                    NavLink { label: t`Flows`; to: "/flows/"; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
+                    NavLink { label: t`Providers`; accessibleName: t`Providers (footer)`; to: "/providers/"; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
+                    NavLink { label: t`Shells`; accessibleName: t`Shells (footer)`; to: "/shells/"; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
+                    NavLink { label: t`Plugins`; accessibleName: t`Plugins (footer)`; to: "/plugins/"; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
+                    NavLink { label: t`Flows`; accessibleName: t`Flows (footer)`; to: "/flows/"; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
                 }
                 Column {
                     spacing: Theme.s
@@ -98,9 +99,9 @@ Rectangle {
                         font.capitalization: Font.AllUppercase
                         Accessible.ignored: true
                     }
-                    NavLink { label: t`Download`; to: "/download/"; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
-                    NavLink { label: t`GitHub`; to: Content.github; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
-                    NavLink { label: t`Releases`; to: Content.releases; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
+                    NavLink { label: t`Download`; accessibleName: t`Download (footer)`; to: "/download/"; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
+                    NavLink { label: t`GitHub`; accessibleName: t`GitHub (footer)`; to: Content.github; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
+                    NavLink { label: t`Releases`; accessibleName: t`Releases (footer)`; to: Content.releases; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
                     NavLink { label: t`Built with Ljós`; to: "https://ljos.dev/"; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
                 }
             }

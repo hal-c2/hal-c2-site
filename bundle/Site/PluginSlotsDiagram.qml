@@ -13,7 +13,14 @@ Panel {
     property bool wide: true
     property int activeSlot: 2 // 0: sidebar.footer, 1: composer.actions, 2: statusbar
     property bool userPicked: false
-    property real pulse: 0
+    // The badge glides between slots only once it stands where it starts:
+    // before that it is put there, so it never sweeps in as the page shows.
+    property bool placed: false
+    Timer {
+        interval: 600
+        running: true
+        onTriggered: diagram.placed = true
+    }
 
     readonly property unknown slotInfo: [
         {
@@ -47,14 +54,6 @@ Panel {
         onTriggered: diagram.activeSlot = (diagram.activeSlot + 1) % 3
     }
 
-    // Subtle breathing glow on the active slot; disabled when Theme.calm.
-    SequentialAnimation on pulse {
-        running: !Theme.calm
-        loops: Animation.Infinite
-        NumberAnimation { from: 0; to: 1; duration: 1100; easing.type: Easing.InOutSine }
-        NumberAnimation { from: 1; to: 0; duration: 1100; easing.type: Easing.InOutSine }
-    }
-
     Column {
         width: diagram.innerWidth
         spacing: Theme.m
@@ -74,7 +73,7 @@ Panel {
                     readonly property bool selected: diagram.activeSlot === index
 
                     width: Math.min(pillText.implicitWidth + 22, parent.width)
-                    height: 32
+                    height: Theme.narrow ? Theme.target : 32
                     radius: Theme.brackets ? 0 : Theme.radiusSmall
                     fill: selected ? Theme.surfaceSelected
                         : pillMouse.containsMouse ? Theme.surfaceHover : Theme.surfaceRaised
@@ -241,7 +240,7 @@ Panel {
 
                     Behavior on border.color {
                         enabled: !Theme.calm
-                        ColorAnimation { duration: 180 }
+                        ColorAnimation { duration: 90 }
                     }
 
                     Text {
@@ -349,7 +348,7 @@ Panel {
 
                         Behavior on border.color {
                             enabled: !Theme.calm
-                            ColorAnimation { duration: 180 }
+                            ColorAnimation { duration: 90 }
                         }
 
                         Text {
@@ -435,7 +434,7 @@ Panel {
 
                     Behavior on border.color {
                         enabled: !Theme.calm
-                        ColorAnimation { duration: 180 }
+                        ColorAnimation { duration: 90 }
                     }
 
                     Text {
@@ -447,6 +446,8 @@ Panel {
                         font.family: Theme.mono
                         font.size: Theme.captionSize - 2
                         font.weight: statusSlot.active ? Font.DemiBold : Font.Normal
+                        // The slot's picture, not a status: the pills above say which is picked.
+                        Accessible.ignored: true
                     }
 
                     Tap {
@@ -474,18 +475,18 @@ Panel {
                         : statusBar.y - height - 6
 
                 x: targetX
-                y: targetY + (Theme.calm ? 0 : -2 * diagram.pulse)
+                y: targetY
                 width: snapTxt.implicitWidth + 16
                 height: 24
                 radius: Theme.brackets ? 0 : 12
                 fill: Theme.accent
 
                 Behavior on x {
-                    enabled: !Theme.calm
+                    enabled: !Theme.calm && diagram.placed
                     NumberAnimation { duration: 320; easing.type: Easing.OutCubic }
                 }
                 Behavior on y {
-                    enabled: !Theme.calm
+                    enabled: !Theme.calm && diagram.placed
                     NumberAnimation { duration: 320; easing.type: Easing.OutCubic }
                 }
 

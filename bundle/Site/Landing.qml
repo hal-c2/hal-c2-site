@@ -117,6 +117,7 @@ PageBase {
                 LinkButton {
                     primary: true
                     label: t`Download`
+                    accessibleName: t`Download HAL-C2`
                     href: "/download/"
                 }
                 LinkButton {
@@ -695,6 +696,7 @@ PageBase {
                     LinkButton {
                         primary: true
                         label: t`Download`
+                        accessibleName: t`Go to the download page`
                         href: "/download/"
                     }
                     LinkButton {

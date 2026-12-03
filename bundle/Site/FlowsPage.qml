@@ -575,6 +575,8 @@ PageBase {
                                 color: Theme.textMuted
                                 font.family: Theme.mono
                                 font.size: 10
+                                lineHeightMode: Text.FixedHeight
+                                lineHeight: 14
                             }
 
                             Text {
@@ -624,6 +626,8 @@ PageBase {
                                 color: Theme.textMuted
                                 font.family: Theme.mono
                                 font.size: 10
+                                lineHeightMode: Text.FixedHeight
+                                lineHeight: 14
                             }
 
                             Text {

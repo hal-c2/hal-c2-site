@@ -122,23 +122,54 @@ Item {
                 fill: Theme.divider
             }
         }
-        Text {
+        Item {
+            id: titleLink
             width: parent.width
-            format: card.href !== "" ? Text.RichText : Text.PlainText
-            text: card.href !== "" ? Nav.anchor(Nav.at(Content.base, card.href), card.title, area.containsMouse, color) : card.title
-            color: card.href !== "" ? Theme.link : Theme.onCanvasStrong
-            linkColor: color
-            font.family: Theme.sans
-            font.size: Theme.titleSize - 3
-            font.weight: Font.DemiBold
-            font.letterSpacing: -0.2
-            lineHeightMode: Text.FixedHeight
-            lineHeight: Theme.titleLine - 2
-            wrap: Text.Wrap
-            // A card stands under its section's heading.
-            readonly property int headingLevel: 3
-            Accessible.role: Accessible.Heading
-            onLinkActivated: (link) => card.followed(link)
+            implicitHeight: Math.max(titleTxt.implicitHeight, card.href !== "" ? (Theme.narrow ? Theme.target : 24) : 0)
+            height: implicitHeight
+            readonly property string href: card.href !== "" ? Nav.at(Content.base, card.href) : ""
+            activeFocusOnTab: card.href !== ""
+            Accessible.role: card.href !== "" ? Accessible.Link : Accessible.NoRole
+            Accessible.name: card.href !== "" ? card.title : ""
+            Accessible.onPressAction: () => { if (card.href !== "") card.followed(card.href); }
+            Keys.onPressed: (event) => {
+                if (card.href !== "" && (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space)) {
+                    card.followed(card.href);
+                    event.accepted = true;
+                }
+            }
+
+            Rectangle {
+                visible: titleLink.activeFocus
+                x: -4
+                y: -2
+                width: parent.width + 8
+                height: parent.height + 4
+                radius: Theme.radiusSmall
+                fill: "transparent"
+                border.width: 2
+                border.color: Theme.focusRing
+            }
+
+            Text {
+                id: titleTxt
+                y: Math.max(0, (parent.height - implicitHeight) / 2)
+                width: parent.width
+                text: card.title
+                color: card.href !== "" ? Theme.link : Theme.onCanvasStrong
+                font.family: Theme.sans
+                font.size: Theme.titleSize - 3
+                font.weight: Font.DemiBold
+                font.letterSpacing: -0.2
+                font.underline: card.href !== "" && (area.containsMouse || titleLink.activeFocus)
+                lineHeightMode: Text.FixedHeight
+                lineHeight: Theme.titleLine - 2
+                wrap: Text.Wrap
+                // A card stands under its section's heading.
+                readonly property int headingLevel: 3
+                // A heading still, inside the link when there is one.
+                Accessible.role: Accessible.Heading
+            }
         }
         Text {
             width: parent.width

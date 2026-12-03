@@ -123,6 +123,7 @@ Panel {
 
         LinkButton {
             label: t`GitHub Releases`
+            accessibleName: t`${card.platform} on GitHub Releases`
             href: Content.releases
             primary: card.featured
         }

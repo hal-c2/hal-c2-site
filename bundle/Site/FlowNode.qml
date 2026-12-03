@@ -147,6 +147,7 @@ Item {
                 font.size: 12
                 font.weight: Font.DemiBold
                 elide: Text.ElideRight
+                Accessible.description: text
             }
 
             // Completed checkmark badge (high contrast against surfaceRaised)
@@ -223,7 +224,7 @@ Item {
                     text: card.nodeData && card.nodeData.chip ? card.nodeData.chip : ""
                     color: Theme.link
                     font.family: Theme.mono
-                    font.size: 9
+                    font.size: 10
                     font.weight: Font.DemiBold
                 }
             }
@@ -237,6 +238,7 @@ Item {
                 font.family: card.nodeData && card.nodeData.type === "trigger.schedule" ? Theme.mono : Theme.sans
                 font.size: 10
                 elide: Text.ElideRight
+                Accessible.description: text
             }
         }
 
@@ -328,6 +330,7 @@ Item {
                     font.family: Theme.sans
                     font.size: 11
                     elide: Text.ElideRight
+                    Accessible.description: text
                 }
             }
         }
@@ -359,6 +362,7 @@ Item {
                 font.family: Theme.mono
                 font.size: 10
                 elide: Text.ElideRight
+                Accessible.description: text
             }
         }
     }

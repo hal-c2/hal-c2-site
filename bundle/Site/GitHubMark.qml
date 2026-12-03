@@ -22,6 +22,8 @@ Rectangle {
     implicitHeight: Theme.target
     radius: Theme.radiusSmall
     fill: area.pressed ? Theme.surfacePressed : area.containsMouse ? Theme.surfaceHover : "transparent"
+    border.width: link.activeFocus ? 2 : 0
+    border.color: Theme.focusRing
 
     activeFocusOnTab: true
     Accessible.role: Accessible.Link

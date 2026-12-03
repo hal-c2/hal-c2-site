@@ -670,6 +670,7 @@ PageBase {
                         LinkButton {
                             primary: true
                             label: t`HAL-C2 on GitHub`
+                            accessibleName: t`HAL-C2's source code on GitHub`
                             href: Content.github
                         }
                         LinkButton {

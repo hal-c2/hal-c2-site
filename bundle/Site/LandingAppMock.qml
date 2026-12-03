@@ -170,6 +170,7 @@ Item {
                     font.family: Theme.mono
                     font.size: Theme.captionSize - 1
                     elide: Text.ElideRight
+                    Accessible.description: text
                     width: Math.max(0, parent.width - titleBrand.implicitWidth - Theme.xs)
                     Layout.alignment: Align.VCenter
                 }
@@ -388,6 +389,7 @@ Item {
                                 font.weight: Font.DemiBold
                                 maximumLineCount: 1
                                 elide: Text.ElideRight
+                                Accessible.description: text
                             }
                             Row {
                                 spacing: 5
@@ -436,6 +438,7 @@ Item {
                                 font.size: Theme.captionSize
                                 maximumLineCount: 1
                                 elide: Text.ElideRight
+                                Accessible.description: text
                             }
                             Row {
                                 spacing: 5
@@ -483,6 +486,7 @@ Item {
                                 font.size: Theme.captionSize
                                 maximumLineCount: 1
                                 elide: Text.ElideRight
+                                Accessible.description: text
                             }
                             Row {
                                 spacing: 5
@@ -527,6 +531,7 @@ Item {
                                 font.size: Theme.captionSize
                                 maximumLineCount: 1
                                 elide: Text.ElideRight
+                                Accessible.description: text
                             }
                             Row {
                                 spacing: 5
@@ -565,6 +570,7 @@ Item {
                         font.size: Theme.captionSize - 2
                         maximumLineCount: 1
                         elide: Text.ElideRight
+                        Accessible.description: text
                     }
                 }
             }
@@ -609,6 +615,7 @@ Item {
                             font.weight: Font.DemiBold
                             maximumLineCount: 1
                             elide: Text.ElideRight
+                            Accessible.description: text
                         }
                         Rectangle {
                             id: handoffPill
@@ -771,6 +778,7 @@ Item {
                                             font.weight: Font.Medium
                                             maximumLineCount: 1
                                             elide: Text.ElideRight
+                                            Accessible.description: text
                                             width: Math.max(0, parent.width - codexTag.implicitWidth - 16)
                                             Layout.alignment: Align.VCenter
                                         }
@@ -828,6 +836,7 @@ Item {
                                     font.size: Theme.captionSize - 2
                                     maximumLineCount: 1
                                     elide: Text.ElideRight
+                                    Accessible.description: text
                                 }
                             }
                         }
@@ -860,6 +869,7 @@ Item {
                                     font.size: Theme.captionSize
                                     maximumLineCount: 1
                                     elide: Text.ElideRight
+                                    Accessible.description: text
                                     width: Math.min(implicitWidth, parent.width - 8)
                                     Layout.alignment: Align.VCenter
                                 }
@@ -878,18 +888,18 @@ Item {
 
                             Item {
                                 width: parent.width
-                                height: 26
+                                height: Theme.narrow ? Theme.target : 26
 
                                 // Clickable provider/model chip
                                 Rectangle {
                                     id: providerChip
                                     anchors.verticalCenter: parent.verticalCenter
-                                    width: chipRow.implicitWidth + Theme.s + 4
-                                    height: 24
-                                    radius: Theme.brackets ? 0 : 12
+                                    width: chipRow.implicitWidth + (Theme.narrow ? Theme.l : Theme.s + 4)
+                                    height: Theme.narrow ? Theme.target : 24
+                                    radius: Theme.brackets ? 0 : height / 2
                                     fill: chipArea.pressed ? Theme.surfacePressed : chipArea.containsMouse ? Theme.surfaceHover : Theme.surfaceSelected
-                                    border.color: Theme.divider
-                                    border.width: 1
+                                    border.color: providerChip.activeFocus ? Theme.focusRing : Theme.divider
+                                    border.width: providerChip.activeFocus ? 2 : 1
                                     activeFocusOnTab: true
                                     Accessible.role: Accessible.Button
                                     Accessible.name: t`Switch preview composer provider`

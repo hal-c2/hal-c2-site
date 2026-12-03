@@ -381,7 +381,7 @@ PageBase {
                             readonly property bool chosen: page.selectedExample === modelData.id
 
                             width: Math.min(tabLbl.implicitWidth + 24, page.width)
-                            height: 36
+                            height: Theme.narrow ? Theme.target : 36
                             radius: Theme.brackets ? 0 : Theme.radiusSmall
                             fill: chosen ? Theme.surfaceSelected
                                 : tabMouse.containsMouse ? Theme.surfaceHover : Theme.surface

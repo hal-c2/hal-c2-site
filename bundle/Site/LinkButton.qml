@@ -3,13 +3,14 @@ import Ljos.Ui
 import Site
 import "../nav.js" as Nav
 
-// A link drawn as a button: a call to action. Its words are a real
+// A link drawn as a button: a call to action. Its role makes it a real
 // link in the page's HTML — a crawler, a reader with no script and the
 // browser's own Tab all find it — and the whole button takes a press.
 Rectangle {
     id: button
 
     property string label: ""
+    property string accessibleName: ""
     property string href: ""
     // Filled with the accent, or a ghost: a hairline on the page's ground.
     property bool primary: false
@@ -23,10 +24,27 @@ Rectangle {
     border.color: primary || quiet ? "transparent" : Theme.border
     border.width: primary || quiet ? 0 : 1
 
-    Behavior on fill {
-        ColorAnimation {
-            duration: Theme.moveSmall
+    activeFocusOnTab: true
+    Accessible.role: Accessible.Link
+    Accessible.name: accessibleName.length > 0 ? accessibleName : label
+    Accessible.onPressAction: () => Nav.go(Nav.at(Content.base, button.href))
+    Keys.onPressed: (event) => {
+        if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
+            Nav.go(Nav.at(Content.base, button.href));
+            event.accepted = true;
         }
+    }
+
+    Rectangle {
+        visible: button.activeFocus
+        x: -3
+        y: -3
+        width: parent.width + 6
+        height: parent.height + 6
+        radius: button.radius + 3
+        fill: "transparent"
+        border.width: 2
+        border.color: Theme.focusRing
     }
 
     PointerArea {
@@ -44,15 +62,11 @@ Rectangle {
         // it; beside another button its padding is the gap between them.
         x: button.quiet && button.x === 0 ? 0 : Math.round((parent.width - width) / 2)
         anchors.verticalCenter: parent.verticalCenter
-        format: Text.RichText
-        text: Nav.anchor(Nav.at(Content.base, button.href), button.label, false, color)
+        text: button.label
         color: button.primary ? Theme.textOnAccent : button.quiet ? Theme.link : Theme.text
-        linkColor: color
         font.family: Theme.sans
         font.size: Theme.bodySize - 1
         font.weight: Font.DemiBold
-        lineHeightMode: Text.FixedHeight
-        lineHeight: Theme.bodyLine
-        onLinkActivated: (to) => Nav.go(to)
+        Accessible.ignored: true
     }
 }

@@ -430,13 +430,33 @@ Item {
                             id: addBtn
                             objectName: "flowAddBtn"
                             width: addRow.implicitWidth + 20
-                            height: 32
+                            height: Theme.narrow ? Theme.target : 32
                             radius: editor.chipRadius
                             fill: editor.addMenuOpen ? Theme.surfaceSelected : (addMouse.containsMouse ? Theme.surfaceHover : Theme.surface)
                             border.width: 1
                             border.color: editor.addMenuOpen ? Theme.accent : Theme.border
                             Accessible.role: Accessible.Button
                             Accessible.name: t`Add node`
+                            activeFocusOnTab: true
+                            Accessible.onPressAction: () => { editor.addMenuOpen = !editor.addMenuOpen; }
+                            Keys.onPressed: (event) => {
+                                if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
+                                    editor.addMenuOpen = !editor.addMenuOpen;
+                                    event.accepted = true;
+                                }
+                            }
+
+                            Rectangle {
+                                visible: addBtn.activeFocus
+                                x: -3
+                                y: -3
+                                width: parent.width + 6
+                                height: parent.height + 6
+                                radius: editor.chipRadius + 3
+                                fill: "transparent"
+                                border.width: 2
+                                border.color: Theme.focusRing
+                            }
 
                             Row {
                                 id: addRow
@@ -478,11 +498,31 @@ Item {
                             id: runBtn
                             objectName: "flowRunBtn"
                             width: runLabel.implicitWidth + 24
-                            height: 32
+                            height: Theme.narrow ? Theme.target : 32
                             radius: editor.chipRadius
                             fill: runMouse.pressed ? Theme.accentPressed : (runMouse.containsMouse ? Theme.accentHover : Theme.accent)
                             Accessible.role: Accessible.Button
                             Accessible.name: t`Run flow`
+                            activeFocusOnTab: true
+                            Accessible.onPressAction: () => { editor.startRun(); }
+                            Keys.onPressed: (event) => {
+                                if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
+                                    editor.startRun();
+                                    event.accepted = true;
+                                }
+                            }
+
+                            Rectangle {
+                                visible: runBtn.activeFocus
+                                x: -3
+                                y: -3
+                                width: parent.width + 6
+                                height: parent.height + 6
+                                radius: editor.chipRadius + 3
+                                fill: "transparent"
+                                border.width: 2
+                                border.color: Theme.focusRing
+                            }
 
                             Text {
                                 id: runLabel
@@ -511,13 +551,33 @@ Item {
                             id: resetBtn
                             objectName: "flowResetBtn"
                             width: resetLabel.implicitWidth + 20
-                            height: 32
+                            height: Theme.narrow ? Theme.target : 32
                             radius: editor.chipRadius
                             fill: resetMouse.pressed ? Theme.surfacePressed : (resetMouse.containsMouse ? Theme.surfaceHover : Theme.surface)
                             border.width: 1
                             border.color: Theme.border
                             Accessible.role: Accessible.Button
                             Accessible.name: t`Reset flow`
+                            activeFocusOnTab: true
+                            Accessible.onPressAction: () => { editor.resetFlow(); }
+                            Keys.onPressed: (event) => {
+                                if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
+                                    editor.resetFlow();
+                                    event.accepted = true;
+                                }
+                            }
+
+                            Rectangle {
+                                visible: resetBtn.activeFocus
+                                x: -3
+                                y: -3
+                                width: parent.width + 6
+                                height: parent.height + 6
+                                radius: editor.chipRadius + 3
+                                fill: "transparent"
+                                border.width: 2
+                                border.color: Theme.focusRing
+                            }
 
                             Text {
                                 id: resetLabel
@@ -558,6 +618,8 @@ Item {
                 Rectangle {
                     id: stage
                     objectName: "flowCanvas"
+                    Accessible.role: Accessible.Graphic
+                    Accessible.name: t`Flow canvas: drag a node to move it, or from a socket to wire it`
                     x: 0
                     y: 0
                     width: mainArea.stageW
@@ -746,6 +808,7 @@ Item {
                     PointerArea {
                         id: canvasMouse
                         objectName: "flowCanvasInput"
+                        Accessible.ignored: true
                         anchors.fill: parent
                         hoverEnabled: true
                         preventStealing: editor.canDrag
@@ -1179,7 +1242,7 @@ Item {
                         // Inspector header row
                         Item {
                             width: parent.width
-                            height: 20
+                            height: Theme.narrow ? Theme.target : 24
 
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
@@ -1191,20 +1254,43 @@ Item {
                                 font.letterSpacing: 1
                             }
 
-                            Text {
+                            // A button of the least size a press needs, its word at its right.
+                            Item {
+                                id: removeBtn
                                 visible: editor.selectedNode !== null && editor.nodes.length > 1
                                 anchors.right: parent.right
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: t`Remove`
-                                color: removeMouse.containsMouse ? Theme.danger : Theme.textMuted
-                                font.family: Theme.sans
-                                font.size: 11
-                                font.weight: Font.DemiBold
+                                width: Math.max(removeWord.implicitWidth + 8, Theme.narrow ? Theme.target : 24)
+                                height: Theme.narrow ? Theme.target : 24
+                                activeFocusOnTab: visible
+                                Accessible.role: Accessible.Button
+                                Accessible.name: t`Remove the selected node`
+                                Accessible.onPressAction: () => { if (editor.selectedNode) editor.removeNode(editor.selectedNode.id); }
+                                Keys.onPressed: (event) => {
+                                    if ((event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) && editor.selectedNode) {
+                                        editor.removeNode(editor.selectedNode.id);
+                                        event.accepted = true;
+                                    }
+                                }
+
+                                Text {
+                                    id: removeWord
+                                    anchors.right: parent.right
+                                    anchors.rightMargin: 4
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    text: t`Remove`
+                                    color: removeMouse.containsMouse ? Theme.danger : Theme.textMuted
+                                    font.family: Theme.sans
+                                    font.size: 11
+                                    font.weight: Font.DemiBold
+                                    font.underline: removeMouse.containsMouse || removeBtn.activeFocus
+                                    Accessible.ignored: true
+                                }
 
                                 PointerArea {
                                     id: removeMouse
                                     anchors.fill: parent
-                                    anchors.margins: -4
+                                    Accessible.ignored: true
                                     hoverEnabled: true
                                     cursorShape: Cursor.PointingHand
                                     onClicked: {
@@ -1490,6 +1576,7 @@ Item {
                 Text {
                     id: statusText
                     objectName: "flowStatus"
+                    Accessible.role: Accessible.StatusBar
                     x: 14
                     y: 8
                     width: parent.width - 28

@@ -53,38 +53,87 @@ should be none.
 
 ## Writing QML for this site
 
+The site is written in Ljós's own API (`ljos migrate` moved it off
+QtQuick): `import Ljos.Ui` (with `Ljos.Layout`, `Ljos.Core` for
+`` t`…` ``, `Ljos.Controls` where needed), a `Rectangle`'s colour is
+`fill`, a `Text` has `format`, `wrap` and `font.size`, presses go to a
+`PointerArea` (or `Tap`/`Hover`), and enums are `Key`, `Align`,
+`Cursor`, `MouseButton`. `ljos migrate --write bundle` brings older QML
+across.
+
 - **Colours, sizes, fonts come from `Theme`**, never literals: the page
   must look right in all four looks and both schemes, and it changes look
   live when the reader switches shell. Use `Theme.canvas`, `surface`,
   `surfaceRaised`, `border`, `divider`, `text`, `textMuted`, `accent`
   (blue), `accent2` (HAL amber in the HAL look), `accent3` (magenta in
-  the HAL look), `glow`, `washStart`/`washEnd`, `codeBg`/`codeFg`; type
-  steps `Theme.heroSize`…`captionSize` with their `…Line`; spacing
-  `xxs 4, xs 8, s 12, m 16, l 24, xl 32, xxl 48, xxxl 64`; radii
-  `radiusSmall/radius/radiusLarge`; fonts `Theme.display/sans/mono`.
-  `Theme.brackets` is true in Terminal (square corner brackets, flat).
+  the HAL look), `glow`, `washStart`/`washEnd`, `codeBg`/`codeFg`,
+  `focusRing`; type steps `Theme.heroSize`…`captionSize` with their
+  `…Line`; spacing `xxs 4, xs 8, s 12, m 16, l 24, xl 32, xxl 48,
+  xxxl 64`; radii `radiusSmall/radius/radiusLarge`; fonts
+  `Theme.display/sans/mono`. `Theme.brackets` is true in Terminal (square
+  corner brackets, flat). Text stays at 10 px or more and at 4.5:1
+  against what it stands on, in every look and scheme.
 - **A page is a `PageBase`** (a `Column`) with `wide`, `room`, `inset`
   and `scroller`. Lay it out for both `wide` (≥1000 px) and narrow (390 px
-  phone). Text wraps (`wrapMode: Text.WordWrap`, a `width`).
+  phone). Text wraps (`wrap: Text.WordWrap`, a `width`). Elided text
+  carries its whole in `Accessible.description`.
 - **Below-the-fold sections go in `Rise { }`** so they ease in once.
 - **A page reaches the site through `SiteState.site`**: `.router.go("/flows/")`,
   `.preferences.setShell("glass")` (`hal`, `terminal`, `glass`, `dashboard`),
   `.preferences.shell` (the one shown). It is null while a page is made
   alone, so guard it.
 - **Words are translatable**: `t\`Like this\``.
-- **Links**: `LinkButton { label; href; primary }` for calls to action;
-  in-site routes are written as `"/shells/"`.
+- **Links**: `LinkButton { label; href; primary }` for calls to action,
+  `NavLink { label; to }` for words; in-site routes are written as
+  `"/shells/"`. Each is an item with `Accessible.role: Accessible.Link`
+  and a `href` property, which the page writes as a real `<a href>`.
+  Two links in one window that read the same get an `accessibleName`
+  of their own (the footer's are "… (footer)").
+- **Everything a press reaches takes the keyboard too**:
+  `activeFocusOnTab: true`, `Accessible.role`/`name`,
+  `Accessible.onPressAction`, and `Keys.onPressed` for Return, Enter and
+  Space. It draws a 2 px `Theme.focusRing` while it has `activeFocus`.
+  It is at least 24×24, and 44×44 on a phone (`Theme.narrow ?
+  Theme.target : …`).
+- **Motion**: a colour change that runs on a theme switch or on focus
+  takes at most 100 ms; nothing slides in after the page is shown (start
+  a `Behavior` once the item stands where it starts). Respect reduced
+  motion: `Theme.calm` (animations off or fade-only).
 - **Code excerpts**: put the real file in `excerpts/` (e.g.
   `excerpts/glass-shell.qml`), then in QML `import "excerpts.js" as Excerpts`
   and show `Excerpts.glassShell.html` in a
-  `Text { textFormat: Text.RichText; font.family: Theme.mono; font.pixelSize: Theme.codeSize; lineHeight: Theme.codeLine; lineHeightMode: Text.FixedHeight; color: Theme.codeFg }`
+  `Text { format: Text.RichText; font.family: Theme.mono; font.size: Theme.codeSize; lineHeight: Theme.codeLine; lineHeightMode: Text.FixedHeight; color: Theme.codeFg }`
   on a `Theme.codeBg` panel. `.lines` and `.lang` are there too.
 - **Never write a QML file's name whole inside a JS string** (`"X.qml"`):
   the web compiler turns it into an import. Lazy modules are listed in
   `Site/later.js` / `Shells/later.js`.
 - **Keep the first load small**: no large images; heavy interactive parts
   go in their own QML file.
-- Respect reduced motion: `Theme.calm` (animations off or fade-only).
+
+### Auditing
+
+`ljos audit` (from ljos-ui) checks a scene for accessibility, contrast,
+layout and motion. It takes the audited file's folder as the project, so
+audit a page through a wrapper at `bundle/`'s root, one per page and
+size, and delete the wrappers afterwards (they are not part of the site):
+
+```sh
+printf 'import Ljos.Ui\n\nMain { route: "/flows/"; width: 1440; height: 900 }\n' > bundle/Audit_flows.qml
+printf 'import Ljos.Ui\n\nMain { route: "/flows/"; width: 390; height: 844 }\n' > bundle/AuditPhone_flows.qml
+ljos audit bundle/Audit_flows.qml --matrix full --size 1440x900
+ljos audit bundle/AuditPhone_flows.qml --matrix current --size 390x844 --touch
+rm bundle/Audit_*.qml bundle/AuditPhone_*.qml
+```
+
+What it still reports, on purpose:
+
+- `layout-offscreen` for "Skip to content", which stands above the
+  window until Tab reaches it (hiding it by opacity instead fails
+  `a11y-hidden-exposed`).
+- `content-raw-identifier` for `~/.config/hal-c2/shell/`, a path the
+  reader is meant to type.
+- `text-raw-markup` on rich text, an audit bug: it looks for
+  `textFormat`, which Ljós calls `format`.
 
 ## Deploy
 
