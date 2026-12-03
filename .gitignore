@@ -1,0 +1,5 @@
+dist/
+node_modules/
+# Written by scripts/build.mjs each build.
+bundle/ljos-site.json
+bundle/Site/excerpts.js

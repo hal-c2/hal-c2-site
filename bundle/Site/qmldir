@@ -1,0 +1,30 @@
+module Site
+singleton Theme 1.0 Theme.qml
+singleton Content 1.0 Content.qml
+singleton Viewing 1.0 Viewing.qml
+# block Router 1.0 Router.qml Site "Where the reader is on the site and how they move: route, pages, sections, go"
+Router 1.0 Router.qml
+# block Preferences 1.0 Preferences.qml Site "What the reader chose: colour scheme, reduced motion and the shell"
+Preferences 1.0 Preferences.qml
+PageView 1.0 PageView.qml
+Brand 1.0 Brand.qml
+NavLink 1.0 NavLink.qml
+IconButton 1.0 IconButton.qml
+ThemeToggle 1.0 ThemeToggle.qml
+MotionToggle 1.0 MotionToggle.qml
+MenuButton 1.0 MenuButton.qml
+GitHubMark 1.0 GitHubMark.qml
+ShellSwitcher 1.0 ShellSwitcher.qml
+LinkButton 1.0 LinkButton.qml
+FeatureCard 1.0 FeatureCard.qml
+Footer 1.0 Footer.qml
+Heading 1.0 Heading.qml
+Panel 1.0 Panel.qml
+Rise 1.0 Rise.qml
+PageBase 1.0 PageBase.qml
+Landing 1.0 Landing.qml
+ProvidersPage 1.0 ProvidersPage.qml
+ShellsPage 1.0 ShellsPage.qml
+PluginsPage 1.0 PluginsPage.qml
+FlowsPage 1.0 FlowsPage.qml
+DownloadPage 1.0 DownloadPage.qml

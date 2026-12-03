@@ -1,0 +1,21 @@
+/* What a shell does beyond its colours. It comes with the other looks'
+   colours (scripts/build.mjs `looksSheet`), in the stylesheet a page
+   asks for only once a reader keeps or shows a shell other than HAL's
+   own (shells.js `dress`); a swap waits for it. */
+
+/* Into Terminal the swap is a scan: the next shell is drawn in from the
+   top like a terminal repainting, a faint phosphor line riding its
+   edge, in under a third of a second. Gentle on purpose: no tearing,
+   no sideways jumps. With reduced motion (the site's own choice,
+   `data-ljos-motion`, over the browser's) it only fades. */
+:root[data-ljos-swap="glitch"]::view-transition-old(root) { animation: ljos-fade-out 120ms linear both; }
+:root[data-ljos-swap="glitch"]::view-transition-new(root) { animation: hal-scan-in 300ms cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-ljos-shell="terminal"][data-ljos-shell-shown]:not([data-ljos-motion="reduce"]) #app { animation: hal-scan-in 300ms cubic-bezier(.2,.7,.2,1) both; }
+}
+:root[data-ljos-shell="terminal"][data-ljos-shell-shown][data-ljos-motion="no-preference"] #app { animation: hal-scan-in 300ms cubic-bezier(.2,.7,.2,1) both; }
+@keyframes hal-scan-in {
+  0% { opacity: .2; clip-path: inset(0 0 100% 0); filter: drop-shadow(0 2px 0 rgba(122,162,247,.55)); }
+  70% { opacity: 1; clip-path: inset(0 0 8% 0); filter: drop-shadow(0 2px 0 rgba(122,162,247,.35)); }
+  100% { opacity: 1; clip-path: inset(0); filter: none; }
+}
