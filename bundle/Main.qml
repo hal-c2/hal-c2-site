@@ -127,6 +127,7 @@ Rectangle {
     }
 
     Component.onCompleted: {
+        SiteState.site = main;
         Theme.narrow = !sitePreferences.wide;
         siteRouter.start();
         Frames.whenHydrated((ms) => {

@@ -58,6 +58,10 @@ should be none.
   and `scroller`. Lay it out for both `wide` (≥1000 px) and narrow (390 px
   phone). Text wraps (`wrapMode: Text.WordWrap`, a `width`).
 - **Below-the-fold sections go in `Rise { }`** so they ease in once.
+- **A page reaches the site through `SiteState.site`**: `.router.go("/flows/")`,
+  `.preferences.setShell("glass")` (`hal`, `terminal`, `glass`, `dashboard`),
+  `.preferences.shell` (the one shown). It is null while a page is made
+  alone, so guard it.
 - **Words are translatable**: `t\`Like this\``.
 - **Links**: `LinkButton { label; href; primary }` for calls to action;
   in-site routes are written as `"/shells/"`.

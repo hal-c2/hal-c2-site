@@ -2,6 +2,7 @@ module Site
 singleton Theme 1.0 Theme.qml
 singleton Content 1.0 Content.qml
 singleton Viewing 1.0 Viewing.qml
+singleton SiteState 1.0 SiteState.qml
 # block Router 1.0 Router.qml Site "Where the reader is on the site and how they move: route, pages, sections, go"
 Router 1.0 Router.qml
 # block Preferences 1.0 Preferences.qml Site "What the reader chose: colour scheme, reduced motion and the shell"
