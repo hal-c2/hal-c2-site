@@ -1,9 +1,9 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
 import Site
 import "../nav.js" as Nav
+import "kinds.ts" as K
 
 // A live, QML-drawn miniature of HAL-C2's desktop window: a thread
 // sidebar with provider tags and status dots, a conversation pane where
@@ -29,12 +29,12 @@ Item {
     property int step: 2
     property int composerIndex: 0
 
-    readonly property unknown composerProviders: [
+    readonly property list<K.Composer> composerProviders: [
         { name: t`Claude Code`, dot: Theme.accent2 },
         { name: t`Codex`, dot: Theme.accent },
         { name: t`Antigravity`, dot: Theme.accent3 }
     ]
-    readonly property unknown activeComposer: composerProviders[composerIndex]
+    readonly property K.Composer activeComposer: composerProviders[composerIndex] ?? K.noComposer
 
     implicitHeight: wash.height
     height: implicitHeight

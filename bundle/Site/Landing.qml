@@ -1,9 +1,10 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
 import Site
 import "../nav.js" as Nav
+import "../site.ts" as S
+import "kinds.ts" as K
 
 // The front page (`/`): hero with a live QML-drawn miniature of HAL-C2,
 // provider strip, four pillars, interactive "This page is a shell too."
@@ -16,22 +17,22 @@ PageBase {
     readonly property int heroWordsWidth: heroBeside ? Math.round((page.width - heroGap) * 0.43) : page.width
     readonly property int heroMockWidth: heroBeside ? page.width - heroWordsWidth - heroGap : page.width
 
-    readonly property string activeShell: SiteState.site ? SiteState.site.preferences.shell : Theme.lookName
-    readonly property unknown shellChoices: [
+    readonly property string activeShell: S.given(SiteState.site) ? SiteState.site.preferences.shell : Theme.lookName
+    readonly property list<S.ShellChoice> shellChoices: [
         { name: "hal", label: t`HAL-C2`, about: t`Calm, roomy, in HAL-C2's own colours.` },
         { name: "terminal", label: t`Terminal`, about: t`Tokyo Night, monospace type, and crisp square frames.` },
         { name: "glass", label: t`Glass`, about: t`Graphite surfaces with a translucent, cool palette.` },
         { name: "dashboard", label: t`Dashboard`, about: t`Warm Rosé surfaces shaped for status and widgets.` }
     ]
-    readonly property unknown activeShellMeta: {
-        for (var i = 0; i < shellChoices.length; ++i) {
-            if (shellChoices[i].name === activeShell)
-                return shellChoices[i];
+    readonly property S.ShellChoice activeShellMeta: {
+        for (const choice of shellChoices) {
+            if (choice.name === activeShell)
+                return choice;
         }
-        return shellChoices[0];
+        return shellChoices[0] ?? { name: "", label: "", about: "" };
     }
 
-    readonly property unknown providers: [
+    readonly property list<K.Logo> providers: [
         { name: t`Claude Code`, icon: "/harnesses/claude-ai-icon.svg", w: 18, h: 18 },
         { name: t`Codex`, icon: "/harnesses/openai_dark.svg", w: 18, h: 18 },
         { name: t`Cursor`, icon: "/harnesses/cursor_light.svg", w: 16, h: 18 },
@@ -191,7 +192,7 @@ PageBase {
                         model: page.providers
 
                         Rectangle {
-                            required property unknown modelData
+                            required property K.Logo modelData
                             width: Math.min(page.width, provRow.implicitWidth + Theme.m + 4)
                             height: 40
                             radius: Theme.brackets ? 0 : Theme.radius
@@ -482,7 +483,8 @@ PageBase {
                             model: page.shellChoices
 
                             Rectangle {
-                                required property unknown modelData
+                                id: choiceBtn
+                                required property S.ShellChoice modelData
                                 readonly property bool current: page.activeShell === modelData.name
 
                                 width: btnRow.implicitWidth + Theme.l + 4
@@ -504,12 +506,12 @@ PageBase {
                                 Accessible.checkable: true
                                 Accessible.checked: current
                                 Accessible.onPressAction: () => {
-                                    if (SiteState.site)
+                                    if (S.given(SiteState.site))
                                         SiteState.site.preferences.setShell(modelData.name);
                                 }
                                 Keys.onPressed: (event) => {
                                     if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
-                                        if (SiteState.site)
+                                        if (S.given(SiteState.site))
                                             SiteState.site.preferences.setShell(modelData.name);
                                         event.accepted = true;
                                     }
@@ -521,7 +523,7 @@ PageBase {
                                     spacing: Theme.xs
 
                                     Rectangle {
-                                        visible: parent.parent.current
+                                        visible: choiceBtn.current
                                         width: 6
                                         height: 6
                                         radius: Theme.brackets ? 0 : 3
@@ -531,10 +533,10 @@ PageBase {
                                     }
                                     Text {
                                         text: modelData.label
-                                        color: parent.parent.current ? Theme.textOnAccent : Theme.text
+                                        color: choiceBtn.current ? Theme.textOnAccent : Theme.text
                                         font.family: Theme.sans
                                         font.size: Theme.captionSize + 1
-                                        font.weight: parent.parent.current ? Font.DemiBold : Font.Medium
+                                        font.weight: choiceBtn.current ? Font.DemiBold : Font.Medium
                                         Layout.alignment: Align.VCenter
                                     }
                                 }
@@ -546,7 +548,7 @@ PageBase {
                                     cursorShape: Cursor.PointingHand
                                     Accessible.ignored: true
                                     onClicked: {
-                                        if (SiteState.site)
+                                        if (S.given(SiteState.site))
                                             SiteState.site.preferences.setShell(modelData.name);
                                     }
                                 }

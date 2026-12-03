@@ -1,9 +1,9 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
 import Ljos.Blocks
 import Site
+import "../site.ts" as S
 
 // Glass shell: "Graphite glass" in the shape of a Mac app. A rounded
 // floating window rests on a soft atmospheric backdrop wash with a
@@ -16,13 +16,13 @@ Rectangle {
     id: shell
     objectName: "glassShell"
 
-    property unknown site: null
-    readonly property unknown router: site ? site.router : null
-    readonly property bool wide: site ? site.preferences.wide : width >= 1000
-    readonly property bool calm: site ? site.preferences.calm : false
-    readonly property bool menuOpen: site ? site.menuOpen && !wide : false
-    readonly property string route: router ? router.route : "/"
-    readonly property string routeTitle: router ? router.nameOf(route) : ""
+    property S.Site site
+    readonly property S.MaybeRouter router: S.given(site) ? site.router : undefined
+    readonly property bool wide: S.given(site) ? site.preferences.wide : width >= 1000
+    readonly property bool calm: S.given(site) ? site.preferences.calm : false
+    readonly property bool menuOpen: S.given(site) ? site.menuOpen && !wide : false
+    readonly property string route: router !== undefined && S.given(router) ? router.route : "/"
+    readonly property string routeTitle: router !== undefined && S.given(router) ? router.nameOf(route) : ""
     readonly property int pageWidest: 1040
 
     property bool sidebarOpen: true
@@ -34,18 +34,18 @@ Rectangle {
     readonly property int sidebarWidth: wide && sidebarOpen ? 236 : 0
 
     function restoreState() {
-        if (!site || restored)
+        if (!S.given(site) || restored)
             return;
-        var saved = site.kept(objectName);
-        if (saved && typeof saved.sidebarOpen === "boolean")
-            sidebarOpen = saved.sidebarOpen;
+        const saved = S.sidebarOpenIn(site.kept(objectName));
+        if (saved !== undefined)
+            sidebarOpen = saved;
         restored = true;
     }
 
     onSiteChanged: restoreState()
     Component.onCompleted: restoreState()
     onSidebarOpenChanged: {
-        if (site && restored)
+        if (S.given(site) && restored)
             site.keep(objectName, { sidebarOpen: sidebarOpen });
     }
     onMenuOpenChanged: {
@@ -53,44 +53,18 @@ Rectangle {
             shell.forceActiveFocus();
     }
     Keys.onEscapePressed: {
-        if (shell.menuOpen && shell.site)
-            shell.site.menuOpen = false;
+        if (shell.menuOpen && S.given(shell.site))
+            shell.site.closeMenu();
     }
 
     // Colours and type drawn solely from site.theme.
-    Object {
-        id: look
-        readonly property bool dark: shell.site ? shell.site.theme.dark : true
-        readonly property color canvas: shell.site ? shell.site.theme.canvas : "transparent"
-        readonly property color surface: shell.site ? shell.site.theme.surface : "transparent"
-        readonly property color surfaceRaised: shell.site ? shell.site.theme.surfaceRaised : "transparent"
-        readonly property color surfaceHover: shell.site ? shell.site.theme.surfaceHover : "transparent"
-        readonly property color surfacePressed: shell.site ? shell.site.theme.surfacePressed : "transparent"
-        readonly property color surfaceSelected: shell.site ? shell.site.theme.surfaceSelected : "transparent"
-        readonly property color border: shell.site ? shell.site.theme.border : "transparent"
-        readonly property color divider: shell.site ? shell.site.theme.divider : "transparent"
-        readonly property color focusRing: shell.site ? shell.site.theme.focusRing : "transparent"
-        readonly property color accent: shell.site ? shell.site.theme.accent : "transparent"
-        readonly property color text: shell.site ? shell.site.theme.text : "transparent"
-        readonly property color textMuted: shell.site ? shell.site.theme.textMuted : "transparent"
-        readonly property color danger: shell.site ? shell.site.theme.danger : "transparent"
-        readonly property color accent2: shell.site ? shell.site.theme.accent2 : "transparent"
-        readonly property color accent3: shell.site ? shell.site.theme.accent3 : "transparent"
-        readonly property color glow: shell.site ? shell.site.theme.glow : "transparent"
-        readonly property color washStart: shell.site ? shell.site.theme.washStart : "transparent"
-        readonly property color washEnd: shell.site ? shell.site.theme.washEnd : "transparent"
-        readonly property color stage: shell.site ? shell.site.theme.stage : "transparent"
-        readonly property color stageEdge: shell.site ? shell.site.theme.stageEdge : "transparent"
-        readonly property color stageShadow: shell.site ? shell.site.theme.stageShadow : "transparent"
-        readonly property color onCanvasStrong: shell.site ? shell.site.theme.onCanvasStrong : "transparent"
-        readonly property color scrim: shell.site ? shell.site.theme.scrim : "transparent"
-        readonly property string sans: shell.site ? shell.site.theme.sans : "sans-serif"
-        readonly property string mono: shell.site ? shell.site.theme.mono : "monospace"
-    }
+    readonly property S.Theme look: S.themeOf(site)
 
     // Reusable decorative macOS traffic lights tinted strictly from site.theme.
     component TrafficLights: Row {
         id: lights
+        // The shell's colours: an inline component is not in its scope.
+        property S.Theme look: S.noTheme
         readonly property color rim: Color.of(look.onCanvasStrong).alpha(look.dark ? 0.14 : 0.12)
         spacing: 8
         Accessible.ignored: true
@@ -124,6 +98,8 @@ Rectangle {
     // Subtle macOS toolbar icon button (sidebar toggle / sheet close).
     component GlassButton: Rectangle {
         id: btn
+        // The shell's colours: an inline component is not in its scope.
+        property S.Theme look: S.noTheme
         property string iconName: ""
         property string label: ""
         signal pressed
@@ -162,8 +138,8 @@ Rectangle {
         }
     }
 
-    width: parent ? parent.width : 1440
-    height: parent ? parent.height : 900
+    width: parent !== null ? parent.width : 1440
+    height: parent !== null ? parent.height : 900
     fill: shell.wide ? look.stage : look.canvas
     clip: true
 
@@ -294,11 +270,13 @@ Rectangle {
                 height: shell.toolbarHeight
 
                 TrafficLights {
+                    look: shell.look
                     x: 16
                     anchors.verticalCenter: parent.verticalCenter
                 }
 
                 GlassButton {
+                    look: shell.look
                     x: parent.width - width - 10
                     anchors.verticalCenter: parent.verticalCenter
                     iconName: "sidebar"
@@ -403,8 +381,8 @@ Rectangle {
                 z: 3
                 width: parent.width
                 height: shell.toolbarHeight
-                topLeftRadius: parent.topLeftRadius
-                topRightRadius: parent.topRightRadius
+                topLeftRadius: contentPane.topLeftRadius
+                topRightRadius: contentPane.topRightRadius
                 fill: look.canvas
                 Accessible.role: Accessible.Section
                 Accessible.name: "HAL-C2"
@@ -437,10 +415,12 @@ Rectangle {
 
                     // Desktop (sidebar collapsed): traffic lights, expand button, brand.
                     TrafficLights {
+                        look: shell.look
                         visible: shell.wide && !shell.sidebarOpen
                         Layout.alignment: Align.VCenter
                     }
                     GlassButton {
+                        look: shell.look
                         visible: shell.wide && !shell.sidebarOpen
                         Layout.alignment: Align.VCenter
                         iconName: "sidebar"
@@ -562,7 +542,7 @@ Rectangle {
         PointerArea {
             anchors.fill: parent
             Accessible.ignored: true
-            onClicked: if (shell.site) shell.site.menuOpen = false
+            onClicked: if (S.given(shell.site)) shell.site.closeMenu()
         }
     }
 
@@ -611,11 +591,12 @@ Rectangle {
                         }
 
                         GlassButton {
+                            look: shell.look
                             x: parent.width - width - 10
                             anchors.verticalCenter: parent.verticalCenter
                             iconName: "close"
                             label: t`Close menu`
-                            onPressed: if (shell.site) shell.site.menuOpen = false
+                            onPressed: if (S.given(shell.site)) shell.site.closeMenu()
                         }
 
                         Rectangle {

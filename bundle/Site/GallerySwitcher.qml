@@ -1,9 +1,11 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
 import Site
 import "../tokens.js" as Tokens
+import "../looks.ts" as Looks
+import "../site.ts" as S
+import "kinds.ts" as K
 
 // "You're looking at one." — Four interactive shell tiles (HAL-C2, Terminal,
 // Glass, Dashboard), each previewing its layout in its own tokens.js look
@@ -13,13 +15,12 @@ Column {
 
     property bool wide: true
 
-    readonly property string currentShell: SiteState.site && SiteState.site.preferences
-        ? SiteState.site.preferences.shell : "hal"
+    readonly property string currentShell: S.given(SiteState.site) ? SiteState.site.preferences.shell : "hal"
     readonly property int columns: wide ? 4 : 2
     readonly property int gap: wide ? Theme.m : Theme.s
     readonly property real tileWidth: Math.floor((width - (columns - 1) * gap) / columns)
 
-    readonly property unknown items: [
+    readonly property list<K.ShellTile> items: [
         {
             name: "hal",
             label: t`HAL-C2`,
@@ -42,22 +43,25 @@ Column {
         }
     ]
 
-    function pick(name) {
-        if (SiteState.site && SiteState.site.preferences)
+    function pick(name: string): void {
+        if (S.given(SiteState.site))
             SiteState.site.preferences.setShell(name);
     }
 
-    function paletteFor(name) {
-        var look = Tokens.looks[name] || Tokens.looks.hal;
+    function lookFor(name: string): Looks.Look {
+        return Tokens.looks[name] ?? Tokens.looks.hal ?? Theme.look;
+    }
+
+    function paletteFor(name: string): Looks.Tone {
+        const look = lookFor(name);
         return Theme.dark ? look.dark : look.light;
     }
 
-    function radiusFor(name) {
-        var look = Tokens.looks[name] || Tokens.looks.hal;
-        return look.shape ? look.shape.radius : 8;
+    function radiusFor(name: string): number {
+        return lookFor(name).shape.radius;
     }
 
-    width: parent ? parent.width : 800
+    width: parent !== null ? parent.width : 800
     spacing: Theme.m
 
     Flow {
@@ -72,9 +76,9 @@ Column {
 
             Rectangle {
                 id: tile
-                required property unknown modelData
+                required property K.ShellTile modelData
                 readonly property bool selected: switcher.currentShell === modelData.name
-                readonly property unknown pal: switcher.paletteFor(modelData.name)
+                readonly property Looks.Tone pal: switcher.paletteFor(modelData.name)
                 readonly property int r: switcher.radiusFor(modelData.name)
 
                 width: switcher.tileWidth

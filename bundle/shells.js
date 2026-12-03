@@ -100,12 +100,12 @@ function alive(root) {
 // gives way to the new one's, which the page's styles move (assets/
 // head.html: `kind` "rich", a rise and a scale; "glitch", Terminal's
 // scanline flicker; "calm", for reduced motion, a crossfade).
-// The transition is let go when `arrived` says the new shell is in,
+// The transition is let go when `arrive()` says the new shell is in,
 // and in any case after a second, so a shell that never comes does not
 // hold the page still; at once if `change()` answers false, having
 // changed nothing. Answers false where there are none, for the shell
 // to fade itself in instead.
-function swap(change, kind, arrived) {
+function swap(change, kind) {
     var document = globalThis.document;
     var root = document && document.documentElement;
     if (!root || typeof document.startViewTransition !== "function") {
@@ -118,7 +118,9 @@ function swap(change, kind, arrived) {
             return undefined;
         return new Promise(function (done) {
             var waited = globalThis.setTimeout(done, 1000);
-            arrived(function () {
+            // A swap still waiting is let go first: the later one stands.
+            arrive();
+            waiting = function () {
                 var go = function () {
                     globalThis.clearTimeout(waited);
                     done();
@@ -127,7 +129,7 @@ function swap(change, kind, arrived) {
                     dressed.then(go);
                 else
                     go();
-            });
+            };
         });
     });
     transition.finished.then(function () {
@@ -136,6 +138,17 @@ function swap(change, kind, arrived) {
         delete root.dataset.ljosSwap;
     });
     return true;
+}
+
+// The swap waiting for its shell to come, if one is.
+var waiting = null;
+// The next shell is in (or a swap gives way): the swap waiting for it is
+// let go, and the browser shows the page again.
+function arrive() {
+    var release = waiting;
+    waiting = null;
+    if (release)
+        release();
 }
 
 // Shown once the kept shell is in: the page the head script held back

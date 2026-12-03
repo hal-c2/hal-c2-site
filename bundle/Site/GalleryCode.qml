@@ -1,4 +1,3 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Site
@@ -18,7 +17,7 @@ Rectangle {
     readonly property int padY: compact ? Theme.s : Theme.m
     readonly property int headerHeight: filePath !== "" || lang !== "" ? 38 : 0
 
-    width: parent ? parent.width : 400
+    width: parent !== null ? parent.width : 400
     height: headerHeight + codeScroll.height + 2
     radius: Theme.brackets ? 0 : Theme.radius
     fill: Theme.codeBg
@@ -124,23 +123,24 @@ Rectangle {
     Repeater {
         model: Theme.brackets ? 4 : 0
         Item {
+            id: corner
             required property int index
-            readonly property bool right: index === 1 || index === 3
-            readonly property bool bottom: index >= 2
-            x: right ? panel.width - 8 : 0
-            y: bottom ? panel.height - 8 : 0
+            readonly property bool atRight: index === 1 || index === 3
+            readonly property bool atBottom: index >= 2
+            x: atRight ? panel.width - 8 : 0
+            y: atBottom ? panel.height - 8 : 0
             width: 8
             height: 8
 
             Rectangle {
                 x: 0
-                y: bottom ? 7 : 0
+                y: corner.atBottom ? 7 : 0
                 width: 8
                 height: 1
                 fill: Theme.accent
             }
             Rectangle {
-                x: right ? 7 : 0
+                x: corner.atRight ? 7 : 0
                 y: 0
                 width: 1
                 height: 8

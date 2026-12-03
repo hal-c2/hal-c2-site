@@ -1,10 +1,10 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
 import Site
-import "excerpts.js" as Excerpts
+import "excerpts.ts" as Excerpts
 import "../nav.js" as Nav
+import "kinds.ts" as K
 
 // /plugins/ — "Plugins all the way down"
 PageBase {
@@ -14,10 +14,10 @@ PageBase {
     readonly property real halfWidth: wide ? Math.floor((page.width - twoColGap) / 2) : page.width
     readonly property real thirdWidth: wide ? Math.floor((page.width - 2 * Theme.m) / 3) : page.width
 
-    readonly property unknown uiSlots: ["sidebar.footer", "composer.actions", "statusbar", "pages"]
-    readonly property unknown mcFolders: ["plugin.json", "mc/ (Elixir)", "ui/ (QML)", "assets/"]
+    readonly property list<string> uiSlots: ["sidebar.footer", "composer.actions", "statusbar", "pages"]
+    readonly property list<string> mcFolders: ["plugin.json", "mc/ (Elixir)", "ui/ (QML)", "assets/"]
 
-    readonly property unknown capabilities: [
+    readonly property list<K.Capability> capabilities: [
         {
             mark: "01",
             title: t`Pages`,
@@ -62,12 +62,12 @@ PageBase {
         }
     ]
 
-    readonly property unknown pluginKinds: [
+    readonly property list<string> pluginKinds: [
         "providerAdapter", "mcpToolPack", "gitHost",
         "notificationChannel", "textGeneration", "extension"
     ]
 
-    readonly property unknown trustPoints: [
+    readonly property list<K.Point> trustPoints: [
         {
             mark: "01",
             title: t`Explicit permissions, with reasons`,
@@ -90,7 +90,7 @@ PageBase {
         }
     ]
 
-    readonly property unknown bundledPlugins: [
+    readonly property list<K.Bundled> bundledPlugins: [
         {
             name: t`Code Review`,
             uses: t`pull requests · agent tools`,
@@ -466,7 +466,7 @@ PageBase {
                     model: page.capabilities
 
                     FeatureCard {
-                        required property unknown modelData
+                        required property K.Capability modelData
                         width: page.thirdWidth
                         mark: modelData.mark
                         title: modelData.title
@@ -569,7 +569,7 @@ PageBase {
                     model: page.trustPoints
 
                     Panel {
-                        required property unknown modelData
+                        required property K.Point modelData
                         width: page.halfWidth
                         padding: Theme.m
                         raised: true
@@ -668,7 +668,7 @@ PageBase {
                     model: page.bundledPlugins
 
                     Panel {
-                        required property unknown modelData
+                        required property K.Bundled modelData
                         width: page.halfWidth
                         padding: Theme.m
 

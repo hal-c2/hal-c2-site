@@ -1,9 +1,9 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
 import HalC2.Bricks
 import HalC2.Shell as Hal
+import "../HalC2/Shell/flows.ts" as Flows
 
 // HAL-C2's own node editor and inspector (bundle/HalC2/Bricks, copied from
 // HAL-C2 unchanged), running in the page against a stand-in of the flows
@@ -13,10 +13,11 @@ import HalC2.Shell as Hal
 Rectangle {
     id: live
 
-    readonly property unknown model: Hal.Shell.state.flows
+    readonly property Flows.Published model: Hal.Shell.state.flows
     readonly property bool sideBySide: width >= 820
     readonly property int frameRadius: Theme.brackets ? 0 : Theme.radius
-    readonly property unknown lastSent: Hal.Shell.sent.length > 0 ? Hal.Shell.sent[Hal.Shell.sent.length - 1] : null
+    // The action the editor sent last, or "" before it has sent one.
+    readonly property string lastSent: Hal.Shell.sent[Hal.Shell.sent.length - 1]?.action ?? ""
 
     implicitHeight: toolbar.height + body.height + status.height + 2
     height: implicitHeight
@@ -28,13 +29,13 @@ Rectangle {
     objectName: "liveFlowEditor"
     // The editor frames with a wide margin and stepped zoom, which leaves
     // a phone's flow at half size; there it is shown at 80%, across.
-    function fit() {
+    function fit(): void {
         if (!Theme.narrow) {
             editor.frameAll();
             return;
         }
         let right = 0;
-        for (const node of editor.nodes)
+        for (const node of live.model.nodes)
             right = Math.max(right, node.position.x + 184);
         editor.zoom = 0.8;
         editor.panX = Math.max(Theme.s, (editor.width - right * 0.8) / 2);
@@ -68,7 +69,7 @@ Rectangle {
                     height: Theme.narrow ? Theme.target : 32
                     verticalAlignment: Text.AlignVCenter
                     rightPadding: Theme.s
-                    text: live.model && live.model.flow ? live.model.flow.name : ""
+                    text: live.model.flow?.name ?? ""
                     color: Theme.text
                     font.family: Theme.sans
                     font.size: Theme.uiSize
@@ -126,13 +127,13 @@ Rectangle {
                 y: 0
                 width: live.sideBySide ? parent.width - inspector.width - 1 : parent.width
                 height: live.sideBySide || editor.selectedNode === null ? parent.height : 420
-                flowId: live.model ? live.model.openFlowId : ""
-                nodes: live.model ? live.model.nodes : []
-                edges: live.model ? live.model.edges : []
-                nodeTypes: live.model ? live.model.nodeTypes : []
-                run: live.model ? live.model.run : null
-                replies: live.model ? live.model.replies : ({})
-                error: live.model ? live.model.error : ""
+                flowId: live.model.openFlowId
+                nodes: live.model.nodes
+                edges: live.model.edges
+                nodeTypes: live.model.nodeTypes
+                run: live.model.run
+                replies: live.model.replies
+                error: live.model.error
                 touchTargets: Theme.narrow
                 pinchZoom: Theme.narrow
                 longPressAddMenu: Theme.narrow
@@ -143,7 +144,7 @@ Rectangle {
                 // has one, and again whenever the width changes (a shell
                 // with a sidebar, a turned phone).
                 onWidthChanged: {
-                    if (width <= 0 || nodes.length === 0)
+                    if (width <= 0 || live.model.nodes.length === 0)
                         return;
                     if (framedFlowId !== flowId)
                         framedFlowId = flowId;
@@ -181,11 +182,11 @@ Rectangle {
                 y: live.sideBySide ? 0 : editor.height + 1
                 width: live.sideBySide ? 300 : parent.width
                 height: live.sideBySide ? parent.height : parent.height - editor.height - 1
-                flowId: live.model ? live.model.openFlowId : ""
+                flowId: live.model.openFlowId
                 node: editor.selectedNode
-                nodeTypes: live.model ? live.model.nodeTypes : []
-                run: live.model ? live.model.run : null
-                value: live.model ? live.model.value : null
+                nodeTypes: live.model.nodeTypes
+                run: live.model.run
+                value: live.model.value
                 onEdited: (node, changes) => editor.update(node, changes)
             }
         }
@@ -208,8 +209,8 @@ Rectangle {
                 x: Theme.s
                 width: parent.width - 2 * Theme.s
                 anchors.verticalCenter: parent.verticalCenter
-                text: live.model && live.model.error.length > 0 ? live.model.error : live.lastSent ? t`Sent ${live.lastSent.action}` : t`Every edit goes out as a flow.* action, as it does to the MC.`
-                color: live.model && live.model.error.length > 0 ? Theme.danger : Theme.textMuted
+                text: live.model.error.length > 0 ? live.model.error : live.lastSent.length > 0 ? t`Sent ${live.lastSent}` : t`Every edit goes out as a flow.* action, as it does to the MC.`
+                color: live.model.error.length > 0 ? Theme.danger : Theme.textMuted
                 font.family: Theme.mono
                 font.size: Theme.captionSize
                 elide: Text.ElideRight

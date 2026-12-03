@@ -1,8 +1,8 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
 import Ljos.Blocks
+import "../site.ts" as S
 
 // Terminal shell: Tokyo Night on a tiling desktop. Sharp corners, a
 // hairline 1 px frame around the viewport, a prompt-like top bar with
@@ -14,19 +14,19 @@ Rectangle {
     id: shell
     objectName: "terminalShell"
 
-    property unknown site: null
-    readonly property unknown router: site ? site.router : null
-    readonly property bool wide: site ? site.preferences.wide : width >= 1000
-    readonly property bool calm: site ? site.preferences.calm : false
-    readonly property bool menuOpen: site ? site.menuOpen && !wide : false
-    readonly property string route: router ? router.route : "/"
-    readonly property string routeTitle: router ? router.nameOf(route) : ""
+    property S.Site site
+    readonly property S.MaybeRouter router: S.given(site) ? site.router : undefined
+    readonly property bool wide: S.given(site) ? site.preferences.wide : width >= 1000
+    readonly property bool calm: S.given(site) ? site.preferences.calm : false
+    readonly property bool menuOpen: S.given(site) ? site.menuOpen && !wide : false
+    readonly property string route: router !== undefined && S.given(router) ? router.route : "/"
+    readonly property string routeTitle: router !== undefined && S.given(router) ? router.nameOf(route) : ""
     readonly property string promptPath: route === "/" ? "~" : "~/" + route.replace(/^\/+|\/+$/g, "")
-    readonly property int hydratedMs: site ? site.hydratedIn : -1
+    readonly property int hydratedMs: S.given(site) ? site.hydratedIn : -1
     readonly property int scrollPct: {
-        if (!site)
+        if (!S.given(site))
             return 0;
-        var len = Math.max(1, site.pageLength);
+        const len = Math.max(1, site.pageLength);
         return Math.max(0, Math.min(100, Math.round((site.pageOffset / len) * 100)));
     }
     readonly property int pageWidest: 1120
@@ -38,39 +38,39 @@ Rectangle {
             shell.forceActiveFocus();
     }
     Keys.onEscapePressed: {
-        if (shell.menuOpen && shell.site)
-            shell.site.menuOpen = false;
+        if (shell.menuOpen && S.given(shell.site))
+            shell.site.closeMenu();
     }
 
     // Colours and type drawn solely from site.theme.
     Object {
         id: look
-        readonly property bool dark: shell.site ? shell.site.theme.dark : true
-        readonly property color canvas: shell.site ? shell.site.theme.canvas : "transparent"
-        readonly property color surface: shell.site ? shell.site.theme.surface : "transparent"
-        readonly property color surfaceRaised: shell.site ? shell.site.theme.surfaceRaised : "transparent"
-        readonly property color surfaceHover: shell.site ? shell.site.theme.surfaceHover : "transparent"
-        readonly property color border: shell.site ? shell.site.theme.border : "transparent"
-        readonly property color divider: shell.site ? shell.site.theme.divider : "transparent"
-        readonly property color accent: shell.site ? shell.site.theme.accent : "transparent"
-        readonly property color accentHover: shell.site ? shell.site.theme.accentHover : "transparent"
-        readonly property color textOnAccent: shell.site ? shell.site.theme.textOnAccent : "transparent"
-        readonly property color text: shell.site ? shell.site.theme.text : "transparent"
-        readonly property color textMuted: shell.site ? shell.site.theme.textMuted : "transparent"
-        readonly property color link: shell.site ? shell.site.theme.link : "transparent"
-        readonly property color danger: shell.site ? shell.site.theme.danger : "transparent"
-        readonly property color accent2: shell.site ? shell.site.theme.accent2 : "transparent"
-        readonly property color accent2Text: shell.site ? shell.site.theme.accent2Text : "transparent"
-        readonly property color accent3: shell.site ? shell.site.theme.accent3 : "transparent"
-        readonly property color stage: shell.site ? shell.site.theme.stage : "transparent"
-        readonly property color stageEdge: shell.site ? shell.site.theme.stageEdge : "transparent"
-        readonly property color onCanvasStrong: shell.site ? shell.site.theme.onCanvasStrong : "transparent"
-        readonly property string mono: shell.site ? shell.site.theme.mono : "monospace"
+        readonly property bool dark: S.given(shell.site) ? shell.site.theme.dark : true
+        readonly property color canvas: S.given(shell.site) ? shell.site.theme.canvas : "transparent"
+        readonly property color surface: S.given(shell.site) ? shell.site.theme.surface : "transparent"
+        readonly property color surfaceRaised: S.given(shell.site) ? shell.site.theme.surfaceRaised : "transparent"
+        readonly property color surfaceHover: S.given(shell.site) ? shell.site.theme.surfaceHover : "transparent"
+        readonly property color border: S.given(shell.site) ? shell.site.theme.border : "transparent"
+        readonly property color divider: S.given(shell.site) ? shell.site.theme.divider : "transparent"
+        readonly property color accent: S.given(shell.site) ? shell.site.theme.accent : "transparent"
+        readonly property color accentHover: S.given(shell.site) ? shell.site.theme.accentHover : "transparent"
+        readonly property color textOnAccent: S.given(shell.site) ? shell.site.theme.textOnAccent : "transparent"
+        readonly property color text: S.given(shell.site) ? shell.site.theme.text : "transparent"
+        readonly property color textMuted: S.given(shell.site) ? shell.site.theme.textMuted : "transparent"
+        readonly property color link: S.given(shell.site) ? shell.site.theme.link : "transparent"
+        readonly property color danger: S.given(shell.site) ? shell.site.theme.danger : "transparent"
+        readonly property color accent2: S.given(shell.site) ? shell.site.theme.accent2 : "transparent"
+        readonly property color accent2Text: S.given(shell.site) ? shell.site.theme.accent2Text : "transparent"
+        readonly property color accent3: S.given(shell.site) ? shell.site.theme.accent3 : "transparent"
+        readonly property color stage: S.given(shell.site) ? shell.site.theme.stage : "transparent"
+        readonly property color stageEdge: S.given(shell.site) ? shell.site.theme.stageEdge : "transparent"
+        readonly property color onCanvasStrong: S.given(shell.site) ? shell.site.theme.onCanvasStrong : "transparent"
+        readonly property string mono: S.given(shell.site) ? shell.site.theme.mono : "monospace"
     }
 
     // 16-colour swatch strip derived exclusively from site.theme roles.
-    readonly property unknown swatches: {
-        var shift = (c) => look.dark ? Color.of(c).lighter(1.18) : Color.of(c).darker(1.14);
+    readonly property list<color> swatches: {
+        const shift = (c: color): color => look.dark ? Color.of(c).lighter(1.18) : Color.of(c).darker(1.14);
         return [
             look.stage, look.danger, look.accent2, look.accent3,
             look.accent, look.link, look.border, look.textMuted,
@@ -79,8 +79,8 @@ Rectangle {
         ];
     }
 
-    width: parent ? parent.width : 1440
-    height: parent ? parent.height : 900
+    width: parent !== null ? parent.width : 1440
+    height: parent !== null ? parent.height : 900
     fill: look.canvas
     border.width: 1
     border.color: look.stageEdge
@@ -439,7 +439,7 @@ Rectangle {
                         model: shell.swatches
 
                         Rectangle {
-                            required property unknown modelData
+                            required property color modelData
                             required property int index
                             x: 3 + (index % 8) * 8
                             y: 3 + Math.floor(index / 8) * 8

@@ -1,18 +1,18 @@
-pragma Scripts: JavaScript
 pragma Singleton
 import Ljos.Ui
 import Ljos.Core
-import "flows.js" as Flows
+import "flows.ts" as Flows
+import "clock.js" as Time
 
 // The site's stand-in for HAL-C2's Shell singleton: the state the
 // controllers publish and the one door actions go through. The bricks in
 // ../Bricks are HAL-C2's own, unchanged; here only `flows` answers, from
-// flows.js, which does what the MC does to one flow held in the page.
+// flows.ts, which does what the MC does to one flow held in the page.
 Object {
     id: shell
 
-    // What flows.js says, in the reader's language.
-    readonly property unknown words: ({
+    // What flows.ts says, in the reader's language.
+    readonly property Flows.Words words: ({
             name: t`Morning digest`,
             morning: t`Every morning`,
             agent: t`Summarise`,
@@ -29,7 +29,7 @@ Object {
         })
 
     // The MC's node types by category, for the page's catalogue.
-    readonly property unknown catalogue: Flows.catalogue([
+    readonly property list<Flows.Catalogued> catalogue: Flows.catalogue([
             { category: "trigger", title: t`Triggers` },
             { category: "transform", title: t`Transform` },
             { category: "ai", title: t`AI` },
@@ -39,48 +39,48 @@ Object {
         ])
 
     // Shell.state.flows, as FlowsController publishes it.
-    property unknown flows: null
-    readonly property unknown state: ({
+    property Flows.Published flows: Flows.unpublished
+    readonly property Flows.State state: ({
             flows: shell.flows,
             layout: ({}),
             projectIcons: ({})
         })
     // Each action sent, newest last, for the page to show.
-    property unknown sent: []
+    property list<Flows.Sent> sent: []
 
     // Whether the flow is laid out for a phone.
     property bool narrow: false
 
-    function reset(forPhone) {
+    function reset(forPhone: bool): void {
         player.stop();
-        narrow = forPhone === true;
-        Flows.seed(words, narrow);
+        narrow = forPhone;
+        Flows.seed(words, narrow, Time.now());
         flows = Flows.publish();
         sent = [];
     }
 
-    function dispatch(action, payload) {
+    function dispatch(action: string, payload: unknown): void {
         sent = sent.concat([{ action: action, payload: payload }]).slice(-6);
         if (action === "flow.runNow") {
-            Flows.cancel();
-            Flows.start(words);
+            Flows.cancel(Time.now());
+            Flows.start(words, Time.now());
             player.restart();
         } else if (action === "flow.run.cancel") {
-            Flows.cancel();
+            Flows.cancel(Time.now());
             player.stop();
-        } else if (!Flows.dispatch(action, payload, words)) {
+        } else if (!Flows.dispatch(action, payload, words, Time.now())) {
             return;
         }
         flows = Flows.publish();
     }
 
-    readonly property bool running: flows !== null && flows.run !== null && flows.run.status === "running"
+    readonly property bool running: flows.run !== undefined && flows.run.status === "running"
 
     property Timer player: Timer {
         interval: 420
         repeat: true
         onTriggered: {
-            if (!Flows.step(shell.words))
+            if (!Flows.step(shell.words, Time.now()))
                 stop();
             shell.flows = Flows.publish();
         }

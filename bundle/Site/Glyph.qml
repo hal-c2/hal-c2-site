@@ -1,6 +1,6 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Site
+import "kinds.ts" as K
 
 // Crisp line icons drawn in pure rectangles so they prerender cleanly,
 // react to theme colours without repainting a canvas, and keep the
@@ -118,7 +118,7 @@ Item {
                 { x: 13.3, y: 10.7, w: 3.2, h: 0 }
             ]
             Rectangle {
-                required property unknown modelData
+                required property K.Bar modelData
                 x: modelData.x * glyph.s
                 y: modelData.y * glyph.s
                 width: modelData.w > 0 ? modelData.w * glyph.s : glyph.stroke
@@ -173,7 +173,7 @@ Item {
                 { x: 10.4, y: 1.6, w: 5.6, h: 5.6 }
             ]
             Rectangle {
-                required property unknown modelData
+                required property K.Bar modelData
                 x: modelData.x * glyph.s
                 y: modelData.y * glyph.s
                 width: modelData.w * glyph.s
@@ -323,7 +323,7 @@ Item {
                 { x: 10, y: 10 }
             ]
             Rectangle {
-                required property unknown modelData
+                required property K.Dot modelData
                 x: modelData.x * glyph.s
                 y: modelData.y * glyph.s
                 width: 6 * glyph.s
@@ -348,7 +348,7 @@ Item {
                 { y: 14, knob: 7.5 }
             ]
             Item {
-                required property unknown modelData
+                required property K.Slider modelData
                 anchors.fill: parent
 
                 Rectangle {

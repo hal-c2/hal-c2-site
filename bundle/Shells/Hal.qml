@@ -1,8 +1,8 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
 import Ljos.Blocks
+import "../site.ts" as S
 
 // The HAL-C2 shell, and every page's as the build writes it: a header
 // with the name, where to go and the reader's choices, the page under it
@@ -19,12 +19,12 @@ Rectangle {
     id: shell
     objectName: "halShell"
 
-    property unknown site: null
-    readonly property unknown router: site ? site.router : null
-    readonly property bool wide: site ? site.preferences.wide : width >= 1000
-    readonly property bool calm: site ? site.preferences.calm : false
+    property S.Site site
+    readonly property S.MaybeRouter router: S.given(site) ? site.router : undefined
+    readonly property bool wide: S.given(site) ? site.preferences.wide : width >= 1000
+    readonly property bool calm: S.given(site) ? site.preferences.calm : false
     readonly property int gutter: wide ? 32 : 20
-    readonly property bool menuOpen: site ? site.menuOpen && !wide : false
+    readonly property bool menuOpen: S.given(site) ? site.menuOpen && !wide : false
     // A page is this wide at most here: a front page has the room.
     readonly property int pageWidest: 1200
     // Escape closes the phone menu: the shell takes focus when it opens.
@@ -33,8 +33,8 @@ Rectangle {
             shell.forceActiveFocus();
     }
     Keys.onEscapePressed: {
-        if (shell.menuOpen && shell.site)
-            shell.site.menuOpen = false;
+        if (shell.menuOpen && S.given(shell.site))
+            shell.site.closeMenu();
     }
     // The header's row stands over the page's column, so the name lines
     // up with the page's left edge and the choices with its right.
@@ -44,15 +44,15 @@ Rectangle {
     // its own before it is given the site.
     Object {
         id: look
-        readonly property color canvas: shell.site ? shell.site.theme.canvas : "transparent"
-        readonly property color divider: shell.site ? shell.site.theme.divider : "transparent"
-        readonly property color accent: shell.site ? shell.site.theme.accent : "transparent"
-        readonly property color accent2: shell.site ? shell.site.theme.accent2 : "transparent"
-        readonly property color accent3: shell.site ? shell.site.theme.accent3 : "transparent"
+        readonly property color canvas: S.given(shell.site) ? shell.site.theme.canvas : "transparent"
+        readonly property color divider: S.given(shell.site) ? shell.site.theme.divider : "transparent"
+        readonly property color accent: S.given(shell.site) ? shell.site.theme.accent : "transparent"
+        readonly property color accent2: S.given(shell.site) ? shell.site.theme.accent2 : "transparent"
+        readonly property color accent3: S.given(shell.site) ? shell.site.theme.accent3 : "transparent"
     }
 
-    width: parent ? parent.width : 1440
-    height: parent ? parent.height : 900
+    width: parent !== null ? parent.width : 1440
+    height: parent !== null ? parent.height : 900
     fill: look.canvas
 
     // The header. Each part of the shell is a landmark.

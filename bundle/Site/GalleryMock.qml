@@ -1,4 +1,3 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Layout
 
@@ -33,7 +32,7 @@ Rectangle {
     readonly property int railW: isDashboard ? Math.round(width * 0.11) : 0
     readonly property int sideW: isDashboard ? Math.round(width * 0.25) : Math.round(width * 0.28)
 
-    width: parent ? parent.width : 240
+    width: parent !== null ? parent.width : 240
     height: compact ? 104 : 148
     radius: r
     fill: isDashboard ? bgChrome : bgCanvas

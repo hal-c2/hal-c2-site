@@ -1,8 +1,8 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Site
 import "../shells.js" as Shells
+import "../site.ts" as S
 
 // What the reader has chosen for this site: its colour scheme, whether
 // it moves less, and which shell it is shown in. Each is kept for the
@@ -26,30 +26,29 @@ Object {
 
     // Each of the site's shells is one of HAL-C2's own example shells
     // (apps/desktop-ljos/examples), wearing its theme.
-    readonly property unknown shells: [
+    readonly property list<S.ShellChoice> shells: [
         { name: "hal", label: t`HAL-C2`, about: t`The default: calm, roomy, in HAL-C2's own colours.` },
         { name: "terminal", label: t`Terminal`, about: t`Tokyo Night and a status line, like the terminal example shell.` },
         { name: "glass", label: t`Glass`, about: t`A graphite window with a translucent sidebar, like the glass example shell.` },
         { name: "dashboard", label: t`Dashboard`, about: t`An icon rail and widgets in Rosé, like the dashboard example shell.` }
     ]
-    readonly property unknown schemes: [
+    readonly property list<S.SchemeChoice> schemes: [
         { name: "system", label: t`System` },
         { name: "light", label: t`Light` },
         { name: "dark", label: t`Dark` }
     ]
 
-    function labelOf(name) {
-        var found = shells.find((one) => one.name === name);
-        return found ? found.label : name;
+    function labelOf(name: string): string {
+        return shells.find((one) => one.name === name)?.label ?? name;
     }
 
-    function setScheme(name) {
+    function setScheme(name: string): void {
         Theme.pick(name === "system" ? "" : name);
     }
-    function setCalm(wanted) {
+    function setCalm(wanted: bool): void {
         Theme.setCalm(wanted);
     }
-    function setShell(name) {
+    function setShell(name: string): void {
         if (!shells.some((one) => one.name === name))
             return;
         preferences.shell = name;

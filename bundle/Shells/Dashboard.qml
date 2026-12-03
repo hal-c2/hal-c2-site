@@ -1,9 +1,10 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
 import Ljos.Blocks
 import Site
+import "../site.ts" as S
+import "calendar.js" as Calendar
 
 // Dashboard shell: warm light Rosé (and Rosé Dusk at night) built from
 // rounded floating cards over a tinted floor. A slim icon rail on the
@@ -17,25 +18,25 @@ Rectangle {
     id: shell
     objectName: "dashboardShell"
 
-    property unknown site: null
-    readonly property unknown router: site ? site.router : null
-    readonly property bool wide: site ? site.preferences.wide : width >= 1000
-    readonly property bool calm: site ? site.preferences.calm : false
-    readonly property bool menuOpen: site ? site.menuOpen && !wide : false
-    readonly property string route: router ? router.route : "/"
-    readonly property string routeTitle: router ? router.nameOf(route) : ""
-    readonly property unknown pages: router ? router.all : []
+    property S.Site site
+    readonly property S.MaybeRouter router: S.given(site) ? site.router : undefined
+    readonly property bool wide: S.given(site) ? site.preferences.wide : width >= 1000
+    readonly property bool calm: S.given(site) ? site.preferences.calm : false
+    readonly property bool menuOpen: S.given(site) ? site.menuOpen && !wide : false
+    readonly property string route: router !== undefined && S.given(router) ? router.route : "/"
+    readonly property string routeTitle: router !== undefined && S.given(router) ? router.nameOf(route) : ""
+    readonly property list<S.Link> pages: router !== undefined && S.given(router) ? router.all : []
     readonly property int pageWidest: 1080
     readonly property int scrollPct: {
-        if (!site)
+        if (!S.given(site))
             return 0;
-        var len = Math.max(1, site.pageLength);
+        const len = Math.max(1, site.pageLength);
         return Math.max(0, Math.min(100, Math.round((site.pageOffset / len) * 100)));
     }
 
     property bool drawerOpen: false
     property bool settingsOpen: false
-    property unknown clock: makeClock(new Date())
+    property Calendar.Clock clock: Calendar.now()
 
     readonly property int pad: wide ? 12 : 0
     readonly property int gap: 12
@@ -43,53 +44,13 @@ Rectangle {
     readonly property int railWidth: 58
     readonly property int tabBarHeight: 58
 
-    function pad2(n) {
-        return n < 10 ? "0" + n : "" + n;
-    }
-
-    function isoWeek(date) {
-        var utc = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
-        utc.setUTCDate(utc.getUTCDate() + 4 - (utc.getUTCDay() || 7));
-        var yearStart = new Date(Date.UTC(utc.getUTCFullYear(), 0, 1));
-        return Math.ceil(((utc - yearStart) / 86400000 + 1) / 7);
-    }
-
-    function makeClock(d) {
-        var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-        var days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-        var year = d.getFullYear();
-        var month = d.getMonth();
-        var day = d.getDate();
-        var first = new Date(year, month, 1);
-        var startOffset = (first.getDay() + 6) % 7;
-        var start = new Date(year, month, 1 - startOffset);
-        var cells = [];
-        for (var i = 0; i < 42; i++) {
-            var cur = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
-            cells.push({
-                day: cur.getDate(),
-                inMonth: cur.getMonth() === month,
-                today: cur.getMonth() === month && cur.getDate() === day
-            });
-        }
-        return {
-            dd: pad2(day),
-            mm: pad2(month + 1),
-            weekday: days[d.getDay()],
-            week: isoWeek(d),
-            time: pad2(d.getHours()) + ":" + pad2(d.getMinutes()),
-            monthYear: months[month] + " " + year,
-            cells: cells
-        };
-    }
-
     function toggleDrawer() {
         drawerOpen = !drawerOpen;
         if (drawerOpen) {
             settingsOpen = false;
-            if (site && site.menuOpen)
-                site.menuOpen = false;
-            clock = makeClock(new Date());
+            if (S.given(site) && site.menuOpen)
+                site.closeMenu();
+            clock = Calendar.now();
             shell.forceActiveFocus();
         }
     }
@@ -107,19 +68,17 @@ Rectangle {
         }
     }
 
-    Connections {
-        target: shell.router
-        function onWent() {
-            shell.drawerOpen = false;
-            shell.settingsOpen = false;
-        }
+    // Going to another page closes the drawer and the settings.
+    onRouteChanged: {
+        drawerOpen = false;
+        settingsOpen = false;
     }
 
     Timer {
         interval: 15000
         running: shell.drawerOpen
         repeat: true
-        onTriggered: shell.clock = shell.makeClock(new Date())
+        onTriggered: shell.clock = Calendar.now()
     }
 
     Keys.onEscapePressed: {
@@ -127,47 +86,26 @@ Rectangle {
             shell.drawerOpen = false;
         if (shell.settingsOpen)
             shell.settingsOpen = false;
-        if (shell.menuOpen && shell.site)
-            shell.site.menuOpen = false;
+        if (shell.menuOpen && S.given(shell.site))
+            shell.site.closeMenu();
     }
 
     // Colours and type drawn solely from site.theme.
-    Object {
-        id: look
-        readonly property bool dark: shell.site ? shell.site.theme.dark : false
-        readonly property color canvas: shell.site ? shell.site.theme.canvas : "transparent"
-        readonly property color surface: shell.site ? shell.site.theme.surface : "transparent"
-        readonly property color surfaceRaised: shell.site ? shell.site.theme.surfaceRaised : "transparent"
-        readonly property color surfaceHover: shell.site ? shell.site.theme.surfaceHover : "transparent"
-        readonly property color surfacePressed: shell.site ? shell.site.theme.surfacePressed : "transparent"
-        readonly property color surfaceSelected: shell.site ? shell.site.theme.surfaceSelected : "transparent"
-        readonly property color border: shell.site ? shell.site.theme.border : "transparent"
-        readonly property color divider: shell.site ? shell.site.theme.divider : "transparent"
-        readonly property color focusRing: shell.site ? shell.site.theme.focusRing : "transparent"
-        readonly property color accent: shell.site ? shell.site.theme.accent : "transparent"
-        readonly property color accentHover: shell.site ? shell.site.theme.accentHover : "transparent"
-        readonly property color textOnAccent: shell.site ? shell.site.theme.textOnAccent : "transparent"
-        readonly property color text: shell.site ? shell.site.theme.text : "transparent"
-        readonly property color textMuted: shell.site ? shell.site.theme.textMuted : "transparent"
-        readonly property color accent2: shell.site ? shell.site.theme.accent2 : "transparent"
-        readonly property color accent3: shell.site ? shell.site.theme.accent3 : "transparent"
-        readonly property color stage: shell.site ? shell.site.theme.stage : "transparent"
-        readonly property color stageEdge: shell.site ? shell.site.theme.stageEdge : "transparent"
-        readonly property color shadow: shell.site ? shell.site.theme.shadow : "transparent"
-        readonly property color scrim: shell.site ? shell.site.theme.scrim : "transparent"
-        readonly property string sans: shell.site ? shell.site.theme.sans : "sans-serif"
-        readonly property string mono: shell.site ? shell.site.theme.mono : "monospace"
-    }
+    readonly property S.Theme look: S.themeOf(site)
 
     // Reusable icon button for the left rail, with floating right-side tooltip.
     component RailIconButton: Item {
         id: railBtn
+        // The shell's colours: an inline component is not in its scope.
+        property S.Theme look: S.noTheme
+        property S.MaybeRouter router: undefined
+        property bool calm: false
         property string iconName: ""
         property string label: ""
         property string tip: label
         property bool active: false
         property string to: ""
-        readonly property string href: to !== "" && shell.router ? shell.router.address(to) : ""
+        readonly property string href: to !== "" && railBtn.router !== undefined && S.given(railBtn.router) ? railBtn.router.address(to) : ""
         signal pressed
 
         width: 40
@@ -185,8 +123,8 @@ Rectangle {
         }
 
         function trigger() {
-            if (to !== "" && shell.router)
-                shell.router.go(to);
+            if (to !== "" && railBtn.router !== undefined && S.given(railBtn.router))
+                railBtn.router.go(to);
             else
                 railBtn.pressed();
         }
@@ -199,7 +137,7 @@ Rectangle {
             border.color: look.focusRing
 
             Behavior on fill {
-                ColorAnimation { duration: shell.calm ? 0 : 120 }
+                ColorAnimation { duration: calm ? 0 : 120 }
             }
 
             Glyph {
@@ -256,6 +194,8 @@ Rectangle {
 
     // Reusable rounded Rosé widget card for the drawer.
     component DashCard: Rectangle {
+        // The shell's colours: an inline component is not in its scope.
+        property S.Theme look: S.noTheme
         radius: 18
         fill: look.surface
         border.width: 1
@@ -275,6 +215,9 @@ Rectangle {
     // Vertical pill meter for the decorative Threads card.
     component ThreadMeter: Item {
         id: meter
+        // The shell's colours: an inline component is not in its scope.
+        property S.Theme look: S.noTheme
+        property bool calm: false
         property int value: 0
         property int peak: 10
         property color tint: look.accent
@@ -305,7 +248,7 @@ Rectangle {
 
                 Behavior on height {
                     NumberAnimation {
-                        duration: shell.calm ? 0 : (meter.open ? 420 : 140)
+                        duration: calm ? 0 : (meter.open ? 420 : 140)
                         easing.type: Easing.OutCubic
                     }
                 }
@@ -337,8 +280,8 @@ Rectangle {
         }
     }
 
-    width: parent ? parent.width : 1440
-    height: parent ? parent.height : 900
+    width: parent !== null ? parent.width : 1440
+    height: parent !== null ? parent.height : 900
     fill: shell.wide ? look.stage : look.canvas
 
     // Warm Rosé gradient floor on desktop.
@@ -583,7 +526,10 @@ Rectangle {
                 model: shell.pages
 
                 RailIconButton {
-                    required property unknown modelData
+                    look: shell.look
+                    router: shell.router
+                    calm: shell.calm
+                    required property S.Link modelData
                     iconName: modelData.icon
                     label: modelData.label
                     tip: modelData.label
@@ -607,6 +553,9 @@ Rectangle {
             }
 
             RailIconButton {
+                look: shell.look
+                router: shell.router
+                calm: shell.calm
                 iconName: "settings"
                 label: t`Settings`
                 tip: t`Settings`
@@ -737,8 +686,8 @@ Rectangle {
 
                     Rectangle {
                         id: schemeBtn
-                        required property unknown modelData
-                        readonly property bool chosen: shell.site && shell.site.preferences.scheme === modelData.id
+                        required property S.SchemeOption modelData
+                        readonly property bool chosen: S.given(shell.site) && shell.site.preferences.scheme === modelData.id
                         width: 68
                         height: 30
                         radius: 10
@@ -749,10 +698,10 @@ Rectangle {
                         Accessible.role: Accessible.Button
                         Accessible.name: modelData.label
                         Accessible.selected: chosen
-                        Accessible.onPressAction: () => { if (shell.site) shell.site.preferences.setScheme(schemeBtn.modelData.id); }
+                        Accessible.onPressAction: () => { if (S.given(shell.site)) shell.site.preferences.setScheme(schemeBtn.modelData.id); }
                         Keys.onPressed: (event) => {
                             if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
-                                if (shell.site)
+                                if (S.given(shell.site))
                                     shell.site.preferences.setScheme(schemeBtn.modelData.id);
                                 event.accepted = true;
                             }
@@ -773,7 +722,7 @@ Rectangle {
                             hoverEnabled: true
                             cursorShape: Cursor.PointingHand
                             Accessible.ignored: true
-                            onClicked: if (shell.site) shell.site.preferences.setScheme(schemeBtn.modelData.id)
+                            onClicked: if (S.given(shell.site)) shell.site.preferences.setScheme(schemeBtn.modelData.id)
                         }
                     }
                 }
@@ -798,7 +747,7 @@ Rectangle {
 
                     Rectangle {
                         id: motionBtn
-                        required property unknown modelData
+                        required property S.MotionOption modelData
                         readonly property bool chosen: shell.calm === modelData.calm
                         width: 105
                         height: 30
@@ -810,10 +759,10 @@ Rectangle {
                         Accessible.role: Accessible.Button
                         Accessible.name: modelData.label
                         Accessible.selected: chosen
-                        Accessible.onPressAction: () => { if (shell.site) shell.site.preferences.setCalm(motionBtn.modelData.calm); }
+                        Accessible.onPressAction: () => { if (S.given(shell.site)) shell.site.preferences.setCalm(motionBtn.modelData.calm); }
                         Keys.onPressed: (event) => {
                             if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
-                                if (shell.site)
+                                if (S.given(shell.site))
                                     shell.site.preferences.setCalm(motionBtn.modelData.calm);
                                 event.accepted = true;
                             }
@@ -834,7 +783,7 @@ Rectangle {
                             hoverEnabled: true
                             cursorShape: Cursor.PointingHand
                             Accessible.ignored: true
-                            onClicked: if (shell.site) shell.site.preferences.setCalm(motionBtn.modelData.calm)
+                            onClicked: if (S.given(shell.site)) shell.site.preferences.setCalm(motionBtn.modelData.calm)
                         }
                     }
                 }
@@ -966,6 +915,7 @@ Rectangle {
 
                     // Card 1: Today (big numerals, weekday/week, live time).
                     DashCard {
+                        look: shell.look
                         x: 0
                         y: 0
                         width: desktopDrawer.cardWidth
@@ -1043,6 +993,7 @@ Rectangle {
 
                     // Card 2: Small month calendar, today circled.
                     DashCard {
+                        look: shell.look
                         x: desktopDrawer.cardWidth + desktopDrawer.cardGap
                         y: 0
                         width: desktopDrawer.cardWidth
@@ -1062,6 +1013,7 @@ Rectangle {
                         }
 
                         Item {
+                            id: grid1
                             x: 12
                             y: 42
                             width: parent.width - 24
@@ -1074,9 +1026,9 @@ Rectangle {
                                 Text {
                                     required property string modelData
                                     required property int index
-                                    x: index * parent.colW
+                                    x: index * grid1.colW
                                     y: 0
-                                    width: parent.colW
+                                    width: grid1.colW
                                     align: Text.AlignHCenter
                                     text: modelData
                                     color: look.textMuted
@@ -1089,12 +1041,13 @@ Rectangle {
                             Repeater {
                                 model: shell.clock.cells
                                 Item {
-                                    required property unknown modelData
+                                    id: dayCell
+                                    required property Calendar.Cell modelData
                                     required property int index
-                                    x: (index % 7) * parent.colW
-                                    y: 20 + Math.floor(index / 7) * parent.rowH
-                                    width: parent.colW
-                                    height: parent.rowH
+                                    x: (index % 7) * grid1.colW
+                                    y: 20 + Math.floor(index / 7) * grid1.rowH
+                                    width: grid1.colW
+                                    height: grid1.rowH
 
                                     Rectangle {
                                         anchors.centerIn: parent
@@ -1102,16 +1055,16 @@ Rectangle {
                                         height: 24
                                         radius: 12
                                         fill: look.accent
-                                        visible: parent.modelData.today
+                                        visible: dayCell.modelData.today
                                     }
 
                                     Text {
                                         anchors.centerIn: parent
-                                        text: "" + parent.modelData.day
-                                        color: parent.modelData.today ? look.textOnAccent : parent.modelData.inMonth ? look.text : look.divider
+                                        text: "" + dayCell.modelData.day
+                                        color: dayCell.modelData.today ? look.textOnAccent : dayCell.modelData.inMonth ? look.text : look.divider
                                         font.family: look.sans
                                         font.size: 11
-                                        font.weight: parent.modelData.today ? Font.Bold : Font.Medium
+                                        font.weight: dayCell.modelData.today ? Font.Bold : Font.Medium
                                     }
                                 }
                             }
@@ -1120,6 +1073,7 @@ Rectangle {
 
                     // Card 3: This page (route, reading progress, quick route jump).
                     DashCard {
+                        look: shell.look
                         x: desktopDrawer.cols === 4 ? 2 * (desktopDrawer.cardWidth + desktopDrawer.cardGap) : 0
                         y: desktopDrawer.cols === 4 ? 0 : desktopDrawer.cardHeight + desktopDrawer.cardGap
                         width: desktopDrawer.cardWidth
@@ -1216,8 +1170,8 @@ Rectangle {
 
                                     Rectangle {
                                         id: jumpChip
-                                        required property unknown modelData
-                                        readonly property string href: shell.router ? shell.router.address(modelData.to) : ""
+                                        required property S.Link modelData
+                                        readonly property string href: shell.router !== undefined && S.given(shell.router) ? shell.router.address(modelData.to) : ""
                                         width: jumpLbl.implicitWidth + 16
                                         height: 24
                                         radius: 12
@@ -1272,6 +1226,7 @@ Rectangle {
 
                     // Card 4: Threads meter card (decorative sample workspace telemetry).
                     DashCard {
+                        look: shell.look
                         x: desktopDrawer.cols === 4 ? 3 * (desktopDrawer.cardWidth + desktopDrawer.cardGap) : desktopDrawer.cardWidth + desktopDrawer.cardGap
                         y: desktopDrawer.cols === 4 ? 0 : desktopDrawer.cardHeight + desktopDrawer.cardGap
                         width: desktopDrawer.cardWidth
@@ -1298,6 +1253,7 @@ Rectangle {
                         }
 
                         Row {
+                            id: grid2
                             x: 12
                             y: 58
                             width: parent.width - 24
@@ -1305,7 +1261,9 @@ Rectangle {
                             readonly property real colW: width / 4
 
                             ThreadMeter {
-                                width: parent.colW
+                                look: shell.look
+                                calm: shell.calm
+                                width: grid2.colW
                                 height: parent.height
                                 label: t`ACTIVE`
                                 value: 4
@@ -1314,7 +1272,9 @@ Rectangle {
                                 open: shell.drawerOpen
                             }
                             ThreadMeter {
-                                width: parent.colW
+                                look: shell.look
+                                calm: shell.calm
+                                width: grid2.colW
                                 height: parent.height
                                 label: t`WAIT`
                                 value: 1
@@ -1323,7 +1283,9 @@ Rectangle {
                                 open: shell.drawerOpen
                             }
                             ThreadMeter {
-                                width: parent.colW
+                                look: shell.look
+                                calm: shell.calm
+                                width: grid2.colW
                                 height: parent.height
                                 label: t`SNOOZE`
                                 value: 2
@@ -1332,7 +1294,9 @@ Rectangle {
                                 open: shell.drawerOpen
                             }
                             ThreadMeter {
-                                width: parent.colW
+                                look: shell.look
+                                calm: shell.calm
+                                width: grid2.colW
                                 height: parent.height
                                 label: t`DONE`
                                 value: 9
@@ -1367,6 +1331,7 @@ Rectangle {
         }
 
         Row {
+            id: tabRow
             anchors.fill: parent
             readonly property real tabW: shell.pages.length > 0 ? width / shell.pages.length : width
 
@@ -1375,10 +1340,10 @@ Rectangle {
 
                 Item {
                     id: tabItem
-                    required property unknown modelData
-                    readonly property string href: shell.router ? shell.router.address(modelData.to) : ""
+                    required property S.Link modelData
+                    readonly property string href: shell.router !== undefined && S.given(shell.router) ? shell.router.address(modelData.to) : ""
 
-                    width: parent.tabW
+                    width: tabRow.tabW
                     height: parent.height
                     activeFocusOnTab: true
                     Accessible.role: Accessible.Link
@@ -1430,7 +1395,7 @@ Rectangle {
                         Accessible.ignored: true
                         onClicked: {
                             if (shell.site && shell.site.menuOpen)
-                                shell.site.menuOpen = false;
+                                shell.site.closeMenu();
                             if (shell.router)
                                 shell.router.go(tabItem.modelData.to);
                         }
@@ -1632,6 +1597,7 @@ Rectangle {
 
                 // Card 1: Today.
                 DashCard {
+                    look: shell.look
                     width: parent.width
                     height: 148
 
@@ -1702,6 +1668,7 @@ Rectangle {
 
                 // Card 2: Month calendar.
                 DashCard {
+                    look: shell.look
                     width: parent.width
                     height: 248
 
@@ -1718,6 +1685,7 @@ Rectangle {
                     }
 
                     Item {
+                        id: grid3
                         x: 14
                         y: 40
                         width: parent.width - 28
@@ -1730,8 +1698,8 @@ Rectangle {
                             Text {
                                 required property string modelData
                                 required property int index
-                                x: index * parent.colW
-                                width: parent.colW
+                                x: index * grid3.colW
+                                width: grid3.colW
                                 align: Text.AlignHCenter
                                 text: modelData
                                 color: look.textMuted
@@ -1744,12 +1712,13 @@ Rectangle {
                         Repeater {
                             model: shell.clock.cells
                             Item {
-                                required property unknown modelData
+                                id: dayCell
+                                required property Calendar.Cell modelData
                                 required property int index
-                                x: (index % 7) * parent.colW
-                                y: 20 + Math.floor(index / 7) * parent.rowH
-                                width: parent.colW
-                                height: parent.rowH
+                                x: (index % 7) * grid3.colW
+                                y: 20 + Math.floor(index / 7) * grid3.rowH
+                                width: grid3.colW
+                                height: grid3.rowH
 
                                 Rectangle {
                                     anchors.centerIn: parent
@@ -1757,16 +1726,16 @@ Rectangle {
                                     height: 24
                                     radius: 12
                                     fill: look.accent
-                                    visible: parent.modelData.today
+                                    visible: dayCell.modelData.today
                                 }
 
                                 Text {
                                     anchors.centerIn: parent
-                                    text: "" + parent.modelData.day
-                                    color: parent.modelData.today ? look.textOnAccent : parent.modelData.inMonth ? look.text : look.divider
+                                    text: "" + dayCell.modelData.day
+                                    color: dayCell.modelData.today ? look.textOnAccent : dayCell.modelData.inMonth ? look.text : look.divider
                                     font.family: look.sans
                                     font.size: 11
-                                    font.weight: parent.modelData.today ? Font.Bold : Font.Medium
+                                    font.weight: dayCell.modelData.today ? Font.Bold : Font.Medium
                                 }
                             }
                         }
@@ -1775,6 +1744,7 @@ Rectangle {
 
                 // Card 3: This page.
                 DashCard {
+                    look: shell.look
                     width: parent.width
                     height: 156
 
@@ -1861,6 +1831,7 @@ Rectangle {
 
                 // Card 4: Threads meter card.
                 DashCard {
+                    look: shell.look
                     width: parent.width
                     height: 220
 
@@ -1885,6 +1856,7 @@ Rectangle {
                     }
 
                     Row {
+                        id: grid4
                         x: 16
                         y: 46
                         width: parent.width - 32
@@ -1892,7 +1864,9 @@ Rectangle {
                         readonly property real colW: width / 4
 
                         ThreadMeter {
-                            width: parent.colW
+                            look: shell.look
+                            calm: shell.calm
+                            width: grid4.colW
                             height: parent.height
                             label: t`ACTIVE`
                             value: 4
@@ -1901,7 +1875,9 @@ Rectangle {
                             open: shell.drawerOpen
                         }
                         ThreadMeter {
-                            width: parent.colW
+                            look: shell.look
+                            calm: shell.calm
+                            width: grid4.colW
                             height: parent.height
                             label: t`WAIT`
                             value: 1
@@ -1910,7 +1886,9 @@ Rectangle {
                             open: shell.drawerOpen
                         }
                         ThreadMeter {
-                            width: parent.colW
+                            look: shell.look
+                            calm: shell.calm
+                            width: grid4.colW
                             height: parent.height
                             label: t`SNOOZE`
                             value: 2
@@ -1919,7 +1897,9 @@ Rectangle {
                             open: shell.drawerOpen
                         }
                         ThreadMeter {
-                            width: parent.colW
+                            look: shell.look
+                            calm: shell.calm
+                            width: grid4.colW
                             height: parent.height
                             label: t`DONE`
                             value: 9

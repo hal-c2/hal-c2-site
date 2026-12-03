@@ -44,11 +44,12 @@ should be none.
 | Path | What |
 | --- | --- |
 | `bundle/Main.qml` | The application: router, preferences, the page view and every `Contribution` the shells place. |
-| `bundle/Shells/` | The site's shells: `Hal.qml` (the default, every page is prerendered in it), `Terminal.qml`, `Glass.qml`, `Dashboard.qml`. Each is a root `Rectangle` with `objectName: "<name>Shell"`, a `property var site` and `Slot { name: "site.…" }` items where the site's pieces go. |
+| `bundle/Shells/` | The site's shells: `Hal.qml` (the default, every page is prerendered in it), `Terminal.qml`, `Glass.qml`, `Dashboard.qml`. Each is a root `Rectangle` with `objectName: "<name>Shell"`, a `property S.Site site` (`site.ts`) and `Slot { name: "site.…" }` items where the site's pieces go. |
 | `bundle/HalC2/Bricks/` | HAL-C2's own QML (the node editor, its inspector and add menu, and what they use), copied at `hal-c2.sha` by `mise run vendor-hal-c2`. Do not edit: change it in HAL-C2 and copy it again. |
-| `bundle/HalC2/Shell/` | The site's stand-in for HAL-C2's `Shell` and `Theme` singletons: `flows.js` does what the MC does to one flow held in the page, `Theme` maps HAL-C2's colour roles onto the site's `Theme`. `nodeTypes.js` is generated with the bricks. |
+| `bundle/HalC2/Shell/` | The site's stand-in for HAL-C2's `Shell` and `Theme` singletons: `flows.ts` does what the MC does to one flow held in the page, `Theme` maps HAL-C2's colour roles onto the site's `Theme`. `nodeTypes.ts` is generated with the bricks; `clock.js` is the time now. |
 | `bundle/Site/` | Pages (`Landing`, `ProvidersPage`, `ShellsPage`, `PluginsPage`, `FlowsPage`, `DownloadPage`) and the pieces they share (`Theme`, `Heading`, `Panel`, `FeatureCard`, `LinkButton`, `Rise`, `PageBase`, `Footer`). |
-| `bundle/tokens.js` | Colour, type and shape tokens for each look (`hal`, `terminal`, `glass`, `dashboard`), light and dark. `Theme` reads the shown shell's. |
+| `bundle/tokens.js` | Colour, type and shape tokens for each look (`hal`, `terminal`, `glass`, `dashboard`), light and dark (`looks.ts` says their shape). `Theme` reads the shown shell's. |
+| `bundle/site.ts`, `bundle/Site/kinds.ts` | The types the QML is written against: what a shell is given as its `site` (`Site`, `Router`, `Theme`, …), and the shapes of the pages' own data. |
 | `bundle/assets/` | Brand, fonts, provider logos (`harnesses/`), screenshots (`shots/`), the page head and `looks.css`. |
 | `excerpts/` | Real source shown on the site: each file becomes `Excerpts.<camelName>` (see below). |
 | `scripts/build.mjs` | The build: titles and descriptions per route, manifest, head, sitemap, 404. |
@@ -68,7 +69,7 @@ It reads git objects only, so the checkout is left as it is, and the
 copies are committed, so a build (and CI) needs no HAL-C2. The bricks
 talk to `HalC2.Shell`: they read `Shell.state.flows` (the shape the MC's
 flows controller publishes) and send `Shell.dispatch("flow.…", payload)`.
-The stand-in answers those in `bundle/HalC2/Shell/flows.js`; when HAL-C2
+The stand-in answers those in `bundle/HalC2/Shell/flows.ts`; when HAL-C2
 changes that protocol, change it there. The bricks are written in
 QtQuick's API, which builds beside the site's Ljós API.
 
@@ -101,8 +102,8 @@ across.
 - **Below-the-fold sections go in `Rise { }`** so they ease in once.
 - **A page reaches the site through `SiteState.site`**: `.router.go("/flows/")`,
   `.preferences.setShell("glass")` (`hal`, `terminal`, `glass`, `dashboard`),
-  `.preferences.shell` (the one shown). It is null while a page is made
-  alone, so guard it.
+  `.preferences.shell` (the one shown). It is missing while a page is made
+  alone, so guard it with `S.given(SiteState.site)` (see below).
 - **Words are translatable**: `t\`Like this\``.
 - **Links**: `LinkButton { label; href; primary }` for calls to action,
   `NavLink { label; to }` for words; in-site routes are written as
@@ -121,7 +122,7 @@ across.
   a `Behavior` once the item stands where it starts). Respect reduced
   motion: `Theme.calm` (animations off or fade-only).
 - **Code excerpts**: put the real file in `excerpts/` (e.g.
-  `excerpts/glass-shell.qml`), then in QML `import "excerpts.js" as Excerpts`
+  `excerpts/glass-shell.qml`), then in QML `import "excerpts.ts" as Excerpts`
   and show `Excerpts.glassShell.html` in a
   `Text { format: Text.RichText; font.family: Theme.mono; font.size: Theme.codeSize; lineHeight: Theme.codeLine; lineHeightMode: Text.FixedHeight; color: Theme.codeFg }`
   on a `Theme.codeBg` panel. `.lines` and `.lang` are there too.
@@ -130,6 +131,44 @@ across.
   `Site/later.js` / `Shells/later.js`.
 - **Keep the first load small**: no large images; heavy interactive parts
   go in their own QML file.
+
+### Typed QML
+
+Every file outside `HalC2/Bricks` is typed TypeScript-in-QML (no
+`pragma Scripts: JavaScript`), so it builds as `.ljos` once ljos-web
+takes it. `ljos check .` in `bundle/` must report no errors:
+
+```sh
+cd bundle && ~/dev/ljos-ui/target/debug/ljos check .
+```
+
+- **Types live in `.ts` modules**: `site.ts` (the site a shell is
+  given), `Site/kinds.ts` (pages' data), `looks.ts` (a look's tokens),
+  `HalC2/Shell/flows.ts` and `nodeTypes.ts`, `kept.ts`, `Site/place.ts`.
+  Import one `as S` and write `property S.Theme look`,
+  `property list<K.Example> examples`,
+  `required property K.Example modelData`. No `unknown` or `var`
+  property where a type can be said.
+- **What a typed file cannot do is plain JavaScript behind a `.d.ts`**:
+  `Date` (`HalC2/Shell/clock.js`, `Shells/calendar.js`), the browser's
+  history and clipboard (`nav.js`), `localStorage` (`scheme.js`,
+  `motion.js`, `shells.js`). Write such a file as a classic script, starting
+  `.pragma library`, with no `export`: Ljós on the desktop loads a `.js`
+  import as a script, and an ES module there comes out undefined.
+- **An object property given nothing is null at run time**, though its
+  type says `undefined`: test it with `x !== undefined && S.given(x)`,
+  never `x !== undefined` alone. An index may be missing too:
+  `list[0] ?? K.noSlot`.
+- **No `as` casts, no `null` values**, and interfaces do not `extends`.
+- **Ids, not `parent.x`**: `parent` is typed `Item`, so a parent's own
+  properties are reached by its id.
+- **An inline component sees none of its file's ids**: pass what it
+  needs as a typed property (`property S.Theme look: S.noTheme`, given
+  `look: shell.look` where it is used).
+- **A loaded item's functions cannot be called through `Loader.item`**:
+  drive it through a property and hear it through a signal (the shell
+  switcher counts presses into `asks`, and `ShellChoices` says
+  `showing(open)`).
 
 ### Auditing
 

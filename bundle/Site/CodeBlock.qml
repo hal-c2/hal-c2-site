@@ -1,11 +1,10 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Site
 import "../nav.js" as Nav
 
 // Highlighted code on the site's code ground: shows pre-highlighted HTML
-// from excerpts.js (`tok-*` spans styled by the head's CSS tokens) inside
+// from excerpts.ts (`tok-*` spans styled by the head's CSS tokens) inside
 // a horizontally scrollable well so long commands never break mid-flag on
 // narrow viewports, with an optional header label and one-click copy.
 Rectangle {
@@ -30,18 +29,12 @@ Rectangle {
     border.color: Theme.border
     clip: true
 
-    function copyText() {
-        if (!Nav.inBrowser() || !block.code)
+    function copyText(): void {
+        if (!Nav.inBrowser() || block.code === "")
             return;
-        try {
-            var nav = globalThis.navigator;
-            if (nav && nav.clipboard && nav.clipboard.writeText) {
-                nav.clipboard.writeText(block.code);
-                block.copied = true;
-                copiedTimer.restart();
-            }
-        } catch (e) {
-            // Clipboard unavailable (e.g. non-secure context): fail quietly.
+        if (Nav.copy(block.code)) {
+            block.copied = true;
+            copiedTimer.restart();
         }
     }
 
@@ -155,24 +148,25 @@ Rectangle {
     Repeater {
         model: Theme.brackets ? 4 : 0
         Item {
+            id: corner
             required property int index
-            readonly property bool right: index === 1 || index === 3
-            readonly property bool bottom: index === 2 || index === 3
-            x: right ? block.width - 10 : 0
-            y: bottom ? block.height - 10 : 0
+            readonly property bool atRight: index === 1 || index === 3
+            readonly property bool atBottom: index === 2 || index === 3
+            x: atRight ? block.width - 10 : 0
+            y: atBottom ? block.height - 10 : 0
             width: 10
             height: 10
 
             Rectangle {
                 x: 0
-                y: parent.bottom ? 9 : 0
+                y: corner.atBottom ? 9 : 0
                 width: 10
                 height: 1
                 fill: Theme.accent
                 opacity: 0.5
             }
             Rectangle {
-                x: parent.right ? 9 : 0
+                x: corner.atRight ? 9 : 0
                 y: 0
                 width: 1
                 height: 10

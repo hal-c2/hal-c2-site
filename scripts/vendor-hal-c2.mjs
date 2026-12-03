@@ -5,7 +5,7 @@
 // (HAL_C2_DIR, by default ~/dev/hal-c2) is left as it is. The copies are
 // HAL-C2's; change them there, not here. It also writes the MC's core node
 // types (their `spec`s, from apps/server-ex/lib/hal_c2/flows/nodes/) into
-// bundle/HalC2/Shell/nodeTypes.js. The rest of HalC2.Shell is the site's
+// bundle/HalC2/Shell/nodeTypes.ts. The rest of HalC2.Shell is the site's
 // stand-in (bundle/HalC2/Shell/), the controllers the bricks would talk to.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -76,9 +76,52 @@ for (const file of git("ls-tree", "--name-only", pin, `${nodesDir}/`).split("\n"
   }
 }
 const shellOut = join(here, "bundle/HalC2/Shell");
-writeFileSync(join(shellOut, "nodeTypes.js"), `.pragma library
-// The MC's core node types at HAL-C2 ${pin.slice(0, 10)}, read from
+// The module is TypeScript (docs/DIALECT.md §5.1), which has no null: a
+// field the MC leaves nil is left out, and so is a permission named by a
+// module attribute, which reads as nil here.
+const withoutNil = (v) =>
+  Array.isArray(v)
+    ? v.filter((x) => x !== null).map(withoutNil)
+    : v !== null && typeof v === "object"
+      ? Object.fromEntries(Object.entries(v).filter(([, x]) => x !== null).map(([k, x]) => [k, withoutNil(x)]))
+      : v;
+writeFileSync(join(shellOut, "nodeTypes.ts"), `// The MC's core node types at HAL-C2 ${pin.slice(0, 10)}, read from
 // ${nodesDir}/ by scripts/vendor-hal-c2.mjs. Generated: do not edit.
-var all = ${JSON.stringify(nodeTypes, null, 1)};
+
+// A socket a node takes a value at.
+export interface Input {
+    readonly id: string;
+    readonly label: string;
+    readonly type: string;
+    readonly optional: boolean;
+}
+// A socket a node gives a value at.
+export interface Output {
+    readonly id: string;
+    readonly label: string;
+    readonly type: string;
+}
+// A setting of a node, as the inspector edits it.
+export interface Setting {
+    readonly key: string;
+    readonly label: string;
+    readonly type: string;
+    readonly description?: string;
+    readonly default?: string | number;
+}
+// A node type, as FlowsController lists it.
+export interface NodeSpec {
+    readonly type: string;
+    readonly label: string;
+    readonly description: string;
+    readonly category: string;
+    readonly role: string;
+    readonly inputs: readonly Input[];
+    readonly outputs: readonly Output[];
+    readonly config: readonly Setting[];
+    readonly permissions: readonly string[];
+}
+
+export const all: readonly NodeSpec[] = ${JSON.stringify(withoutNil(nodeTypes), null, 1)};
 `);
 console.log(`vendor-hal-c2: ${nodeTypes.length} node types: ${nodeTypes.map((t) => t.type).join(", ")}`);

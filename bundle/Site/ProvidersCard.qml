@@ -1,4 +1,3 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
@@ -61,7 +60,7 @@ Panel {
                 Rectangle {
                     visible: card.logo.length === 0
                     anchors.fill: parent
-                    radius: parent.radius
+                    radius: tile.radius
                     fill: card.monogramBg
                     opacity: Theme.dark ? 0.16 : 0.12
                 }

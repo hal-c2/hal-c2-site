@@ -1,4 +1,3 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
@@ -14,26 +13,32 @@ import "later.js" as Later
 Rectangle {
     id: switcher
 
-    property unknown preferences: null
+    property Preferences preferences
     // Shown with its words, or as an icon where a toolbar is tight.
     property bool compact: false
     // About to show the choices, drawn in Ljós's own controls (Main.qml
     // gives those the site's colours).
     signal choosing
 
-    readonly property string shown: preferences ? preferences.shown : "hal"
-    readonly property string label: preferences ? preferences.labelOf(shown) : ""
-    readonly property bool opened: choices.item ? choices.item.opened : false
+    readonly property string shown: preferences !== null ? preferences.shown : "hal"
+    readonly property string label: preferences !== null ? preferences.labelOf(shown) : ""
+    // Whether its popover is open, as the popover says (`showing`).
+    property bool opened: false
+    // How many times it was pressed: the popover, once it comes, opens or
+    // closes each time this changes (the first press asks for it, and the
+    // popover opens as it comes).
+    property int asks: 0
 
-    function toggle() {
-        if (choices.item) {
-            choices.item.toggle();
+    function toggle(): void {
+        if (choices.item !== null) {
+            switcher.asks += 1;
         } else if (choices.status === Loader.Error) {
             // Its module did not come (a dropped connection): the press
             // asks for it again, as the first did.
             choices.setSource(Later.shellChoices);
         } else {
             switcher.choosing();
+            switcher.asks += 1;
             choices.active = true;
         }
     }
@@ -50,7 +55,7 @@ Rectangle {
     // Where its words show, the name holds them (a reader who says what
     // they see, "HAL", finds it); where only the icon does, the
     // name says what it is for.
-    Accessible.name: switcher.compact || !label ? t`Switch shell` : t`Current shell: ${label}`
+    Accessible.name: switcher.compact || label === "" ? t`Switch shell` : t`Current shell: ${label}`
     Accessible.onPressAction: () => switcher.toggle()
     Keys.onPressed: (event) => {
         if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
@@ -129,7 +134,13 @@ Rectangle {
         onLoaded: {
             item.preferences = bind(() => switcher.preferences);
             item.shown = bind(() => switcher.shown);
-            item.toggle();
+            item.asks = bind(() => switcher.asks);
+        }
+    }
+    Connections {
+        target: choices.item
+        function onShowing(open: bool): void {
+            switcher.opened = open;
         }
     }
     PointerArea {

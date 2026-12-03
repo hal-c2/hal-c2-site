@@ -49,10 +49,10 @@ function titleOf(route) {
 }
 
 // The shell, standing in a browser, says how it shows a route:
-// `title(route)` names its page, or gives null for one it has none
-// for; `reading(route)` is the address of what that page reads, or
-// null for a page that reads nothing; `page()` is what the page shown
-// now read; `show(route, fragment, offset, reading)` shows a route
+// `title(route)` names its page, or gives nothing (null or undefined)
+// for one it has none for; `reading(route)` is the address of what that
+// page reads, or nothing for a page that reads nothing; `page()` is what
+// the page shown now read; `show(route, fragment, offset, reading)` shows a route
 // with its reading, scrolled to `offset` when one is given, else to
 // the fragment, else to the top; and `offset()` is how far down the
 // page shown is scrolled.
@@ -67,7 +67,7 @@ var asked = 0;
 
 function readingOf(route) {
     var address = shell.reading(route);
-    if (address === null)
+    if (address == null)
         return Promise.resolve(null);
     if (!(address in readings)) {
         readings[address] = globalThis.fetch(address).then(function (response) {
@@ -114,19 +114,19 @@ function follow(base, given) {
         history.replaceState({ entry: entry, offset: left === null ? 0 : left }, "");
     var here = routeOf(new URL(globalThis.location.href));
     var address = here === null ? null : shell.reading(here);
-    if (address !== null && shell.page())
+    if (address != null && shell.page())
         readings[address] = Promise.resolve(shell.page());
     // A page loaded again (a reload, or back to it from another site)
     // is where the reader left it; one opened at a fragment is at its
     // heading, as the browser would scroll an element with that id.
     var hash = globalThis.location.hash;
     if (here !== null && (left || hash))
-        shell.show(here, hash, left || null, shell.page());
+        shell.show(here, hash, left || undefined, shell.page());
     globalThis.addEventListener("popstate", function (event) {
         var location = globalThis.location;
         var route = routeOf(new URL(location.href));
         var title = titleOf(route);
-        if (title === null) {
+        if (title == null) {
             location.reload();
             return;
         }
@@ -136,7 +136,7 @@ function follow(base, given) {
         var state = event.state;
         var to = state && state.entry ? state.entry : named();
         current = to;
-        var offset = to in offsets ? offsets[to] : state && typeof state.offset === "number" ? state.offset : null;
+        var offset = to in offsets ? offsets[to] : state && typeof state.offset === "number" ? state.offset : undefined;
         var hash = location.hash;
         var mine = ++asked;
         readingOf(route).then(
@@ -172,7 +172,7 @@ function go(address) {
     var url = new URL(address, location.href);
     var route = shell ? routeOf(url) : null;
     var title = titleOf(route);
-    if (title === null) {
+    if (title == null) {
         location.href = url.href;
         return;
     }
@@ -193,7 +193,7 @@ function go(address) {
                 entry = current = named();
                 history.pushState({ entry: entry }, "", url.href);
             }
-            shell.show(route, url.hash, null, reading);
+            shell.show(route, url.hash, undefined, reading);
             globalThis.document.title = title;
         },
         function () {
@@ -236,6 +236,21 @@ function escape(text) {
 function anchor(address, label, underline, colour) {
     var tint = colour === undefined ? "" : ";color:" + String(colour);
     return "<a href=\"" + escape(address) + "\" style=\"text-decoration:" + (underline ? "underline" : "none") + tint + "\">" + escape(label) + "</a>";
+}
+
+// Puts `text` on the reader's clipboard, if the browser lets it (a page
+// not served securely has none): whether it did.
+function copy(text) {
+    try {
+        var nav = globalThis.navigator;
+        if (nav && nav.clipboard && nav.clipboard.writeText) {
+            nav.clipboard.writeText(text);
+            return true;
+        }
+    } catch (e) {
+        // No clipboard: nothing is copied.
+    }
+    return false;
 }
 
 // Whether this is a reader's browser, not the build writing the page:

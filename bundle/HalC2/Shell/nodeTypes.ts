@@ -1,9 +1,42 @@
-.pragma library
 // The MC's core node types at HAL-C2 01c608f6a5, read from
 // apps/server-ex/lib/hal_c2/flows/nodes/ by scripts/vendor-hal-c2.mjs. Generated: do not edit.
-var all = [
+
+// A socket a node takes a value at.
+export interface Input {
+    readonly id: string;
+    readonly label: string;
+    readonly type: string;
+    readonly optional: boolean;
+}
+// A socket a node gives a value at.
+export interface Output {
+    readonly id: string;
+    readonly label: string;
+    readonly type: string;
+}
+// A setting of a node, as the inspector edits it.
+export interface Setting {
+    readonly key: string;
+    readonly label: string;
+    readonly type: string;
+    readonly description?: string;
+    readonly default?: string | number;
+}
+// A node type, as FlowsController lists it.
+export interface NodeSpec {
+    readonly type: string;
+    readonly label: string;
+    readonly description: string;
+    readonly category: string;
+    readonly role: string;
+    readonly inputs: readonly Input[];
+    readonly outputs: readonly Output[];
+    readonly config: readonly Setting[];
+    readonly permissions: readonly string[];
+}
+
+export const all: readonly NodeSpec[] = [
  {
-  "pluginId": null,
   "inputs": [
    {
     "id": "requests",
@@ -35,13 +68,10 @@ var all = [
     "key": "ops",
     "label": "Operations",
     "type": "list",
-    "description": "The read-only operations it may ask.",
-    "default": null
+    "description": "The read-only operations it may ask."
    }
   ],
-  "permissions": [
-   null
-  ],
+  "permissions": [],
   "type": "aws.billing",
   "label": "AWS Cost Explorer",
   "description": "Reads AWS costs, forecasts, anomalies and budgets with the AWS connections it was granted.",
@@ -49,7 +79,6 @@ var all = [
   "role": "step"
  },
  {
-  "pluginId": null,
   "inputs": [
    {
     "id": "text",
@@ -74,7 +103,6 @@ var all = [
   "role": "sink"
  },
  {
-  "pluginId": null,
   "inputs": [
    {
     "id": "text",
@@ -110,7 +138,6 @@ var all = [
   "role": "sink"
  },
  {
-  "pluginId": null,
   "inputs": [
    {
     "id": "value",
@@ -135,7 +162,6 @@ var all = [
   "role": "sink"
  },
  {
-  "pluginId": null,
   "inputs": [
    {
     "id": "variables",
@@ -166,7 +192,6 @@ var all = [
   "role": "step"
  },
  {
-  "pluginId": null,
   "inputs": [
    {
     "id": "prompt",
@@ -202,7 +227,6 @@ var all = [
   "role": "step"
  },
  {
-  "pluginId": null,
   "inputs": [
    {
     "id": "prompt",
@@ -233,7 +257,6 @@ var all = [
   "role": "step"
  },
  {
-  "pluginId": null,
   "inputs": [],
   "outputs": [
    {
@@ -262,7 +285,6 @@ var all = [
   "role": "step"
  },
  {
-  "pluginId": null,
   "inputs": [
    {
     "id": "value",
@@ -288,7 +310,6 @@ var all = [
   "role": "sink"
  },
  {
-  "pluginId": null,
   "inputs": [],
   "outputs": [
    {
@@ -312,7 +333,6 @@ var all = [
   "role": "step"
  },
  {
-  "pluginId": null,
   "inputs": [],
   "outputs": [
    {
@@ -330,7 +350,6 @@ var all = [
   "role": "source"
  },
  {
-  "pluginId": null,
   "inputs": [],
   "outputs": [
    {
@@ -355,7 +374,6 @@ var all = [
   "role": "source"
  },
  {
-  "pluginId": null,
   "inputs": [],
   "outputs": [
    {
@@ -385,7 +403,6 @@ var all = [
   "role": "source"
  },
  {
-  "pluginId": null,
   "inputs": [],
   "outputs": [
    {
@@ -420,7 +437,6 @@ var all = [
   "role": "source"
  },
  {
-  "pluginId": null,
   "inputs": [
    {
     "id": "value",

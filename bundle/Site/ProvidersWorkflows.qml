@@ -1,4 +1,3 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
@@ -710,6 +709,7 @@ Column {
 
                     // Two child nodes
                     Grid {
+                        id: way3Children
                         width: parent.width
                         columns: way3Stage.sideBySideChildren ? 2 : 1
                         columnSpacing: Theme.s
@@ -719,8 +719,8 @@ Column {
                         readonly property int childH: Math.max(child1Col.implicitHeight, child2Col.implicitHeight) + 18
 
                         Rectangle {
-                            width: parent.childW
-                            height: way3Stage.sideBySideChildren ? parent.childH : child1Col.implicitHeight + 18
+                            width: way3Children.childW
+                            height: way3Stage.sideBySideChildren ? way3Children.childH : child1Col.implicitHeight + 18
                             radius: Theme.radiusSmall
                             fill: Theme.surface
                             border.width: 1
@@ -766,8 +766,8 @@ Column {
                         }
 
                         Rectangle {
-                            width: parent.childW
-                            height: way3Stage.sideBySideChildren ? parent.childH : child2Col.implicitHeight + 18
+                            width: way3Children.childW
+                            height: way3Stage.sideBySideChildren ? way3Children.childH : child2Col.implicitHeight + 18
                             radius: Theme.radiusSmall
                             fill: Theme.surface
                             border.width: 1

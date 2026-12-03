@@ -1,4 +1,3 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
@@ -6,6 +5,8 @@ import Ljos.Core as LjosCore
 import Site
 import "../nav.js" as Nav
 import "later.js" as Later
+import "../site.ts" as S
+import "place.ts" as Place
 
 // The page the reader is on and the footer under it, in the view that
 // scrolls them. It is made once and moves from shell to shell (it is
@@ -15,7 +16,7 @@ import "later.js" as Later
 Flickable {
     id: view
 
-    property unknown router: null
+    property Router router
     property bool wide: true
     // How wide a page may grow: the shell's to say (the HAL shell's is
     // wider than a dashboard's middle column).
@@ -24,18 +25,18 @@ Flickable {
     readonly property int measure: widest
     readonly property real offset: contentY
 
-    width: parent ? parent.width : 0
-    height: parent ? parent.height : 0
+    width: parent !== null ? parent.width : 0
+    height: parent !== null ? parent.height : 0
 
     contentWidth: width
     contentHeight: column.height
     clip: true
 
     // Once the page shown is laid out, so it is as tall as it was.
-    function restore(offset) {
+    function restore(offset: real): void {
         LjosCore.later(() => view.contentY = Math.max(0, Math.min(offset, view.contentHeight - view.height)));
     }
-    function top() {
+    function top(): void {
         view.contentY = 0;
     }
 
@@ -45,62 +46,66 @@ Flickable {
     // window, a shell whose page is narrower), its blocks grow
     // taller or shorter, and the same
     // distance from the top is somewhere else; the reader is put back
-    // in the block they were reading instead.
-    property unknown placeBlock: null
+    // in the block they were reading instead. The view itself, which is
+    // in no block, while none is marked.
+    property Item placeBlock: view
     property real placeInto: 0
     // While the page is being laid out again: its height changes as
     // each block takes the new width, and the reader is put back after
     // each change, not only after the first.
     property bool placing: false
 
-    function mark() {
-        var y = view.contentY;
-        var at = column;
-        var found = null;
+    function mark(): void {
+        const y = view.contentY;
+        let at: Item | undefined = column;
+        let found: Item = view;
         // Down to the outermost block at the view's top that fits in the
         // view: finer than the page's sections, coarse enough to be
         // laid out the same at any width (a demo, a paragraph).
-        while (at) {
-            var next = null;
-            var kids = at.children;
-            for (var i = 0; i < kids.length && !next; i++) {
-                var kid = kids[i];
+        while (at !== undefined) {
+            let next: Item | undefined = undefined;
+            for (const kid of at.children) {
                 if (!kid.visible || kid.height <= 0)
                     continue;
-                var kidTop = kid.mapToItem(column, 0, 0).y;
-                if (kidTop <= y && y < kidTop + kid.height)
+                const kidTop = Place.topOf(kid.mapToItem(column, 0, 0));
+                if (kidTop <= y && y < kidTop + kid.height) {
                     next = kid;
+                    break;
+                }
             }
-            if (!next)
+            if (next === undefined)
                 break;
             found = next;
-            at = next.height > view.height ? next : null;
+            at = next.height > view.height ? next : undefined;
         }
         view.placeBlock = found;
-        view.placeInto = found ? (y - found.mapToItem(column, 0, 0).y) / found.height : 0;
+        view.placeInto = found !== view ? (y - Place.topOf(found.mapToItem(column, 0, 0))) / found.height : 0;
     }
     // Only while the marked block is still on the page: it may have
     // gone with the page it stood on.
-    function placed() {
-        for (var up = view.placeBlock; up; up = up.parent) {
+    function placed(): bool {
+        let up: Item = view.placeBlock;
+        while (up !== null) {
             if (up === column)
                 return true;
+            up = up.parent;
         }
         return false;
     }
-    function place() {
+    function place(): void {
+        const block = view.placeBlock;
         if (!view.placing || !placed())
             return;
-        var to = view.placeBlock.mapToItem(column, 0, 0).y + view.placeInto * view.placeBlock.height;
+        const to = Place.topOf(block.mapToItem(column, 0, 0)) + view.placeInto * block.height;
         view.contentY = Math.max(0, Math.min(to, view.contentHeight - view.height));
     }
     // Before another shell lays the page out: a scroll `keeping` still
     // waits on is where the reader is, not the place marked before it.
-    function hold() {
+    function hold(): void {
         if (keeping.running && !view.placing)
             view.mark();
     }
-    function reflowed() {
+    function reflowed(): void {
         if (!placed())
             return;
         view.placing = true;
@@ -129,10 +134,10 @@ Flickable {
         Viewing.moved();
     }
     // Where the view stands in the window, as another shell frames it.
-    function seen() {
-        var at = view.mapToItem(null, 0, 0);
-        Viewing.viewTop = at.y;
-        Viewing.viewBottom = at.y + view.height;
+    function seen(): void {
+        const top = Place.topOf(view.mapToItem(undefined, 0, 0));
+        Viewing.viewTop = top;
+        Viewing.viewBottom = top + view.height;
         Viewing.moved();
     }
     onYChanged: seen()
@@ -175,17 +180,16 @@ Flickable {
         Column {
             width: view.width
             Accessible.role: Accessible.Client
-            Accessible.name: view.router ? view.router.nameOf(pageLoader.route) : ""
+            Accessible.name: S.given(view.router) ? view.router.nameOf(pageLoader.route) : ""
 
             Loader {
                 id: pageLoader
-                readonly property string route: view.router ? view.router.route : "/"
-                onRouteChanged: view.placeBlock = null
+                readonly property string route: S.given(view.router) ? view.router.route : "/"
+                onRouteChanged: view.placeBlock = view
                 width: Math.min(view.measure, view.width - 2 * view.gutter)
                 Layout.alignment: Align.HCenter
                 source: Later.pageOf(route)
                 onLoaded: {
-                    item.scroller = view;
                     item.wide = bind(() => view.wide);
                     // The whole width the page stands in, for a band that
                     // runs edge to edge behind its column.
@@ -200,7 +204,7 @@ Flickable {
         }
         Footer {
             width: view.width
-            route: view.router ? view.router.route : "/"
+            route: S.given(view.router) ? view.router.route : "/"
             gutter: view.gutter
             measure: view.measure
         }

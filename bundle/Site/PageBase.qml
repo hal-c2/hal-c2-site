@@ -1,4 +1,3 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Layout
 import Site
@@ -9,7 +8,6 @@ import Site
 // it. A page lays its sections out in `data`, top to bottom.
 Column {
     id: page
-    property unknown scroller: null
     property bool wide: !Theme.narrow
     property real room: width
     // How far the column stands in from the room's left edge: a band

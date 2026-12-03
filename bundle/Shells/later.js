@@ -11,3 +11,14 @@ function fileAt(name) { return Qt.resolvedUrl(name + QML); }
 var terminal = browser ? function () { return import("./Terminal.qml"); } : fileAt("Terminal");
 var glass = browser ? function () { return import("./Glass.qml"); } : fileAt("Glass");
 var dashboard = browser ? function () { return import("./Dashboard.qml"); } : fileAt("Dashboard");
+
+// The source of the shell `framed` names, or `hal`'s (Main.qml's) for
+// any other.
+function source(framed, hal) {
+    switch (framed) {
+    case "terminal": return terminal;
+    case "glass": return glass;
+    case "dashboard": return dashboard;
+    }
+    return hal;
+}

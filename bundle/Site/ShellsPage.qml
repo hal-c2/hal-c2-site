@@ -1,9 +1,9 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
 import Site
-import "excerpts.js" as Excerpts
+import "excerpts.ts" as Excerpts
+import "kinds.ts" as K
 
 // /shells/ — "Your desktop, your shell"
 PageBase {
@@ -17,7 +17,7 @@ PageBase {
 
     // Six real examples from apps/desktop-ljos/examples/, using their real
     // theme.json colours for the mini mocks and palette chip rows.
-    readonly property unknown examples: [
+    readonly property list<K.Example> examples: [
         {
             id: "minimal",
             name: t`Minimal`,
@@ -172,34 +172,34 @@ PageBase {
         }
     ]
 
-    readonly property unknown activeExample: {
-        for (var i = 0; i < examples.length; i++) {
-            if (examples[i].id === selectedExample)
-                return examples[i];
+    readonly property K.Example activeExample: {
+        for (const example of examples) {
+            if (example.id === selectedExample)
+                return example;
         }
-        return examples[0];
+        return examples[0] ?? K.noExample;
     }
 
-    readonly property unknown bricksList: [
+    readonly property list<string> bricksList: [
         "TitleBar", "Sidebar", "SettingsNav", "SettingsHost",
         "CentreHost", "Workspace", "GitActions", "Composer",
         "RightPanel", "TerminalDrawer", "ShellTabs", "PluginPages",
         "Notifications"
     ]
 
-    readonly property unknown controlsList: [
+    readonly property list<string> controlsList: [
         "ShellCard", "ShellButton", "ShellComboBox", "ShellTextField",
         "ShellMenu", "ShellIcon", "WindowControls"
     ]
 
-    readonly property unknown singletonsList: [
+    readonly property list<K.Api> singletonsList: [
         { api: "Shell.state.<key>", about: t`Live state published by HAL-C2 (sidebar, composer, workspace, git).` },
         { api: "Shell.dispatch(action, payload)", about: t`Trigger shell actions such as toggling the sidebar or opening settings.` },
         { api: "Theme.palette.color(role, fallback)", about: t`Read any role from theme.json, alongside Theme.radius, Theme.fontUi, and Theme.fontMono.` },
         { api: "Runtime.reload()", about: t`Reload the active shell on demand; saving shell.qml triggers it automatically.` }
     ]
 
-    readonly property unknown steps: [
+    readonly property list<K.Point> steps: [
         {
             mark: "01",
             title: t`Copy an example`,
@@ -352,7 +352,7 @@ PageBase {
                     model: page.examples
 
                     GalleryExampleCard {
-                        required property unknown modelData
+                        required property K.Example modelData
                         width: page.halfWidth
                         example: modelData
                         codeSelected: page.selectedExample === modelData.id
@@ -377,7 +377,7 @@ PageBase {
 
                         Rectangle {
                             id: tab
-                            required property unknown modelData
+                            required property K.Example modelData
                             readonly property bool chosen: page.selectedExample === modelData.id
 
                             width: Math.min(tabLbl.implicitWidth + 24, page.width)
@@ -632,7 +632,7 @@ PageBase {
                             Repeater {
                                 model: page.singletonsList
                                 Column {
-                                    required property unknown modelData
+                                    required property K.Api modelData
                                     required property int index
                                     width: parent.width
                                     spacing: 3
@@ -734,7 +734,7 @@ PageBase {
                     model: page.steps
 
                     Panel {
-                        required property unknown modelData
+                        required property K.Point modelData
                         width: page.thirdWidth
                         padding: Theme.m
                         raised: true

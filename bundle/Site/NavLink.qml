@@ -1,7 +1,7 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Site
 import "../nav.js" as Nav
+import "../site.ts" as S
 
 // One link of the shell: its words, and the page it names, `to`, from
 // the site's root or as another site's address. Its role makes it the
@@ -24,10 +24,10 @@ Item {
     property int line: Theme.bodyLine
     property bool muted: false
     property int least: 0
-    property unknown router: null
+    property S.MaybeRouter router: undefined
 
-    function follow() {
-        if (link.router)
+    function follow(): void {
+        if (link.router !== undefined && S.given(link.router))
             link.router.follow(link.href);
         else
             Nav.go(link.href);

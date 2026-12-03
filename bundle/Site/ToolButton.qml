@@ -14,7 +14,7 @@ Rectangle {
     property bool available: true
     signal activated
 
-    function press() {
+    function press(): void {
         if (available)
             activated();
     }

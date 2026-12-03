@@ -1,4 +1,3 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
@@ -49,7 +48,7 @@ Rectangle {
             Repeater {
                 model: [7, 10, 7]
                 Item {
-                    required property unknown modelData
+                    required property real modelData
                     width: 10
                     height: 2
                     Rectangle {

@@ -1,8 +1,8 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
 import Site
+import "kinds.ts" as K
 
 // QML-drawn diagram of the HAL-C2 window with UI plugin slots highlighted
 // (`sidebar.footer`, `composer.actions`, `statusbar`) and a plugin snapping
@@ -22,7 +22,7 @@ Panel {
         onTriggered: diagram.placed = true
     }
 
-    readonly property unknown slotInfo: [
+    readonly property list<K.Slot> slotInfo: [
         {
             name: "sidebar.footer",
             where: t`Under the thread list`,
@@ -40,7 +40,7 @@ Panel {
         }
     ]
 
-    readonly property unknown current: slotInfo[activeSlot]
+    readonly property K.Slot current: slotInfo[activeSlot] ?? K.noSlot
 
     padding: wide ? Theme.l : Theme.m
     raised: true
@@ -68,7 +68,7 @@ Panel {
 
                 Rectangle {
                     id: pill
-                    required property unknown modelData
+                    required property K.Slot modelData
                     required property int index
                     readonly property bool selected: diagram.activeSlot === index
 
@@ -247,7 +247,7 @@ Panel {
                         x: 8
                         anchors.verticalCenter: parent.verticalCenter
                         width: Math.max(0, parent.width - 16)
-                        text: sidebarFooterSlot.active ? diagram.slotInfo[0].sample : "sidebar.footer"
+                        text: sidebarFooterSlot.active ? (diagram.slotInfo[0] ?? K.noSlot).sample : "sidebar.footer"
                         format: Text.PlainText
                         color: sidebarFooterSlot.active ? Theme.accent : Theme.textMuted
                         font.family: Theme.mono
@@ -355,7 +355,7 @@ Panel {
                             id: composerSlotTxt
                             anchors.centerIn: parent
                             width: Math.min(implicitWidth, parent.width - 10)
-                            text: composerSlot.active ? diagram.slotInfo[1].sample : "composer.actions"
+                            text: composerSlot.active ? (diagram.slotInfo[1] ?? K.noSlot).sample : "composer.actions"
                             format: Text.PlainText
                             color: composerSlot.active ? Theme.accent : Theme.textMuted
                             font.family: Theme.mono
@@ -440,7 +440,7 @@ Panel {
                     Text {
                         id: statusSlotTxt
                         anchors.centerIn: parent
-                        text: statusSlot.active ? diagram.slotInfo[2].sample : "statusbar"
+                        text: statusSlot.active ? (diagram.slotInfo[2] ?? K.noSlot).sample : "statusbar"
                         format: Text.PlainText
                         color: statusSlot.active ? Theme.accent : Theme.textMuted
                         font.family: Theme.mono

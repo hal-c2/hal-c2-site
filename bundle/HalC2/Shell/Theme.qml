@@ -1,4 +1,3 @@
-pragma Scripts: JavaScript
 pragma Singleton
 import Ljos.Ui
 import Ljos.Core
@@ -58,7 +57,7 @@ Object {
             portImage: theme.dark ? undefined : "#ca8a04"
         })
 
-    function color(role, fallback) {
+    function color(role: string, fallback: string): string {
         const c = roles[role];
         return c === undefined ? fallback : c;
     }
@@ -89,7 +88,7 @@ Object {
             md: 16,
             lg: 20,
             xl: 24,
-            stroke: function (size) {
+            stroke: function (size: number): number {
                 return size <= 12 ? 2 : size <= 16 ? 1.75 : 1.5;
             }
         })

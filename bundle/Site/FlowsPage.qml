@@ -1,9 +1,10 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
 import Site
 import HalC2.Shell as Hal
+import "kinds.ts" as K
+import "../HalC2/Shell/flows.ts" as Flows
 
 PageBase {
     id: page
@@ -11,7 +12,7 @@ PageBase {
     readonly property int cardGap: wide ? Theme.l : Theme.m
     readonly property int smallRadius: Theme.brackets ? 0 : Theme.radiusSmall
 
-    function colourForCategory(category) {
+    function colourForCategory(category: string): color {
         switch (category) {
         case "trigger":
             return Theme.accent2;
@@ -28,7 +29,7 @@ PageBase {
         }
     }
 
-    readonly property unknown shortcuts: [
+    readonly property list<K.Shortcut> shortcuts: [
         { keys: "Shift+A", action: t`Add a node from the catalogue` },
         { keys: "X / Delete", action: t`Remove selected nodes or wires` },
         { keys: "H", action: t`Collapse or expand a node card` },
@@ -204,7 +205,7 @@ PageBase {
                         model: page.shortcuts
 
                         delegate: Item {
-                            required property unknown modelData
+                            required property K.Shortcut modelData
                             width: shortcutGrid.cellW
                             height: Math.max(keyPill.height, actionText.implicitHeight) + 6
 
@@ -369,7 +370,7 @@ PageBase {
 
                     delegate: Panel {
                         id: catPanel
-                        required property unknown modelData
+                        required property Flows.Catalogued modelData
                         readonly property color catColour: page.colourForCategory(modelData.category)
 
                         width: catalogueGrid.cardW
@@ -415,7 +416,7 @@ PageBase {
                                     model: catPanel.modelData.nodes
 
                                     delegate: Column {
-                                        required property unknown modelData
+                                        required property Flows.Listed modelData
                                         width: parent.width
                                         spacing: 2
 

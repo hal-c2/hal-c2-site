@@ -1,9 +1,9 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Layout
 import Site
 import Ljos.Core
 import Ljos.Controls as C
+import "../site.ts" as S
 
 // The switcher's popover (Site/ShellSwitcher.qml): the shells and what
 // each is. It comes the first time the switcher is pressed
@@ -12,11 +12,18 @@ import Ljos.Controls as C
 Item {
     id: choices
 
-    property unknown preferences: null
+    property Preferences preferences
     property string shown: "hal"
     readonly property bool opened: popover.opened
+    // The switcher's presses (ShellSwitcher `asks`): each opens or closes it.
+    property int asks: 0
+    // Says it opened or closed, to the switcher it stands over.
+    signal showing(bool open)
 
-    function toggle() {
+    onAsksChanged: toggle()
+    onOpenedChanged: choices.showing(opened)
+
+    function toggle(): void {
         popover.opened ? popover.close() : popover.open();
     }
 
@@ -53,12 +60,12 @@ Item {
                 wrap: Text.Wrap
             }
             Repeater {
-                model: choices.preferences ? choices.preferences.shells : []
+                model: choices.preferences !== null ? choices.preferences.shells : []
 
                 Rectangle {
                     id: row
-                    required property unknown modelData
-                    readonly property bool picked: choices.preferences.shell === modelData.name
+                    required property S.ShellChoice modelData
+                    readonly property bool picked: choices.preferences !== null && choices.preferences.shell === modelData.name
 
                     width: 304
                     height: words.implicitHeight + 2 * Theme.xs
@@ -78,8 +85,9 @@ Item {
                         }
                     }
 
-                    function pick() {
-                        choices.preferences.setShell(modelData.name);
+                    function pick(): void {
+                        if (choices.preferences !== null)
+                            choices.preferences.setShell(modelData.name);
                         popover.close();
                     }
 

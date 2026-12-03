@@ -1,8 +1,9 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
 import Site
+import "kinds.ts" as K
+import "../site.ts" as S
 
 // One card in the Shells example gallery: mini layout mock in the example's
 // own theme.json colours, title + description, palette chip row, "View
@@ -10,16 +11,15 @@ import Site
 Panel {
     id: card
 
-    required property unknown example
+    required property K.Example example
     property bool codeSelected: false
     signal inspectCode(string id)
 
-    readonly property string activeShell: SiteState.site && SiteState.site.preferences
-        ? SiteState.site.preferences.shell : "hal"
+    readonly property string activeShell: S.given(SiteState.site) ? SiteState.site.preferences.shell : "hal"
     readonly property bool isLiveShell: example.siteShell !== "" && activeShell === example.siteShell
 
-    function tryShell() {
-        if (example.siteShell !== "" && SiteState.site && SiteState.site.preferences)
+    function tryShell(): void {
+        if (example.siteShell !== "" && S.given(SiteState.site))
             SiteState.site.preferences.setShell(example.siteShell);
     }
 

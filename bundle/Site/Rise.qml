@@ -1,9 +1,9 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
 import Site
 import "../nav.js" as Nav
+import "place.ts" as Place
 
 // A section that rises into place the first time the reader scrolls to
 // it: up a few pixels as it fades in, or with reduced motion only the
@@ -22,23 +22,23 @@ Item {
     property bool seen: false
 
     implicitHeight: holder.implicitHeight
-    width: parent ? parent.width : implicitWidth
+    width: parent !== null ? parent.width : implicitWidth
     height: implicitHeight
 
-    function look() {
+    function look(): void {
         if (!armed || seen)
             return;
-        var at = rise.mapToItem(null, 0, 0);
+        const top = Place.topOf(rise.mapToItem(undefined, 0, 0));
         // A little of it in view is enough: the reader is arriving.
-        if (at.y < Viewing.viewBottom - 48 && at.y + rise.height > Viewing.viewTop)
+        if (top < Viewing.viewBottom - 48 && top + rise.height > Viewing.viewTop)
             seen = true;
     }
     Component.onCompleted: {
         if (!Nav.inBrowser())
             return;
         later(() => {
-            var at = rise.mapToItem(null, 0, 0);
-            armed = Viewing.viewBottom > 0 && at.y >= Viewing.viewBottom;
+            const top = Place.topOf(rise.mapToItem(undefined, 0, 0));
+            armed = Viewing.viewBottom > 0 && top >= Viewing.viewBottom;
         });
     }
     Connections {

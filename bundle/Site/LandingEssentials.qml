@@ -1,8 +1,8 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
 import Site
+import "kinds.ts" as K
 
 // Compact six-item grid of everyday HAL-C2 features: worktrees, PR
 // wake-ups, collaborative browser, devices, scheduler, and Spaces.
@@ -16,7 +16,7 @@ Item {
     readonly property int rowGap: Theme.xl
     readonly property real tileWidth: Math.floor((width - (columns - 1) * colGap) / columns)
 
-    readonly property unknown items: [
+    readonly property list<K.Essential> items: [
         {
             icon: "worktrees",
             title: t`Git worktrees`,
@@ -63,7 +63,7 @@ Item {
             model: essentials.items
 
             Column {
-                required property unknown modelData
+                required property K.Essential modelData
                 required property int index
                 width: essentials.tileWidth
                 spacing: Theme.s

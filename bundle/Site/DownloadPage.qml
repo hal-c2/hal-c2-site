@@ -1,9 +1,9 @@
-pragma Scripts: JavaScript
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
 import Site
-import "excerpts.js" as Excerpts
+import "excerpts.ts" as Excerpts
+import "kinds.ts" as K
 
 // /download/: an accurate, friendly guide to what exists today—single-file
 // MC binaries on GitHub Releases, signing in your providers, building a
@@ -288,7 +288,7 @@ PageBase {
                             ]
 
                             delegate: Column {
-                                required property unknown modelData
+                                required property K.SignIn modelData
                                 width: authGrid.cellW
                                 spacing: 4
 
