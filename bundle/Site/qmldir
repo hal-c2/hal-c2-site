@@ -38,3 +38,8 @@ ProvidersWorkflows 1.0 ProvidersWorkflows.qml
 DownloadPlatformCard 1.0 DownloadPlatformCard.qml
 FlowNode 1.0 FlowNode.qml
 FlowEditor 1.0 FlowEditor.qml
+GalleryCode 1.0 GalleryCode.qml
+GalleryMock 1.0 GalleryMock.qml
+GallerySwitcher 1.0 GallerySwitcher.qml
+GalleryExampleCard 1.0 GalleryExampleCard.qml
+PluginSlotsDiagram 1.0 PluginSlotsDiagram.qml
