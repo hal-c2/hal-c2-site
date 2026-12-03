@@ -32,3 +32,7 @@ DownloadPage 1.0 DownloadPage.qml
 LandingAppMock 1.0 LandingAppMock.qml
 LandingPillarCard 1.0 LandingPillarCard.qml
 LandingEssentials 1.0 LandingEssentials.qml
+CodeBlock 1.0 CodeBlock.qml
+ProvidersCard 1.0 ProvidersCard.qml
+ProvidersWorkflows 1.0 ProvidersWorkflows.qml
+DownloadPlatformCard 1.0 DownloadPlatformCard.qml
