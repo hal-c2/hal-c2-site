@@ -1,6 +1,8 @@
-import QtQuick
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Ljos.Layout
+import Site
 
 // One card in the Shells example gallery: mini layout mock in the example's
 // own theme.json colours, title + description, palette chip row, "View
@@ -8,7 +10,7 @@ import Ljos.Core
 Panel {
     id: card
 
-    required property var example
+    required property unknown example
     property bool codeSelected: false
     signal inspectCode(string id)
 
@@ -55,10 +57,10 @@ Panel {
                 anchors.verticalCenter: parent.verticalCenter
                 width: Math.max(0, parent.width - tagPill.width - Theme.xs)
                 text: card.example.name
-                textFormat: Text.PlainText
+                format: Text.PlainText
                 color: Theme.text
                 font.family: Theme.sans
-                font.pixelSize: Theme.subtitleSize
+                font.size: Theme.subtitleSize
                 font.weight: Font.DemiBold
                 elide: Text.ElideRight
             }
@@ -70,7 +72,7 @@ Panel {
                 width: tagText.implicitWidth + 14
                 height: 22
                 radius: Theme.brackets ? 0 : Theme.radiusSmall
-                color: Theme.surfaceRaised
+                fill: Theme.surfaceRaised
                 border.color: Theme.divider
                 border.width: 1
 
@@ -78,10 +80,10 @@ Panel {
                     id: tagText
                     anchors.centerIn: parent
                     text: card.example.id
-                    textFormat: Text.PlainText
+                    format: Text.PlainText
                     color: Theme.textMuted
                     font.family: Theme.mono
-                    font.pixelSize: Theme.captionSize - 2
+                    font.size: Theme.captionSize - 2
                 }
             }
         }
@@ -90,13 +92,13 @@ Panel {
         Text {
             width: parent.width
             text: card.example.summary
-            textFormat: Text.PlainText
+            format: Text.PlainText
             color: Theme.textMuted
             font.family: Theme.sans
-            font.pixelSize: Theme.bodySize - 1
+            font.size: Theme.bodySize - 1
             lineHeightMode: Text.FixedHeight
             lineHeight: Theme.bodyLine - 2
-            wrapMode: Text.Wrap
+            wrap: Text.Wrap
         }
 
         // Palette chip row from theme.json.
@@ -105,7 +107,7 @@ Panel {
             spacing: Theme.xs
 
             Row {
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 spacing: 5
                 Repeater {
                     model: card.example.swatches
@@ -114,7 +116,7 @@ Panel {
                         width: 16
                         height: 16
                         radius: Theme.brackets ? 0 : 4
-                        color: modelData
+                        fill: modelData
                         border.color: Theme.divider
                         border.width: 1
                     }
@@ -122,13 +124,13 @@ Panel {
             }
 
             Text {
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 width: Math.max(0, parent.width - card.example.swatches.length * 21 - Theme.xs)
                 text: card.example.themeLabel
-                textFormat: Text.PlainText
+                format: Text.PlainText
                 color: Theme.textMuted
                 font.family: Theme.mono
-                font.pixelSize: Theme.captionSize - 1
+                font.size: Theme.captionSize - 1
                 elide: Text.ElideRight
             }
         }
@@ -143,7 +145,7 @@ Panel {
                 width: Math.min(viewLabel.implicitWidth + 24, parent.width)
                 height: 36
                 radius: Theme.brackets ? 0 : Theme.radiusSmall
-                color: card.codeSelected ? Theme.surfaceSelected
+                fill: card.codeSelected ? Theme.surfaceSelected
                     : viewMouse.containsMouse ? Theme.surfaceHover : Theme.surfaceRaised
                 border.color: viewBtn.activeFocus ? Theme.focusRing
                     : card.codeSelected ? Theme.accent : Theme.divider
@@ -159,18 +161,18 @@ Panel {
                     id: viewLabel
                     anchors.centerIn: parent
                     text: card.codeSelected ? t`Showing source` : t`View shell.qml`
-                    textFormat: Text.PlainText
+                    format: Text.PlainText
                     color: card.codeSelected ? Theme.accent : Theme.text
                     font.family: Theme.mono
-                    font.pixelSize: Theme.captionSize
+                    font.size: Theme.captionSize
                     font.weight: Font.Medium
                 }
 
-                MouseArea {
+                PointerArea {
                     id: viewMouse
                     anchors.fill: parent
                     hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
+                    cursorShape: Cursor.PointingHand
                     onClicked: card.inspectCode(card.example.id)
                 }
             }
@@ -181,7 +183,7 @@ Panel {
                 width: Math.min(tryLabel.implicitWidth + 24, parent.width)
                 height: 36
                 radius: Theme.brackets ? 0 : Theme.radiusSmall
-                color: card.isLiveShell ? Theme.accent
+                fill: card.isLiveShell ? Theme.accent
                     : tryMouse.containsMouse ? Theme.accentHover : Theme.surfaceRaised
                 border.color: tryBtn.activeFocus ? Theme.focusRing : Theme.accent
                 border.width: tryBtn.activeFocus ? 2 : 1
@@ -196,18 +198,18 @@ Panel {
                     id: tryLabel
                     anchors.centerIn: parent
                     text: card.isLiveShell ? t`Active on this page` : t`Try it on this page`
-                    textFormat: Text.PlainText
+                    format: Text.PlainText
                     color: card.isLiveShell || tryMouse.containsMouse ? Theme.textOnAccent : Theme.accent
                     font.family: Theme.sans
-                    font.pixelSize: Theme.captionSize
+                    font.size: Theme.captionSize
                     font.weight: Font.DemiBold
                 }
 
-                MouseArea {
+                PointerArea {
                     id: tryMouse
                     anchors.fill: parent
                     hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
+                    cursorShape: Cursor.PointingHand
                     onClicked: card.tryShell()
                 }
             }

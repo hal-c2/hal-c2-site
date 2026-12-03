@@ -1,6 +1,8 @@
-import QtQuick
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Ljos.Layout
+import Site
 import "../nav.js" as Nav
 
 // One provider in the /providers/ grid: a theme-safe mark (asset picture on
@@ -46,7 +48,7 @@ Panel {
                 width: 42
                 height: 42
                 radius: Theme.radiusSmall
-                color: card.logo.length > 0
+                fill: card.logo.length > 0
                     ? (card.logoTone === "light"
                         ? (Theme.dark ? Theme.onCanvasStrong : Theme.surfaceRaised)
                         : (Theme.dark ? Theme.codeBg : Theme.onCanvasStrong))
@@ -60,7 +62,7 @@ Panel {
                     visible: card.logo.length === 0
                     anchors.fill: parent
                     radius: parent.radius
-                    color: card.monogramBg
+                    fill: card.monogramBg
                     opacity: Theme.dark ? 0.16 : 0.12
                 }
 
@@ -70,7 +72,7 @@ Panel {
                     anchors.centerIn: parent
                     width: 24
                     height: 24
-                    textFormat: Text.RichText
+                    format: Text.RichText
                     text: card.logo.length > 0 ? Nav.picture("/providers/", card.logo, 24, 24, "") : ""
                     Accessible.ignored: true
                 }
@@ -82,7 +84,7 @@ Panel {
                     text: card.monogram
                     color: card.monogramInk
                     font.family: Theme.mono
-                    font.pixelSize: card.monogram.length > 2 ? 12 : 15
+                    font.size: card.monogram.length > 2 ? 12 : 15
                     font.weight: Font.Bold
                     Accessible.ignored: true
                 }
@@ -90,7 +92,7 @@ Panel {
 
             Column {
                 width: Math.max(0, parent.width - tile.width - Theme.s)
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 spacing: 4
 
                 Flow {
@@ -101,11 +103,11 @@ Panel {
                         text: card.name
                         color: Theme.onCanvasStrong
                         font.family: Theme.display
-                        font.pixelSize: 18
+                        font.size: 18
                         font.weight: Font.DemiBold
                         lineHeightMode: Text.FixedHeight
                         lineHeight: 24
-                        wrapMode: Text.Wrap
+                        wrap: Text.Wrap
                     }
 
                     Item {
@@ -116,7 +118,7 @@ Panel {
                         Rectangle {
                             anchors.fill: parent
                             radius: Theme.radiusSmall
-                            color: Theme.accent3
+                            fill: Theme.accent3
                             opacity: Theme.dark ? 0.18 : 0.12
                             border.width: 1
                             border.color: Theme.accent3
@@ -127,7 +129,7 @@ Panel {
                             text: card.badge
                             color: Theme.accent3
                             font.family: Theme.mono
-                            font.pixelSize: 11
+                            font.size: 11
                             font.weight: Font.DemiBold
                         }
                     }
@@ -139,10 +141,10 @@ Panel {
                     text: card.meta
                     color: Theme.textMuted
                     font.family: Theme.mono
-                    font.pixelSize: Theme.captionSize
+                    font.size: Theme.captionSize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.captionLine
-                    wrapMode: Text.Wrap
+                    wrap: Text.Wrap
                 }
             }
         }
@@ -150,15 +152,15 @@ Panel {
         // One line on how the provider connects.
         Text {
             width: parent.width
-            textFormat: Text.RichText
+            format: Text.RichText
             text: card.how
             color: Theme.text
             linkColor: Theme.link
             font.family: Theme.sans
-            font.pixelSize: Theme.bodySize - 1
+            font.size: Theme.bodySize - 1
             lineHeightMode: Text.FixedHeight
             lineHeight: Theme.bodyLine - 2
-            wrapMode: Text.Wrap
+            wrap: Text.Wrap
         }
     }
 }

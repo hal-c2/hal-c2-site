@@ -1,4 +1,8 @@
-import QtQuick
+pragma Scripts: JavaScript
+import Ljos.Ui
+import Ljos.Core
+import Ljos.Layout
+import Ljos.Core as LjosCore
 import Site
 import "../nav.js" as Nav
 import "later.js" as Later
@@ -11,7 +15,7 @@ import "later.js" as Later
 Flickable {
     id: view
 
-    property var router: null
+    property unknown router: null
     property bool wide: true
     // How wide a page may grow: the shell's to say (the HAL shell's is
     // wider than a dashboard's middle column).
@@ -23,17 +27,13 @@ Flickable {
     width: parent ? parent.width : 0
     height: parent ? parent.height : 0
 
-    // A web page: the wheel, the scrollbar, a finger and the keys scroll
-    // it, a mouse drag does not. A drag that starts in a live example is
-    // the example's (an orbit, a slider, a drop), never the page's.
-    acceptedButtons: Qt.NoButton
     contentWidth: width
     contentHeight: column.height
     clip: true
 
     // Once the page shown is laid out, so it is as tall as it was.
     function restore(offset) {
-        Qt.callLater(() => view.contentY = Math.max(0, Math.min(offset, view.contentHeight - view.height)));
+        LjosCore.later(() => view.contentY = Math.max(0, Math.min(offset, view.contentHeight - view.height)));
     }
     function top() {
         view.contentY = 0;
@@ -46,7 +46,7 @@ Flickable {
     // taller or shorter, and the same
     // distance from the top is somewhere else; the reader is put back
     // in the block they were reading instead.
-    property var placeBlock: null
+    property unknown placeBlock: null
     property real placeInto: 0
     // While the page is being laid out again: its height changes as
     // each block takes the new width, and the reader is put back after
@@ -105,7 +105,7 @@ Flickable {
             return;
         view.placing = true;
         settling.restart();
-        Qt.callLater(view.place);
+        LjosCore.later(view.place);
     }
     onWidthChanged: reflowed()
     onMeasureChanged: reflowed()
@@ -137,8 +137,15 @@ Flickable {
     }
     onYChanged: seen()
     onHeightChanged: seen()
-    onParentChanged: Qt.callLater(seen)
-    Component.onCompleted: seen()
+    onParentChanged: LjosCore.later(seen)
+    Component.onCompleted: {
+        // A web page: the wheel, the scrollbar, a finger and the keys scroll
+        // it, a mouse drag does not. A drag that starts in a live example is
+        // the example's (an orbit, a slider, a drop), never the page's.
+        if ("acceptedButtons" in view)
+            view.acceptedButtons = MouseButton.None;
+        seen();
+    }
     Timer {
         id: keeping
         interval: 250
@@ -175,14 +182,14 @@ Flickable {
                 readonly property string route: view.router ? view.router.route : "/"
                 onRouteChanged: view.placeBlock = null
                 width: Math.min(view.measure, view.width - 2 * view.gutter)
-                x: Math.round((view.width - width) / 2)
+                Layout.alignment: Align.HCenter
                 source: Later.pageOf(route)
                 onLoaded: {
                     item.scroller = view;
-                    item.wide = Qt.binding(() => view.wide);
+                    item.wide = bind(() => view.wide);
                     // The whole width the page stands in, for a band that
                     // runs edge to edge behind its column.
-                    item.room = Qt.binding(() => view.width);
+                    item.room = bind(() => view.width);
                 }
             }
         }

@@ -1,13 +1,14 @@
-import QtQuick
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Site
 import "../shells.js" as Shells
 
 // What the reader has chosen for this site: its colour scheme, whether
 // it moves less, and which shell it is shown in. Each is kept for the
 // next visit (scheme.js, motion.js, shells.js); a shell only shows the
 // choices and asks for another.
-QtObject {
+Object {
     id: preferences
 
     // "system", "light" or "dark".
@@ -25,13 +26,13 @@ QtObject {
 
     // Each of the site's shells is one of HAL-C2's own example shells
     // (apps/desktop-ljos/examples), wearing its theme.
-    readonly property var shells: [
+    readonly property unknown shells: [
         { name: "hal", label: t`HAL-C2`, about: t`The default: calm, roomy, in HAL-C2's own colours.` },
         { name: "terminal", label: t`Terminal`, about: t`Tokyo Night and a status line, like the terminal example shell.` },
         { name: "glass", label: t`Glass`, about: t`A graphite window with a translucent sidebar, like the glass example shell.` },
         { name: "dashboard", label: t`Dashboard`, about: t`An icon rail and widgets in Rosé, like the dashboard example shell.` }
     ]
-    readonly property var schemes: [
+    readonly property unknown schemes: [
         { name: "system", label: t`System` },
         { name: "light", label: t`Light` },
         { name: "dark", label: t`Dark` }

@@ -1,6 +1,8 @@
-import QtQuick
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Ljos.Layout
+import Site
 import "../tokens.js" as Tokens
 
 // "You're looking at one." — Four interactive shell tiles (HAL-C2, Terminal,
@@ -17,7 +19,7 @@ Column {
     readonly property int gap: wide ? Theme.m : Theme.s
     readonly property real tileWidth: Math.floor((width - (columns - 1) * gap) / columns)
 
-    readonly property var items: [
+    readonly property unknown items: [
         {
             name: "hal",
             label: t`HAL-C2`,
@@ -70,15 +72,15 @@ Column {
 
             Rectangle {
                 id: tile
-                required property var modelData
+                required property unknown modelData
                 readonly property bool selected: switcher.currentShell === modelData.name
-                readonly property var pal: switcher.paletteFor(modelData.name)
+                readonly property unknown pal: switcher.paletteFor(modelData.name)
                 readonly property int r: switcher.radiusFor(modelData.name)
 
                 width: switcher.tileWidth
                 height: tileBody.implicitHeight + 2 * Theme.s
                 radius: Theme.brackets ? 0 : Theme.radiusLarge
-                color: selected ? Theme.surfaceSelected
+                fill: selected ? Theme.surfaceSelected
                     : hover.containsMouse ? Theme.surfaceHover : Theme.surface
                 border.color: tile.activeFocus ? Theme.focusRing
                     : selected ? Theme.accent : Theme.divider
@@ -93,7 +95,7 @@ Column {
                 Keys.onEnterPressed: switcher.pick(modelData.name)
                 Keys.onSpacePressed: switcher.pick(modelData.name)
 
-                Behavior on color {
+                Behavior on fill {
                     enabled: !Theme.calm
                     ColorAnimation { duration: 140 }
                 }
@@ -135,10 +137,10 @@ Column {
                             anchors.verticalCenter: parent.verticalCenter
                             width: Math.max(0, parent.width - (tile.selected ? activeBadge.width + Theme.xs : 0))
                             text: tile.modelData.label
-                            textFormat: Text.PlainText
+                            format: Text.PlainText
                             color: Theme.text
                             font.family: Theme.sans
-                            font.pixelSize: Theme.bodySize
+                            font.size: Theme.bodySize
                             font.weight: Font.DemiBold
                             elide: Text.ElideRight
                         }
@@ -151,16 +153,16 @@ Column {
                             width: badgeText.implicitWidth + 12
                             height: 20
                             radius: Theme.brackets ? 0 : 10
-                            color: Theme.accent
+                            fill: Theme.accent
 
                             Text {
                                 id: badgeText
                                 anchors.centerIn: parent
                                 text: t`Active`
-                                textFormat: Text.PlainText
+                                format: Text.PlainText
                                 color: Theme.textOnAccent
                                 font.family: Theme.mono
-                                font.pixelSize: Theme.captionSize - 2
+                                font.size: Theme.captionSize - 2
                                 font.weight: Font.Medium
                             }
                         }
@@ -169,21 +171,21 @@ Column {
                     Text {
                         width: parent.width
                         text: tile.modelData.note
-                        textFormat: Text.PlainText
+                        format: Text.PlainText
                         color: Theme.textMuted
                         font.family: Theme.sans
-                        font.pixelSize: Theme.captionSize
+                        font.size: Theme.captionSize
                         lineHeightMode: Text.FixedHeight
                         lineHeight: Theme.captionLine
-                        wrapMode: Text.Wrap
+                        wrap: Text.Wrap
                     }
                 }
 
-                MouseArea {
+                PointerArea {
                     id: hover
                     anchors.fill: parent
                     hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
+                    cursorShape: Cursor.PointingHand
                     onClicked: switcher.pick(tile.modelData.name)
                 }
             }

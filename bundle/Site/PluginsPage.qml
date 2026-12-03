@@ -1,6 +1,8 @@
-import QtQuick
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Ljos.Layout
+import Site
 import "excerpts.js" as Excerpts
 import "../nav.js" as Nav
 
@@ -12,10 +14,10 @@ PageBase {
     readonly property real halfWidth: wide ? Math.floor((page.width - twoColGap) / 2) : page.width
     readonly property real thirdWidth: wide ? Math.floor((page.width - 2 * Theme.m) / 3) : page.width
 
-    readonly property var uiSlots: ["sidebar.footer", "composer.actions", "statusbar", "pages"]
-    readonly property var mcFolders: ["plugin.json", "mc/ (Elixir)", "ui/ (QML)", "assets/"]
+    readonly property unknown uiSlots: ["sidebar.footer", "composer.actions", "statusbar", "pages"]
+    readonly property unknown mcFolders: ["plugin.json", "mc/ (Elixir)", "ui/ (QML)", "assets/"]
 
-    readonly property var capabilities: [
+    readonly property unknown capabilities: [
         {
             mark: "01",
             title: t`Pages`,
@@ -60,12 +62,12 @@ PageBase {
         }
     ]
 
-    readonly property var pluginKinds: [
+    readonly property unknown pluginKinds: [
         "providerAdapter", "mcpToolPack", "gitHost",
         "notificationChannel", "textGeneration", "extension"
     ]
 
-    readonly property var trustPoints: [
+    readonly property unknown trustPoints: [
         {
             mark: "01",
             title: t`Explicit permissions, with reasons`,
@@ -88,7 +90,7 @@ PageBase {
         }
     ]
 
-    readonly property var bundledPlugins: [
+    readonly property unknown bundledPlugins: [
         {
             name: t`Code Review`,
             uses: t`pull requests · agent tools`,
@@ -147,15 +149,15 @@ PageBase {
                 Rectangle {
                     width: 24
                     height: 2
-                    anchors.verticalCenter: parent.verticalCenter
-                    color: Theme.accent
+                    Layout.alignment: Align.VCenter
+                    fill: Theme.accent
                 }
                 Text {
                     text: t`PLUGINS`
-                    textFormat: Text.PlainText
+                    format: Text.PlainText
                     color: Theme.accent2Text
                     font.family: Theme.mono
-                    font.pixelSize: Theme.captionSize
+                    font.size: Theme.captionSize
                     font.weight: Font.Medium
                 }
             }
@@ -170,13 +172,13 @@ PageBase {
             Text {
                 width: Math.min(parent.width, Theme.measure)
                 text: t`Extend HAL-C2 from a single-file status-bar widget up to server plugins that add pages, manage providers, and give every coding agent new tools.`
-                textFormat: Text.PlainText
+                format: Text.PlainText
                 color: Theme.textMuted
                 font.family: Theme.sans
-                font.pixelSize: page.wide ? Theme.subtitleSize : Theme.bodySize
+                font.size: page.wide ? Theme.subtitleSize : Theme.bodySize
                 lineHeightMode: Text.FixedHeight
                 lineHeight: page.wide ? Theme.subtitleLine : Theme.bodyLine
-                wrapMode: Text.Wrap
+                wrap: Text.Wrap
             }
         }
 
@@ -201,27 +203,27 @@ PageBase {
                             width: uiKindLbl.implicitWidth + 14
                             height: 22
                             radius: Theme.brackets ? 0 : Theme.radiusSmall
-                            color: Theme.surfaceSelected
+                            fill: Theme.surfaceSelected
                             border.color: Theme.accent
                             border.width: 1
                             Text {
                                 id: uiKindLbl
                                 anchors.centerIn: parent
                                 text: t`UI PLUGINS`
-                                textFormat: Text.PlainText
+                                format: Text.PlainText
                                 color: Theme.accent
                                 font.family: Theme.mono
-                                font.pixelSize: Theme.captionSize - 2
+                                font.size: Theme.captionSize - 2
                                 font.weight: Font.DemiBold
                             }
                         }
                         Text {
-                            anchors.verticalCenter: parent.verticalCenter
+                            Layout.alignment: Align.VCenter
                             text: t`Desktop + Terminal`
-                            textFormat: Text.PlainText
+                            format: Text.PlainText
                             color: Theme.textMuted
                             font.family: Theme.mono
-                            font.pixelSize: Theme.captionSize - 1
+                            font.size: Theme.captionSize - 1
                         }
                     }
 
@@ -235,13 +237,13 @@ PageBase {
                     Text {
                         width: parent.width
                         text: t`Drop a QML file into your plugins folder — or load one from a URL. Saving reloads it live while a broken edit keeps the last working version running. Stick to Text, Row, Column, Rectangle, and Timer and the same file runs in the terminal client too.`
-                        textFormat: Text.PlainText
+                        format: Text.PlainText
                         color: Theme.textMuted
                         font.family: Theme.sans
-                        font.pixelSize: Theme.bodySize - 1
+                        font.size: Theme.bodySize - 1
                         lineHeightMode: Text.FixedHeight
                         lineHeight: Theme.bodyLine - 2
-                        wrapMode: Text.Wrap
+                        wrap: Text.Wrap
                     }
 
                     Flow {
@@ -254,17 +256,17 @@ PageBase {
                                 width: Math.min(slotTxt.implicitWidth + 14, parent.width)
                                 height: 24
                                 radius: Theme.brackets ? 0 : Theme.radiusSmall
-                                color: Theme.surfaceRaised
+                                fill: Theme.surfaceRaised
                                 border.color: Theme.divider
                                 border.width: 1
                                 Text {
                                     id: slotTxt
                                     anchors.centerIn: parent
                                     text: modelData
-                                    textFormat: Text.PlainText
+                                    format: Text.PlainText
                                     color: Theme.text
                                     font.family: Theme.mono
-                                    font.pixelSize: Theme.captionSize - 2
+                                    font.size: Theme.captionSize - 2
                                 }
                             }
                         }
@@ -297,27 +299,27 @@ PageBase {
                             width: mcKindLbl.implicitWidth + 14
                             height: 22
                             radius: Theme.brackets ? 0 : Theme.radiusSmall
-                            color: Theme.surfaceRaised
+                            fill: Theme.surfaceRaised
                             border.color: Theme.accent2
                             border.width: 1
                             Text {
                                 id: mcKindLbl
                                 anchors.centerIn: parent
                                 text: t`MC PLUGINS`
-                                textFormat: Text.PlainText
+                                format: Text.PlainText
                                 color: Theme.accent2Text
                                 font.family: Theme.mono
-                                font.pixelSize: Theme.captionSize - 2
+                                font.size: Theme.captionSize - 2
                                 font.weight: Font.DemiBold
                             }
                         }
                         Text {
-                            anchors.verticalCenter: parent.verticalCenter
+                            Layout.alignment: Align.VCenter
                             text: t`Elixir + QML`
-                            textFormat: Text.PlainText
+                            format: Text.PlainText
                             color: Theme.textMuted
                             font.family: Theme.mono
-                            font.pixelSize: Theme.captionSize - 1
+                            font.size: Theme.captionSize - 1
                         }
                     }
 
@@ -331,13 +333,13 @@ PageBase {
                     Text {
                         width: parent.width
                         text: t`An MC plugin is a folder on your Mission Control server with a plugin.json manifest, Elixir code in mc/, QML parts in ui/, and assets/. It runs on the machine and reaches every connected desktop, terminal, or phone.`
-                        textFormat: Text.PlainText
+                        format: Text.PlainText
                         color: Theme.textMuted
                         font.family: Theme.sans
-                        font.pixelSize: Theme.bodySize - 1
+                        font.size: Theme.bodySize - 1
                         lineHeightMode: Text.FixedHeight
                         lineHeight: Theme.bodyLine - 2
-                        wrapMode: Text.Wrap
+                        wrap: Text.Wrap
                     }
 
                     Flow {
@@ -350,17 +352,17 @@ PageBase {
                                 width: Math.min(dirTxt.implicitWidth + 14, parent.width)
                                 height: 24
                                 radius: Theme.brackets ? 0 : Theme.radiusSmall
-                                color: Theme.surfaceRaised
+                                fill: Theme.surfaceRaised
                                 border.color: Theme.divider
                                 border.width: 1
                                 Text {
                                     id: dirTxt
                                     anchors.centerIn: parent
                                     text: modelData
-                                    textFormat: Text.PlainText
+                                    format: Text.PlainText
                                     color: Theme.text
                                     font.family: Theme.mono
-                                    font.pixelSize: Theme.captionSize - 2
+                                    font.size: Theme.captionSize - 2
                                 }
                             }
                         }
@@ -404,13 +406,13 @@ PageBase {
                 Text {
                     width: Math.min(parent.width, Theme.measure)
                     text: t`A UI plugin declares a Contribution naming the slot it targets — sidebar.footer, composer.actions, or statusbar — and HAL-C2 places it there automatically.`
-                    textFormat: Text.PlainText
+                    format: Text.PlainText
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.Wrap
+                    wrap: Text.Wrap
                 }
             }
 
@@ -446,13 +448,13 @@ PageBase {
                 Text {
                     width: Math.min(parent.width, Theme.measure)
                     text: t`Running plugins extend both the workspace you see and the tools your agents can call.`
-                    textFormat: Text.PlainText
+                    format: Text.PlainText
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.Wrap
+                    wrap: Text.Wrap
                 }
             }
 
@@ -464,7 +466,7 @@ PageBase {
                     model: page.capabilities
 
                     FeatureCard {
-                        required property var modelData
+                        required property unknown modelData
                         width: page.thirdWidth
                         mark: modelData.mark
                         title: modelData.title
@@ -486,10 +488,10 @@ PageBase {
 
                     Text {
                         text: t`PLUGIN KINDS`
-                        textFormat: Text.PlainText
+                        format: Text.PlainText
                         color: Theme.accent2Text
                         font.family: Theme.mono
-                        font.pixelSize: Theme.captionSize - 1
+                        font.size: Theme.captionSize - 1
                         font.weight: Font.Medium
                     }
 
@@ -504,17 +506,17 @@ PageBase {
                                 width: Math.min(kindTxt.implicitWidth + 16, parent.width)
                                 height: 28
                                 radius: Theme.brackets ? 0 : Theme.radiusSmall
-                                color: Theme.surfaceRaised
+                                fill: Theme.surfaceRaised
                                 border.color: Theme.divider
                                 border.width: 1
                                 Text {
                                     id: kindTxt
                                     anchors.centerIn: parent
                                     text: modelData
-                                    textFormat: Text.PlainText
+                                    format: Text.PlainText
                                     color: Theme.text
                                     font.family: Theme.mono
-                                    font.pixelSize: Theme.captionSize - 1
+                                    font.size: Theme.captionSize - 1
                                 }
                             }
                         }
@@ -549,13 +551,13 @@ PageBase {
                 Text {
                     width: Math.min(parent.width, Theme.measure)
                     text: t`Nothing runs behind your back. Permissions are explained up front, updates never silently expand access, and you can check code before turning it on.`
-                    textFormat: Text.PlainText
+                    format: Text.PlainText
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.Wrap
+                    wrap: Text.Wrap
                 }
             }
 
@@ -567,7 +569,7 @@ PageBase {
                     model: page.trustPoints
 
                     Panel {
-                        required property var modelData
+                        required property unknown modelData
                         width: page.halfWidth
                         padding: Theme.m
                         raised: true
@@ -581,15 +583,15 @@ PageBase {
                                 Rectangle {
                                     width: 3
                                     height: 14
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    color: Theme.accent
+                                    Layout.alignment: Align.VCenter
+                                    fill: Theme.accent
                                 }
                                 Text {
                                     text: modelData.mark
-                                    textFormat: Text.PlainText
+                                    format: Text.PlainText
                                     color: Theme.accent2Text
                                     font.family: Theme.mono
-                                    font.pixelSize: Theme.captionSize
+                                    font.size: Theme.captionSize
                                     font.weight: Font.Medium
                                 }
                             }
@@ -597,24 +599,24 @@ PageBase {
                             Text {
                                 width: parent.width
                                 text: modelData.title
-                                textFormat: Text.PlainText
+                                format: Text.PlainText
                                 color: Theme.text
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.subtitleSize
+                                font.size: Theme.subtitleSize
                                 font.weight: Font.DemiBold
-                                wrapMode: Text.Wrap
+                                wrap: Text.Wrap
                             }
 
                             Text {
                                 width: parent.width
                                 text: modelData.body
-                                textFormat: Text.PlainText
+                                format: Text.PlainText
                                 color: Theme.textMuted
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.bodySize - 1
+                                font.size: Theme.bodySize - 1
                                 lineHeightMode: Text.FixedHeight
                                 lineHeight: Theme.bodyLine - 2
-                                wrapMode: Text.Wrap
+                                wrap: Text.Wrap
                             }
                         }
                     }
@@ -648,13 +650,13 @@ PageBase {
                 Text {
                     width: Math.min(parent.width, Theme.measure)
                     text: t`Eight MC plugins ship with every Mission Control. Switch any of them on or off, or place a folder with the same name in your plugins directory to override it.`
-                    textFormat: Text.PlainText
+                    format: Text.PlainText
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.Wrap
+                    wrap: Text.Wrap
                 }
             }
 
@@ -666,7 +668,7 @@ PageBase {
                     model: page.bundledPlugins
 
                     Panel {
-                        required property var modelData
+                        required property unknown modelData
                         width: page.halfWidth
                         padding: Theme.m
 
@@ -683,10 +685,10 @@ PageBase {
                                     anchors.verticalCenter: parent.verticalCenter
                                     width: Math.max(0, parent.width - (page.wide ? plugUses.implicitWidth + Theme.s : 0))
                                     text: modelData.name
-                                    textFormat: Text.PlainText
+                                    format: Text.PlainText
                                     color: Theme.text
                                     font.family: Theme.sans
-                                    font.pixelSize: Theme.subtitleSize
+                                    font.size: Theme.subtitleSize
                                     font.weight: Font.DemiBold
                                     elide: Text.ElideRight
                                 }
@@ -697,10 +699,10 @@ PageBase {
                                     x: parent.width - width
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: modelData.uses
-                                    textFormat: Text.PlainText
+                                    format: Text.PlainText
                                     color: Theme.accent2Text
                                     font.family: Theme.mono
-                                    font.pixelSize: Theme.captionSize - 1
+                                    font.size: Theme.captionSize - 1
                                 }
                             }
 
@@ -708,23 +710,23 @@ PageBase {
                                 visible: !page.wide
                                 width: parent.width
                                 text: modelData.uses
-                                textFormat: Text.PlainText
+                                format: Text.PlainText
                                 color: Theme.accent2Text
                                 font.family: Theme.mono
-                                font.pixelSize: Theme.captionSize - 1
-                                wrapMode: Text.Wrap
+                                font.size: Theme.captionSize - 1
+                                wrap: Text.Wrap
                             }
 
                             Text {
                                 width: parent.width
                                 text: modelData.about
-                                textFormat: Text.PlainText
+                                format: Text.PlainText
                                 color: Theme.textMuted
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.bodySize - 1
+                                font.size: Theme.bodySize - 1
                                 lineHeightMode: Text.FixedHeight
                                 lineHeight: Theme.bodyLine - 2
-                                wrapMode: Text.Wrap
+                                wrap: Text.Wrap
                             }
                         }
                     }

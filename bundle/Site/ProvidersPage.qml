@@ -1,6 +1,8 @@
-import QtQuick
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Ljos.Layout
+import Site
 
 // /providers/: every coding agent you already subscribe to, controlled from
 // one surface—how each connects, four ways to combine them, and where
@@ -30,15 +32,15 @@ PageBase {
                     text: t`PROVIDERS`
                     color: Theme.accent
                     font.family: Theme.mono
-                    font.pixelSize: Theme.captionSize
+                    font.size: Theme.captionSize
                     font.weight: Font.DemiBold
                     font.letterSpacing: 1.2
-                    anchors.verticalCenter: parent.verticalCenter
+                    Layout.alignment: Align.VCenter
                 }
                 Rectangle {
                     width: 48
                     height: 1
-                    anchors.verticalCenter: parent.verticalCenter
+                    Layout.alignment: Align.VCenter
                     gradient: Gradient {
                         orientation: Gradient.Horizontal
                         GradientStop { position: 0.0; color: Theme.accent }
@@ -61,10 +63,10 @@ PageBase {
                 text: t`HAL-C2 drives the coding agents already signed in on your machine—Claude Code, Codex, Cursor, Grok Build, OpenCode, Google Antigravity, Pi, Muse Code, and any ACP Registry agent—with the subscriptions you already have.`
                 color: Theme.textMuted
                 font.family: Theme.sans
-                font.pixelSize: page.wide ? Theme.subtitleSize : Theme.bodySize
+                font.size: page.wide ? Theme.subtitleSize : Theme.bodySize
                 lineHeightMode: Text.FixedHeight
                 lineHeight: page.wide ? Theme.subtitleLine : Theme.bodyLine
-                wrapMode: Text.Wrap
+                wrap: Text.Wrap
             }
         }
 
@@ -201,7 +203,7 @@ PageBase {
                     text: t`MULTI-PROVIDER WORKFLOWS`
                     color: Theme.accent
                     font.family: Theme.mono
-                    font.pixelSize: Theme.captionSize
+                    font.size: Theme.captionSize
                     font.weight: Font.DemiBold
                     font.letterSpacing: 1.2
                 }
@@ -219,10 +221,10 @@ PageBase {
                     text: t`You do not have to pick one vendor for an entire repository—or even for a single thread.`
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.Wrap
+                    wrap: Text.Wrap
                 }
             }
 
@@ -251,7 +253,7 @@ PageBase {
                     text: t`TRANSPARENCY`
                     color: Theme.accent2Text
                     font.family: Theme.mono
-                    font.pixelSize: Theme.captionSize
+                    font.size: Theme.captionSize
                     font.weight: Font.DemiBold
                     font.letterSpacing: 1.2
                 }
@@ -269,10 +271,10 @@ PageBase {
                     text: t`Every agent harness exposes different controls. HAL-C2 adapts to what each provider actually supports rather than hiding gaps behind guesswork.`
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.Wrap
+                    wrap: Text.Wrap
                 }
             }
 
@@ -301,7 +303,7 @@ PageBase {
                             text: t`CAPABILITIES`
                             color: Theme.accent
                             font.family: Theme.mono
-                            font.pixelSize: Theme.captionSize
+                            font.size: Theme.captionSize
                             font.weight: Font.DemiBold
                             font.letterSpacing: 1.1
                         }
@@ -317,10 +319,10 @@ PageBase {
                             text: t`Behaviour in HAL-C2 follows what a harness declares it can do, never hardcoded guesses by brand name. When a provider cannot roll back a turn or support an action, HAL-C2 tells you plainly instead of faking it.`
                             color: Theme.textMuted
                             font.family: Theme.sans
-                            font.pixelSize: Theme.bodySize
+                            font.size: Theme.bodySize
                             lineHeightMode: Text.FixedHeight
                             lineHeight: Theme.bodyLine
-                            wrapMode: Text.Wrap
+                            wrap: Text.Wrap
                         }
                     }
                 }
@@ -344,7 +346,7 @@ PageBase {
                                 text: t`USAGE LIMITS`
                                 color: Theme.accent2Text
                                 font.family: Theme.mono
-                                font.pixelSize: Theme.captionSize
+                                font.size: Theme.captionSize
                                 font.weight: Font.DemiBold
                                 font.letterSpacing: 1.1
                             }
@@ -360,10 +362,10 @@ PageBase {
                                 text: t`Track session usage and rate limits across connected accounts and machines. Built-in usage-limit meters cover Claude Code, Codex, and Grok Build.`
                                 color: Theme.textMuted
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.bodySize
+                                font.size: Theme.bodySize
                                 lineHeightMode: Text.FixedHeight
                                 lineHeight: Theme.bodyLine
-                                wrapMode: Text.Wrap
+                                wrap: Text.Wrap
                             }
                         }
 
@@ -372,7 +374,7 @@ PageBase {
                             width: parent.width
                             height: metersCol.implicitHeight + 2 * Theme.s
                             radius: Theme.radiusSmall
-                            color: Theme.stage
+                            fill: Theme.stage
                             border.width: 1
                             border.color: Theme.stageEdge
 
@@ -391,20 +393,20 @@ PageBase {
                                         text: t`Claude Code`
                                         color: Theme.text
                                         font.family: Theme.mono
-                                        font.pixelSize: 12
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        font.size: 12
+                                        Layout.alignment: Align.VCenter
                                     }
                                     Rectangle {
                                         width: Math.max(40, parent.width - 96 - Theme.s)
                                         height: 6
                                         radius: 3
-                                        color: Theme.divider
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        fill: Theme.divider
+                                        Layout.alignment: Align.VCenter
                                         Rectangle {
                                             width: Math.round(parent.width * 0.64)
                                             height: parent.height
                                             radius: 3
-                                            color: Theme.accent
+                                            fill: Theme.accent
                                         }
                                     }
                                 }
@@ -417,20 +419,20 @@ PageBase {
                                         text: t`Codex`
                                         color: Theme.text
                                         font.family: Theme.mono
-                                        font.pixelSize: 12
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        font.size: 12
+                                        Layout.alignment: Align.VCenter
                                     }
                                     Rectangle {
                                         width: Math.max(40, parent.width - 96 - Theme.s)
                                         height: 6
                                         radius: 3
-                                        color: Theme.divider
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        fill: Theme.divider
+                                        Layout.alignment: Align.VCenter
                                         Rectangle {
                                             width: Math.round(parent.width * 0.42)
                                             height: parent.height
                                             radius: 3
-                                            color: Theme.accent2
+                                            fill: Theme.accent2
                                         }
                                     }
                                 }
@@ -443,20 +445,20 @@ PageBase {
                                         text: t`Grok Build`
                                         color: Theme.text
                                         font.family: Theme.mono
-                                        font.pixelSize: 12
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        font.size: 12
+                                        Layout.alignment: Align.VCenter
                                     }
                                     Rectangle {
                                         width: Math.max(40, parent.width - 96 - Theme.s)
                                         height: 6
                                         radius: 3
-                                        color: Theme.divider
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        fill: Theme.divider
+                                        Layout.alignment: Align.VCenter
                                         Rectangle {
                                             width: Math.round(parent.width * 0.28)
                                             height: parent.height
                                             radius: 3
-                                            color: Theme.accent3
+                                            fill: Theme.accent3
                                         }
                                     }
                                 }
@@ -508,10 +510,10 @@ PageBase {
                     text: t`Download the MC server for your machine, or see how HAL-C2 connects providers with flows and plugins.`
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.Wrap
+                    wrap: Text.Wrap
                 }
 
                 Flow {

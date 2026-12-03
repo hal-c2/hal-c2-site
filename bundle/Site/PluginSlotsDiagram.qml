@@ -1,6 +1,8 @@
-import QtQuick
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Ljos.Layout
+import Site
 
 // QML-drawn diagram of the HAL-C2 window with UI plugin slots highlighted
 // (`sidebar.footer`, `composer.actions`, `statusbar`) and a plugin snapping
@@ -13,7 +15,7 @@ Panel {
     property bool userPicked: false
     property real pulse: 0
 
-    readonly property var slotInfo: [
+    readonly property unknown slotInfo: [
         {
             name: "sidebar.footer",
             where: t`Under the thread list`,
@@ -31,7 +33,7 @@ Panel {
         }
     ]
 
-    readonly property var current: slotInfo[activeSlot]
+    readonly property unknown current: slotInfo[activeSlot]
 
     padding: wide ? Theme.l : Theme.m
     raised: true
@@ -67,14 +69,14 @@ Panel {
 
                 Rectangle {
                     id: pill
-                    required property var modelData
+                    required property unknown modelData
                     required property int index
                     readonly property bool selected: diagram.activeSlot === index
 
                     width: Math.min(pillText.implicitWidth + 22, parent.width)
                     height: 32
                     radius: Theme.brackets ? 0 : Theme.radiusSmall
-                    color: selected ? Theme.surfaceSelected
+                    fill: selected ? Theme.surfaceSelected
                         : pillMouse.containsMouse ? Theme.surfaceHover : Theme.surfaceRaised
                     border.color: pill.activeFocus ? Theme.focusRing
                         : selected ? Theme.accent : Theme.divider
@@ -100,18 +102,18 @@ Panel {
                         id: pillText
                         anchors.centerIn: parent
                         text: pill.modelData.name
-                        textFormat: Text.PlainText
+                        format: Text.PlainText
                         color: pill.selected ? Theme.accent : Theme.textMuted
                         font.family: Theme.mono
-                        font.pixelSize: Theme.captionSize
+                        font.size: Theme.captionSize
                         font.weight: pill.selected ? Font.DemiBold : Font.Normal
                     }
 
-                    MouseArea {
+                    PointerArea {
                         id: pillMouse
                         anchors.fill: parent
                         hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
+                        cursorShape: Cursor.PointingHand
                         onClicked: {
                             diagram.userPicked = true;
                             diagram.activeSlot = pill.index;
@@ -127,7 +129,7 @@ Panel {
             width: parent.width
             height: diagram.wide ? 280 : 252
             radius: Theme.brackets ? 0 : Theme.radius
-            color: Theme.stage
+            fill: Theme.stage
             border.color: Theme.divider
             border.width: 1
             clip: true
@@ -142,7 +144,7 @@ Panel {
                 y: 1
                 width: Math.max(0, win.width - 2)
                 height: win.topH
-                color: Theme.surface
+                fill: Theme.surface
 
                 Row {
                     x: 12
@@ -153,17 +155,17 @@ Panel {
                         width: threadsLbl.implicitWidth + 16
                         height: 22
                         radius: Theme.brackets ? 0 : 4
-                        color: Theme.surfaceRaised
+                        fill: Theme.surfaceRaised
                         border.color: Theme.divider
                         border.width: 1
                         Text {
                             id: threadsLbl
                             anchors.centerIn: parent
                             text: t`Threads`
-                            textFormat: Text.PlainText
+                            format: Text.PlainText
                             color: Theme.text
                             font.family: Theme.sans
-                            font.pixelSize: Theme.captionSize - 1
+                            font.size: Theme.captionSize - 1
                             font.weight: Font.Medium
                         }
                     }
@@ -172,17 +174,17 @@ Panel {
                         width: tabLbl.implicitWidth + 16
                         height: 22
                         radius: Theme.brackets ? 0 : 4
-                        color: "transparent"
+                        fill: "transparent"
                         border.color: Theme.divider
                         border.width: 1
                         Text {
                             id: tabLbl
                             anchors.centerIn: parent
                             text: t`Reviews`
-                            textFormat: Text.PlainText
+                            format: Text.PlainText
                             color: Theme.textMuted
                             font.family: Theme.sans
-                            font.pixelSize: Theme.captionSize - 1
+                            font.size: Theme.captionSize - 1
                         }
                     }
                 }
@@ -191,7 +193,7 @@ Panel {
                     y: parent.height - 1
                     width: parent.width
                     height: 1
-                    color: Theme.divider
+                    fill: Theme.divider
                 }
             }
 
@@ -202,7 +204,7 @@ Panel {
                 y: win.topH + 1
                 width: win.sideW
                 height: Math.max(0, win.height - win.topH - win.statusH - 2)
-                color: Theme.surface
+                fill: Theme.surface
 
                 Column {
                     x: 10
@@ -217,7 +219,7 @@ Panel {
                             width: Math.round(parent.width * (index === 0 ? 0.95 : index === 1 ? 0.78 : 0.65))
                             height: index === 0 ? 12 : 8
                             radius: Theme.brackets ? 0 : 3
-                            color: index === 0 ? Theme.surfaceSelected : Theme.surfaceRaised
+                            fill: index === 0 ? Theme.surfaceSelected : Theme.surfaceRaised
                             border.color: index === 0 ? Theme.accent : "transparent"
                             border.width: index === 0 ? 1 : 0
                         }
@@ -233,7 +235,7 @@ Panel {
                     width: Math.max(0, parent.width - 16)
                     height: 36
                     radius: Theme.brackets ? 0 : Theme.radiusSmall
-                    color: active ? Theme.surfaceSelected : Theme.surfaceRaised
+                    fill: active ? Theme.surfaceSelected : Theme.surfaceRaised
                     border.color: active ? Theme.accent : Theme.divider
                     border.width: active ? 2 : 1
 
@@ -247,29 +249,28 @@ Panel {
                         anchors.verticalCenter: parent.verticalCenter
                         width: Math.max(0, parent.width - 16)
                         text: sidebarFooterSlot.active ? diagram.slotInfo[0].sample : "sidebar.footer"
-                        textFormat: Text.PlainText
+                        format: Text.PlainText
                         color: sidebarFooterSlot.active ? Theme.accent : Theme.textMuted
                         font.family: Theme.mono
-                        font.pixelSize: Theme.captionSize - 2
+                        font.size: Theme.captionSize - 2
                         font.weight: sidebarFooterSlot.active ? Font.DemiBold : Font.Normal
                         elide: Text.ElideRight
                     }
 
-                    MouseArea {
-                        anchors.fill: parent
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: {
+                    Tap {
+                        gesturePolicy: Tap.ReleaseWithinBounds; longPressThreshold: 0
+                        onTapped: {
                             diagram.userPicked = true;
                             diagram.activeSlot = 0;
                         }
-                    }
+                    } Hover { cursorShape: Cursor.PointingHand }
                 }
 
                 Rectangle {
                     x: parent.width - 1
                     width: 1
                     height: parent.height
-                    color: Theme.divider
+                    fill: Theme.divider
                 }
             }
 
@@ -292,7 +293,7 @@ Panel {
                         width: Math.round(parent.width * 0.68)
                         height: 22
                         radius: Theme.brackets ? 0 : Theme.radiusSmall
-                        color: Theme.surface
+                        fill: Theme.surface
                         border.color: Theme.divider
                         border.width: 1
                     }
@@ -300,13 +301,13 @@ Panel {
                         width: Math.round(parent.width * 0.88)
                         height: 8
                         radius: Theme.brackets ? 0 : 3
-                        color: Theme.surfaceRaised
+                        fill: Theme.surfaceRaised
                     }
                     Rectangle {
                         width: Math.round(parent.width * 0.72)
                         height: 8
                         radius: Theme.brackets ? 0 : 3
-                        color: Theme.surfaceRaised
+                        fill: Theme.surfaceRaised
                     }
                 }
 
@@ -318,7 +319,7 @@ Panel {
                     width: Math.max(0, parent.width - 28)
                     height: 46
                     radius: Theme.brackets ? 0 : Theme.radiusSmall
-                    color: Theme.surface
+                    fill: Theme.surface
                     border.color: Theme.divider
                     border.width: 1
 
@@ -327,10 +328,10 @@ Panel {
                         anchors.verticalCenter: parent.verticalCenter
                         visible: diagram.wide
                         text: t`Ask an agent…`
-                        textFormat: Text.PlainText
+                        format: Text.PlainText
                         color: Theme.textMuted
                         font.family: Theme.sans
-                        font.pixelSize: Theme.captionSize
+                        font.size: Theme.captionSize
                     }
 
                     // SLOT 1: composer.actions
@@ -342,7 +343,7 @@ Panel {
                         width: Math.min(composerSlotTxt.implicitWidth + 16, parent.width - sendPill.width - 24)
                         height: 28
                         radius: Theme.brackets ? 0 : Theme.radiusSmall
-                        color: active ? Theme.surfaceSelected : Theme.surfaceRaised
+                        fill: active ? Theme.surfaceSelected : Theme.surfaceRaised
                         border.color: active ? Theme.accent : Theme.divider
                         border.width: active ? 2 : 1
 
@@ -356,22 +357,21 @@ Panel {
                             anchors.centerIn: parent
                             width: Math.min(implicitWidth, parent.width - 10)
                             text: composerSlot.active ? diagram.slotInfo[1].sample : "composer.actions"
-                            textFormat: Text.PlainText
+                            format: Text.PlainText
                             color: composerSlot.active ? Theme.accent : Theme.textMuted
                             font.family: Theme.mono
-                            font.pixelSize: Theme.captionSize - 2
+                            font.size: Theme.captionSize - 2
                             font.weight: composerSlot.active ? Font.DemiBold : Font.Normal
                             elide: Text.ElideRight
                         }
 
-                        MouseArea {
-                            anchors.fill: parent
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: {
+                        Tap {
+                            gesturePolicy: Tap.ReleaseWithinBounds; longPressThreshold: 0
+                            onTapped: {
                                 diagram.userPicked = true;
                                 diagram.activeSlot = 1;
                             }
-                        }
+                        } Hover { cursorShape: Cursor.PointingHand }
                     }
 
                     Rectangle {
@@ -381,15 +381,15 @@ Panel {
                         width: 28
                         height: 28
                         radius: Theme.brackets ? 0 : Theme.radiusSmall
-                        color: Theme.accent
+                        fill: Theme.accent
 
                         Text {
                             anchors.centerIn: parent
                             text: "↑"
-                            textFormat: Text.PlainText
+                            format: Text.PlainText
                             color: Theme.textOnAccent
-                            font.pixelSize: 13
-                            font.bold: true
+                            font.size: 13
+                            font.weight: Font.Bold
                         }
                     }
                 }
@@ -402,22 +402,22 @@ Panel {
                 y: win.height - win.statusH - 1
                 width: Math.max(0, win.width - 2)
                 height: win.statusH
-                color: Theme.surface
+                fill: Theme.surface
 
                 Rectangle {
                     width: parent.width
                     height: 1
-                    color: Theme.divider
+                    fill: Theme.divider
                 }
 
                 Text {
                     x: 12
                     anchors.verticalCenter: parent.verticalCenter
                     text: t`HAL-C2 · connected`
-                    textFormat: Text.PlainText
+                    format: Text.PlainText
                     color: Theme.textMuted
                     font.family: Theme.mono
-                    font.pixelSize: Theme.captionSize - 2
+                    font.size: Theme.captionSize - 2
                 }
 
                 // SLOT 2: statusbar
@@ -429,7 +429,7 @@ Panel {
                     width: statusSlotTxt.implicitWidth + 16
                     height: 22
                     radius: Theme.brackets ? 0 : 4
-                    color: active ? Theme.surfaceSelected : Theme.surfaceRaised
+                    fill: active ? Theme.surfaceSelected : Theme.surfaceRaised
                     border.color: active ? Theme.accent : Theme.divider
                     border.width: active ? 2 : 1
 
@@ -442,21 +442,20 @@ Panel {
                         id: statusSlotTxt
                         anchors.centerIn: parent
                         text: statusSlot.active ? diagram.slotInfo[2].sample : "statusbar"
-                        textFormat: Text.PlainText
+                        format: Text.PlainText
                         color: statusSlot.active ? Theme.accent : Theme.textMuted
                         font.family: Theme.mono
-                        font.pixelSize: Theme.captionSize - 2
+                        font.size: Theme.captionSize - 2
                         font.weight: statusSlot.active ? Font.DemiBold : Font.Normal
                     }
 
-                    MouseArea {
-                        anchors.fill: parent
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: {
+                    Tap {
+                        gesturePolicy: Tap.ReleaseWithinBounds; longPressThreshold: 0
+                        onTapped: {
                             diagram.userPicked = true;
                             diagram.activeSlot = 2;
                         }
-                    }
+                    } Hover { cursorShape: Cursor.PointingHand }
                 }
             }
 
@@ -479,7 +478,7 @@ Panel {
                 width: snapTxt.implicitWidth + 16
                 height: 24
                 radius: Theme.brackets ? 0 : 12
-                color: Theme.accent
+                fill: Theme.accent
 
                 Behavior on x {
                     enabled: !Theme.calm
@@ -494,10 +493,10 @@ Panel {
                     id: snapTxt
                     anchors.centerIn: parent
                     text: "slot: \"" + diagram.current.name + "\""
-                    textFormat: Text.PlainText
+                    format: Text.PlainText
                     color: Theme.textOnAccent
                     font.family: Theme.mono
-                    font.pixelSize: Theme.captionSize - 2
+                    font.size: Theme.captionSize - 2
                     font.weight: Font.DemiBold
                 }
             }
@@ -507,13 +506,13 @@ Panel {
         Text {
             width: parent.width
             text: t`${diagram.current.name} — ${diagram.current.where}. Click any slot above to snap a contribution in.`
-            textFormat: Text.PlainText
+            format: Text.PlainText
             color: Theme.textMuted
             font.family: Theme.sans
-            font.pixelSize: Theme.captionSize
+            font.size: Theme.captionSize
             lineHeightMode: Text.FixedHeight
             lineHeight: Theme.captionLine
-            wrapMode: Text.Wrap
+            wrap: Text.Wrap
         }
     }
 }

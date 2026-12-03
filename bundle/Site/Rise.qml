@@ -1,4 +1,7 @@
-import QtQuick
+pragma Scripts: JavaScript
+import Ljos.Ui
+import Ljos.Core
+import Ljos.Layout
 import Site
 import "../nav.js" as Nav
 
@@ -33,7 +36,7 @@ Item {
     Component.onCompleted: {
         if (!Nav.inBrowser())
             return;
-        Qt.callLater(() => {
+        later(() => {
             var at = rise.mapToItem(null, 0, 0);
             armed = Viewing.viewBottom > 0 && at.y >= Viewing.viewBottom;
         });

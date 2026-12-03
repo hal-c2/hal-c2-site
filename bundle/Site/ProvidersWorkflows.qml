@@ -1,6 +1,8 @@
-import QtQuick
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Ljos.Layout
+import Site
 
 // "Four ways to use more than one" — the heart of /providers/.
 // Each workflow pairs short, calm prose with a theme-driven QML diagram
@@ -43,16 +45,16 @@ Column {
                         text: "01"
                         color: Theme.accent
                         font.family: Theme.mono
-                        font.pixelSize: Theme.captionSize
+                        font.size: Theme.captionSize
                         font.weight: Font.DemiBold
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                     }
                     Rectangle {
                         width: 28
                         height: 1
-                        color: Theme.accent
+                        fill: Theme.accent
                         opacity: 0.55
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                     }
                 }
                 Heading {
@@ -67,10 +69,10 @@ Column {
                     text: t`Start one thread on Claude Code and another on Codex, or switch provider and model right in the composer before sending your next message. Everything stays in one sidebar.`
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.Wrap
+                    wrap: Text.Wrap
                 }
             }
 
@@ -82,7 +84,7 @@ Column {
                 width: way1.stageWidth
                 height: d1Col.implicitHeight + 2 * Theme.m
                 radius: Theme.radius
-                color: Theme.stage
+                fill: Theme.stage
                 border.width: 1
                 border.color: Theme.stageEdge
 
@@ -98,7 +100,7 @@ Column {
                         text: t`THREADS`
                         color: Theme.textMuted
                         font.family: Theme.mono
-                        font.pixelSize: 11
+                        font.size: 11
                         font.weight: Font.DemiBold
                         font.letterSpacing: 1.0
                     }
@@ -108,7 +110,7 @@ Column {
                         width: parent.width
                         height: t1Row.implicitHeight + 16
                         radius: Theme.radiusSmall
-                        color: Theme.surface
+                        fill: Theme.surface
                         border.width: 1
                         border.color: Theme.divider
 
@@ -124,13 +126,13 @@ Column {
                                 height: 8
                                 radius: 4
                                 y: 6
-                                color: Theme.accent
+                                fill: Theme.accent
                             }
                             Text {
                                 text: t`auth-refactor`
                                 color: Theme.onCanvasStrong
                                 font.family: Theme.mono
-                                font.pixelSize: Theme.captionSize
+                                font.size: Theme.captionSize
                                 font.weight: Font.DemiBold
                                 lineHeightMode: Text.FixedHeight
                                 lineHeight: 20
@@ -139,7 +141,7 @@ Column {
                                 text: t`· Claude Code`
                                 color: Theme.textMuted
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.captionSize
+                                font.size: Theme.captionSize
                                 lineHeightMode: Text.FixedHeight
                                 lineHeight: 20
                             }
@@ -151,7 +153,7 @@ Column {
                         width: parent.width
                         height: t2Row.implicitHeight + 16
                         radius: Theme.radiusSmall
-                        color: Theme.surface
+                        fill: Theme.surface
                         border.width: 1
                         border.color: Theme.divider
 
@@ -167,13 +169,13 @@ Column {
                                 height: 8
                                 radius: 4
                                 y: 6
-                                color: Theme.accent2
+                                fill: Theme.accent2
                             }
                             Text {
                                 text: t`api-tests`
                                 color: Theme.onCanvasStrong
                                 font.family: Theme.mono
-                                font.pixelSize: Theme.captionSize
+                                font.size: Theme.captionSize
                                 font.weight: Font.DemiBold
                                 lineHeightMode: Text.FixedHeight
                                 lineHeight: 20
@@ -182,7 +184,7 @@ Column {
                                 text: t`· Codex`
                                 color: Theme.textMuted
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.captionSize
+                                font.size: Theme.captionSize
                                 lineHeightMode: Text.FixedHeight
                                 lineHeight: 20
                             }
@@ -192,7 +194,7 @@ Column {
                     Rectangle {
                         width: parent.width
                         height: 1
-                        color: Theme.divider
+                        fill: Theme.divider
                     }
 
                     // Composer bar showing per-message provider switch
@@ -200,7 +202,7 @@ Column {
                         width: parent.width
                         height: compCol.implicitHeight + 20
                         radius: Theme.radiusSmall
-                        color: Theme.surfaceRaised
+                        fill: Theme.surfaceRaised
                         border.width: 1
                         border.color: Theme.accent
 
@@ -216,8 +218,8 @@ Column {
                                 text: t`Next message`
                                 color: Theme.textMuted
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.captionSize
-                                wrapMode: Text.Wrap
+                                font.size: Theme.captionSize
+                                wrap: Text.Wrap
                             }
 
                             Flow {
@@ -230,7 +232,7 @@ Column {
                                     Rectangle {
                                         anchors.fill: parent
                                         radius: Theme.radiusSmall
-                                        color: Theme.accent
+                                        fill: Theme.accent
                                         opacity: Theme.dark ? 0.2 : 0.14
                                         border.width: 1
                                         border.color: Theme.accent
@@ -241,7 +243,7 @@ Column {
                                         text: t`Cursor ▾`
                                         color: Theme.accent
                                         font.family: Theme.mono
-                                        font.pixelSize: Theme.captionSize
+                                        font.size: Theme.captionSize
                                         font.weight: Font.DemiBold
                                     }
                                 }
@@ -252,7 +254,7 @@ Column {
                                     Rectangle {
                                         anchors.fill: parent
                                         radius: Theme.radiusSmall
-                                        color: Theme.surface
+                                        fill: Theme.surface
                                         border.width: 1
                                         border.color: Theme.divider
                                     }
@@ -262,7 +264,7 @@ Column {
                                         text: t`Model selector`
                                         color: Theme.textMuted
                                         font.family: Theme.mono
-                                        font.pixelSize: Theme.captionSize
+                                        font.size: Theme.captionSize
                                     }
                                 }
                             }
@@ -302,16 +304,16 @@ Column {
                         text: "02"
                         color: Theme.accent3
                         font.family: Theme.mono
-                        font.pixelSize: Theme.captionSize
+                        font.size: Theme.captionSize
                         font.weight: Font.DemiBold
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                     }
                     Rectangle {
                         width: 28
                         height: 1
-                        color: Theme.accent3
+                        fill: Theme.accent3
                         opacity: 0.55
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                     }
                 }
                 Heading {
@@ -323,14 +325,14 @@ Column {
                 }
                 Text {
                     width: parent.width
-                    textFormat: Text.RichText
+                    format: Text.RichText
                     text: t`Hand an active thread to another provider whenever you want a second pair of eyes. Switching back resumes the earlier provider’s own session and injects an explicit, auditable handoff summary of the runs it missed. Cycle providers anytime with <code>mod+shift+↑/↓</code>.`
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.Wrap
+                    wrap: Text.Wrap
                 }
             }
 
@@ -342,7 +344,7 @@ Column {
                 width: way2.stageWidth
                 height: d2Col.implicitHeight + 2 * Theme.m
                 radius: Theme.radius
-                color: Theme.stage
+                fill: Theme.stage
                 border.width: 1
                 border.color: Theme.stageEdge
 
@@ -358,7 +360,7 @@ Column {
                         width: parent.width
                         height: turn1Col.implicitHeight + 16
                         radius: Theme.radiusSmall
-                        color: Theme.surface
+                        fill: Theme.surface
                         border.width: 1
                         border.color: Theme.divider
 
@@ -371,12 +373,12 @@ Column {
 
                             Row {
                                 spacing: Theme.xs
-                                Rectangle { width: 8; height: 8; radius: 4; color: Theme.accent; anchors.verticalCenter: parent.verticalCenter }
+                                Rectangle { width: 8; height: 8; radius: 4; fill: Theme.accent; Layout.alignment: Align.VCenter }
                                 Text {
                                     text: t`Claude Code`
                                     color: Theme.onCanvasStrong
                                     font.family: Theme.mono
-                                    font.pixelSize: Theme.captionSize
+                                    font.size: Theme.captionSize
                                     font.weight: Font.DemiBold
                                 }
                             }
@@ -385,10 +387,10 @@ Column {
                                 text: t`Drafts the plan and edits the schema`
                                 color: Theme.textMuted
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.captionSize
+                                font.size: Theme.captionSize
                                 lineHeightMode: Text.FixedHeight
                                 lineHeight: Theme.captionLine
-                                wrapMode: Text.Wrap
+                                wrap: Text.Wrap
                             }
                         }
                     }
@@ -397,7 +399,7 @@ Column {
                     Item {
                         width: parent.width
                         height: 16
-                        Rectangle { x: 18; width: 2; height: parent.height; color: Theme.divider }
+                        Rectangle { x: 18; width: 2; height: parent.height; fill: Theme.divider }
                     }
 
                     // Turn 2: Codex
@@ -405,7 +407,7 @@ Column {
                         width: parent.width
                         height: turn2Col.implicitHeight + 16
                         radius: Theme.radiusSmall
-                        color: Theme.surface
+                        fill: Theme.surface
                         border.width: 1
                         border.color: Theme.divider
 
@@ -418,12 +420,12 @@ Column {
 
                             Row {
                                 spacing: Theme.xs
-                                Rectangle { width: 8; height: 8; radius: 4; color: Theme.accent2; anchors.verticalCenter: parent.verticalCenter }
+                                Rectangle { width: 8; height: 8; radius: 4; fill: Theme.accent2; Layout.alignment: Align.VCenter }
                                 Text {
                                     text: t`Codex`
                                     color: Theme.onCanvasStrong
                                     font.family: Theme.mono
-                                    font.pixelSize: Theme.captionSize
+                                    font.size: Theme.captionSize
                                     font.weight: Font.DemiBold
                                 }
                             }
@@ -432,10 +434,10 @@ Column {
                                 text: t`Reviews the diff and fixes edge cases`
                                 color: Theme.textMuted
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.captionSize
+                                font.size: Theme.captionSize
                                 lineHeightMode: Text.FixedHeight
                                 lineHeight: Theme.captionLine
-                                wrapMode: Text.Wrap
+                                wrap: Text.Wrap
                             }
                         }
                     }
@@ -445,7 +447,7 @@ Column {
                         width: parent.width
                         height: handoffChip.height + 16
 
-                        Rectangle { x: 18; width: 2; height: parent.height; color: Theme.accent3; opacity: 0.5 }
+                        Rectangle { x: 18; width: 2; height: parent.height; fill: Theme.accent3; opacity: 0.5 }
 
                         Item {
                             id: handoffChip
@@ -457,7 +459,7 @@ Column {
                             Rectangle {
                                 anchors.fill: parent
                                 radius: Theme.radiusSmall
-                                color: Theme.accent3
+                                fill: Theme.accent3
                                 opacity: Theme.dark ? 0.16 : 0.10
                                 border.width: 1
                                 border.color: Theme.accent3
@@ -470,9 +472,9 @@ Column {
                                 text: t`Handoff · summary of missed turns injected`
                                 color: Theme.dark ? Theme.accent3 : Theme.onCanvasStrong
                                 font.family: Theme.mono
-                                font.pixelSize: 11
+                                font.size: 11
                                 font.weight: Font.DemiBold
-                                wrapMode: Text.Wrap
+                                wrap: Text.Wrap
                             }
                         }
                     }
@@ -482,7 +484,7 @@ Column {
                         width: parent.width
                         height: turn3Col.implicitHeight + 16
                         radius: Theme.radiusSmall
-                        color: Theme.surfaceRaised
+                        fill: Theme.surfaceRaised
                         border.width: 1
                         border.color: Theme.accent
 
@@ -496,19 +498,19 @@ Column {
                             Flow {
                                 width: parent.width
                                 spacing: Theme.xs
-                                Rectangle { width: 8; height: 8; radius: 4; y: 5; color: Theme.accent }
+                                Rectangle { width: 8; height: 8; radius: 4; y: 5; fill: Theme.accent }
                                 Text {
                                     text: t`Claude Code`
                                     color: Theme.onCanvasStrong
                                     font.family: Theme.mono
-                                    font.pixelSize: Theme.captionSize
+                                    font.size: Theme.captionSize
                                     font.weight: Font.DemiBold
                                 }
                                 Text {
                                     text: t`· session resumed`
                                     color: Theme.accent
                                     font.family: Theme.mono
-                                    font.pixelSize: 11
+                                    font.size: 11
                                     y: 1
                                 }
                             }
@@ -517,10 +519,10 @@ Column {
                                 text: t`Continues with full context of what Codex changed`
                                 color: Theme.textMuted
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.captionSize
+                                font.size: Theme.captionSize
                                 lineHeightMode: Text.FixedHeight
                                 lineHeight: Theme.captionLine
-                                wrapMode: Text.Wrap
+                                wrap: Text.Wrap
                             }
                         }
                     }
@@ -532,8 +534,8 @@ Column {
                         text: t`Cycle providers · mod+shift+↑/↓`
                         color: Theme.textMuted
                         font.family: Theme.mono
-                        font.pixelSize: 11
-                        wrapMode: Text.Wrap
+                        font.size: 11
+                        wrap: Text.Wrap
                     }
                 }
             }
@@ -568,16 +570,16 @@ Column {
                         text: "03"
                         color: Theme.accent2Text
                         font.family: Theme.mono
-                        font.pixelSize: Theme.captionSize
+                        font.size: Theme.captionSize
                         font.weight: Font.DemiBold
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                     }
                     Rectangle {
                         width: 28
                         height: 1
-                        color: Theme.accent2
+                        fill: Theme.accent2
                         opacity: 0.65
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                     }
                 }
                 Heading {
@@ -589,14 +591,14 @@ Column {
                 }
                 Text {
                     width: parent.width
-                    textFormat: Text.RichText
+                    format: Text.RichText
                     text: t`A thread on one provider can call <code>delegate_task</code> to start child threads on others—Claude handing a review to Codex while another agent implements a slice. Children show in the Agents panel and wake the parent when they finish.`
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.Wrap
+                    wrap: Text.Wrap
                 }
             }
 
@@ -608,7 +610,7 @@ Column {
                 width: way3.stageWidth
                 height: d3Col.implicitHeight + 2 * Theme.m
                 radius: Theme.radius
-                color: Theme.stage
+                fill: Theme.stage
                 border.width: 1
                 border.color: Theme.stageEdge
 
@@ -626,7 +628,7 @@ Column {
                         width: parent.width
                         height: parentNodeCol.implicitHeight + 18
                         radius: Theme.radiusSmall
-                        color: Theme.surfaceRaised
+                        fill: Theme.surfaceRaised
                         border.width: 1
                         border.color: Theme.accent
 
@@ -640,12 +642,12 @@ Column {
                             Flow {
                                 width: parent.width
                                 spacing: Theme.xs
-                                Rectangle { width: 8; height: 8; radius: 4; y: 5; color: Theme.accent }
+                                Rectangle { width: 8; height: 8; radius: 4; y: 5; fill: Theme.accent }
                                 Text {
                                     text: t`Parent thread · Claude Code`
                                     color: Theme.onCanvasStrong
                                     font.family: Theme.mono
-                                    font.pixelSize: Theme.captionSize
+                                    font.size: Theme.captionSize
                                     font.weight: Font.DemiBold
                                 }
                             }
@@ -654,8 +656,8 @@ Column {
                                 text: t`delegate_task → wakes when children finish`
                                 color: Theme.textMuted
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.captionSize
-                                wrapMode: Text.Wrap
+                                font.size: Theme.captionSize
+                                wrap: Text.Wrap
                             }
                         }
                     }
@@ -671,7 +673,7 @@ Column {
                             y: 0
                             width: 2
                             height: way3Stage.sideBySideChildren ? 14 : parent.height
-                            color: Theme.accent
+                            fill: Theme.accent
                             opacity: 0.55
                         }
                         // Horizontal crossbar on wide stage
@@ -681,7 +683,7 @@ Column {
                             y: 13
                             width: Math.round(parent.width * 0.5)
                             height: 2
-                            color: Theme.accent
+                            fill: Theme.accent
                             opacity: 0.55
                         }
                         // Left drop
@@ -691,7 +693,7 @@ Column {
                             y: 14
                             width: 2
                             height: 14
-                            color: Theme.accent
+                            fill: Theme.accent
                             opacity: 0.55
                         }
                         // Right drop
@@ -701,7 +703,7 @@ Column {
                             y: 14
                             width: 2
                             height: 14
-                            color: Theme.accent
+                            fill: Theme.accent
                             opacity: 0.55
                         }
                     }
@@ -720,7 +722,7 @@ Column {
                             width: parent.childW
                             height: way3Stage.sideBySideChildren ? parent.childH : child1Col.implicitHeight + 18
                             radius: Theme.radiusSmall
-                            color: Theme.surface
+                            fill: Theme.surface
                             border.width: 1
                             border.color: Theme.divider
 
@@ -733,12 +735,12 @@ Column {
 
                                 Row {
                                     spacing: Theme.xs
-                                    Rectangle { width: 8; height: 8; radius: 4; color: Theme.accent2; anchors.verticalCenter: parent.verticalCenter }
+                                    Rectangle { width: 8; height: 8; radius: 4; fill: Theme.accent2; Layout.alignment: Align.VCenter }
                                     Text {
                                         text: t`Codex`
                                         color: Theme.onCanvasStrong
                                         font.family: Theme.mono
-                                        font.pixelSize: Theme.captionSize
+                                        font.size: Theme.captionSize
                                         font.weight: Font.DemiBold
                                     }
                                 }
@@ -747,18 +749,18 @@ Column {
                                     text: t`Review changes & report findings`
                                     color: Theme.textMuted
                                     font.family: Theme.sans
-                                    font.pixelSize: Theme.captionSize
+                                    font.size: Theme.captionSize
                                     lineHeightMode: Text.FixedHeight
                                     lineHeight: Theme.captionLine
-                                    wrapMode: Text.Wrap
+                                    wrap: Text.Wrap
                                 }
                                 Text {
                                     width: parent.width
                                     text: t`Agents panel · child`
                                     color: Theme.accent2Text
                                     font.family: Theme.mono
-                                    font.pixelSize: 11
-                                    wrapMode: Text.Wrap
+                                    font.size: 11
+                                    wrap: Text.Wrap
                                 }
                             }
                         }
@@ -767,7 +769,7 @@ Column {
                             width: parent.childW
                             height: way3Stage.sideBySideChildren ? parent.childH : child2Col.implicitHeight + 18
                             radius: Theme.radiusSmall
-                            color: Theme.surface
+                            fill: Theme.surface
                             border.width: 1
                             border.color: Theme.divider
 
@@ -780,12 +782,12 @@ Column {
 
                                 Row {
                                     spacing: Theme.xs
-                                    Rectangle { width: 8; height: 8; radius: 4; color: Theme.accent3; anchors.verticalCenter: parent.verticalCenter }
+                                    Rectangle { width: 8; height: 8; radius: 4; fill: Theme.accent3; Layout.alignment: Align.VCenter }
                                     Text {
                                         text: t`Antigravity`
                                         color: Theme.onCanvasStrong
                                         font.family: Theme.mono
-                                        font.pixelSize: Theme.captionSize
+                                        font.size: Theme.captionSize
                                         font.weight: Font.DemiBold
                                     }
                                 }
@@ -794,18 +796,18 @@ Column {
                                     text: t`Implement parallel slice`
                                     color: Theme.textMuted
                                     font.family: Theme.sans
-                                    font.pixelSize: Theme.captionSize
+                                    font.size: Theme.captionSize
                                     lineHeightMode: Text.FixedHeight
                                     lineHeight: Theme.captionLine
-                                    wrapMode: Text.Wrap
+                                    wrap: Text.Wrap
                                 }
                                 Text {
                                     width: parent.width
                                     text: t`Agents panel · child`
                                     color: Theme.accent3
                                     font.family: Theme.mono
-                                    font.pixelSize: 11
-                                    wrapMode: Text.Wrap
+                                    font.size: 11
+                                    wrap: Text.Wrap
                                 }
                             }
                         }
@@ -844,16 +846,16 @@ Column {
                         text: "04"
                         color: Theme.accent
                         font.family: Theme.mono
-                        font.pixelSize: Theme.captionSize
+                        font.size: Theme.captionSize
                         font.weight: Font.DemiBold
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                     }
                     Rectangle {
                         width: 28
                         height: 1
-                        color: Theme.accent
+                        fill: Theme.accent
                         opacity: 0.55
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                     }
                 }
                 Heading {
@@ -868,10 +870,10 @@ Column {
                     text: t`Add work and personal accounts side by side for the same provider. Run an MC on each of your machines and cluster them so they share one sidebar and move threads between hosts.`
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.Wrap
+                    wrap: Text.Wrap
                 }
             }
 
@@ -883,7 +885,7 @@ Column {
                 width: way4.stageWidth
                 height: d4Col.implicitHeight + 2 * Theme.m
                 radius: Theme.radius
-                color: Theme.stage
+                fill: Theme.stage
                 border.width: 1
                 border.color: Theme.stageEdge
 
@@ -899,7 +901,7 @@ Column {
                         width: parent.width
                         height: hostACol.implicitHeight + 18
                         radius: Theme.radiusSmall
-                        color: Theme.surface
+                        fill: Theme.surface
                         border.width: 1
                         border.color: Theme.divider
 
@@ -915,7 +917,7 @@ Column {
                                 text: t`Laptop · MC`
                                 color: Theme.onCanvasStrong
                                 font.family: Theme.mono
-                                font.pixelSize: Theme.captionSize
+                                font.size: Theme.captionSize
                                 font.weight: Font.DemiBold
                             }
                             Flow {
@@ -926,7 +928,7 @@ Column {
                                     width: acc1.implicitWidth + 14
                                     height: 24
                                     radius: Theme.radiusSmall
-                                    color: Theme.surfaceRaised
+                                    fill: Theme.surfaceRaised
                                     border.width: 1
                                     border.color: Theme.divider
                                     Text {
@@ -935,14 +937,14 @@ Column {
                                         text: t`Claude · work`
                                         color: Theme.text
                                         font.family: Theme.mono
-                                        font.pixelSize: 11
+                                        font.size: 11
                                     }
                                 }
                                 Rectangle {
                                     width: acc2.implicitWidth + 14
                                     height: 24
                                     radius: Theme.radiusSmall
-                                    color: Theme.surfaceRaised
+                                    fill: Theme.surfaceRaised
                                     border.width: 1
                                     border.color: Theme.divider
                                     Text {
@@ -951,14 +953,14 @@ Column {
                                         text: t`Claude · personal`
                                         color: Theme.text
                                         font.family: Theme.mono
-                                        font.pixelSize: 11
+                                        font.size: 11
                                     }
                                 }
                                 Rectangle {
                                     width: acc3.implicitWidth + 14
                                     height: 24
                                     radius: Theme.radiusSmall
-                                    color: Theme.surfaceRaised
+                                    fill: Theme.surfaceRaised
                                     border.width: 1
                                     border.color: Theme.divider
                                     Text {
@@ -967,7 +969,7 @@ Column {
                                         text: t`Codex`
                                         color: Theme.text
                                         font.family: Theme.mono
-                                        font.pixelSize: 11
+                                        font.size: 11
                                     }
                                 }
                             }
@@ -983,7 +985,7 @@ Column {
                             x: 18
                             width: 2
                             height: parent.height
-                            color: Theme.accent
+                            fill: Theme.accent
                             opacity: 0.55
                         }
 
@@ -997,7 +999,7 @@ Column {
                             Rectangle {
                                 anchors.fill: parent
                                 radius: Theme.radiusSmall
-                                color: Theme.accent
+                                fill: Theme.accent
                                 opacity: Theme.dark ? 0.18 : 0.12
                                 border.width: 1
                                 border.color: Theme.accent
@@ -1010,9 +1012,9 @@ Column {
                                 text: t`MC cluster · one sidebar · move threads`
                                 color: Theme.accent
                                 font.family: Theme.mono
-                                font.pixelSize: 11
+                                font.size: 11
                                 font.weight: Font.DemiBold
-                                wrapMode: Text.Wrap
+                                wrap: Text.Wrap
                             }
                         }
                     }
@@ -1022,7 +1024,7 @@ Column {
                         width: parent.width
                         height: hostBCol.implicitHeight + 18
                         radius: Theme.radiusSmall
-                        color: Theme.surface
+                        fill: Theme.surface
                         border.width: 1
                         border.color: Theme.divider
 
@@ -1038,7 +1040,7 @@ Column {
                                 text: t`Workstation · MC`
                                 color: Theme.onCanvasStrong
                                 font.family: Theme.mono
-                                font.pixelSize: Theme.captionSize
+                                font.size: Theme.captionSize
                                 font.weight: Font.DemiBold
                             }
                             Flow {
@@ -1049,7 +1051,7 @@ Column {
                                     width: acc4.implicitWidth + 14
                                     height: 24
                                     radius: Theme.radiusSmall
-                                    color: Theme.surfaceRaised
+                                    fill: Theme.surfaceRaised
                                     border.width: 1
                                     border.color: Theme.divider
                                     Text {
@@ -1058,14 +1060,14 @@ Column {
                                         text: t`Cursor`
                                         color: Theme.text
                                         font.family: Theme.mono
-                                        font.pixelSize: 11
+                                        font.size: 11
                                     }
                                 }
                                 Rectangle {
                                     width: acc5.implicitWidth + 14
                                     height: 24
                                     radius: Theme.radiusSmall
-                                    color: Theme.surfaceRaised
+                                    fill: Theme.surfaceRaised
                                     border.width: 1
                                     border.color: Theme.divider
                                     Text {
@@ -1074,14 +1076,14 @@ Column {
                                         text: t`Grok Build`
                                         color: Theme.text
                                         font.family: Theme.mono
-                                        font.pixelSize: 11
+                                        font.size: 11
                                     }
                                 }
                                 Rectangle {
                                     width: acc6.implicitWidth + 14
                                     height: 24
                                     radius: Theme.radiusSmall
-                                    color: Theme.surfaceRaised
+                                    fill: Theme.surfaceRaised
                                     border.width: 1
                                     border.color: Theme.divider
                                     Text {
@@ -1090,7 +1092,7 @@ Column {
                                         text: t`OpenCode`
                                         color: Theme.text
                                         font.family: Theme.mono
-                                        font.pixelSize: 11
+                                        font.size: 11
                                     }
                                 }
                             }

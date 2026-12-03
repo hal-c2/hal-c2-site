@@ -1,6 +1,8 @@
-import QtQuick
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Ljos.Layout
+import Site
 
 // One MC binary target on /download/ (macOS Apple Silicon, Linux x64,
 // Linux arm64), linking directly to GitHub Releases with tag and checksum info.
@@ -37,12 +39,12 @@ Panel {
                     id: archChip
                     width: archLabel.implicitWidth + 16
                     height: 24
-                    anchors.verticalCenter: parent.verticalCenter
+                    Layout.alignment: Align.VCenter
 
                     Rectangle {
                         anchors.fill: parent
                         radius: Theme.radiusSmall
-                        color: Theme.accent
+                        fill: Theme.accent
                         opacity: Theme.dark ? 0.16 : 0.11
                         border.width: 1
                         border.color: Theme.accent
@@ -53,7 +55,7 @@ Panel {
                         text: card.arch
                         color: Theme.accent
                         font.family: Theme.mono
-                        font.pixelSize: 12
+                        font.size: 12
                         font.weight: Font.DemiBold
                     }
                 }
@@ -61,8 +63,8 @@ Panel {
                 Rectangle {
                     width: Math.max(0, parent.width - archChip.width - Theme.s)
                     height: 1
-                    anchors.verticalCenter: parent.verticalCenter
-                    color: card.featured ? Theme.accent : Theme.divider
+                    Layout.alignment: Align.VCenter
+                    fill: card.featured ? Theme.accent : Theme.divider
                     opacity: card.featured ? 0.45 : 1.0
                 }
             }
@@ -72,11 +74,11 @@ Panel {
                 text: card.platform
                 color: Theme.onCanvasStrong
                 font.family: Theme.display
-                font.pixelSize: 20
+                font.size: 20
                 font.weight: Font.DemiBold
                 lineHeightMode: Text.FixedHeight
                 lineHeight: 26
-                wrapMode: Text.Wrap
+                wrap: Text.Wrap
             }
         }
 
@@ -88,7 +90,7 @@ Panel {
                 width: parent.width
                 height: fileText.implicitHeight + 12
                 radius: Theme.radiusSmall
-                color: Theme.codeBg
+                fill: Theme.codeBg
                 border.width: 1
                 border.color: Theme.divider
 
@@ -100,10 +102,10 @@ Panel {
                     text: card.filename
                     color: Theme.codeFg
                     font.family: Theme.mono
-                    font.pixelSize: 12
+                    font.size: 12
                     lineHeightMode: Text.FixedHeight
                     lineHeight: 18
-                    wrapMode: Text.WrapAnywhere
+                    wrap: Text.WrapAnywhere
                 }
             }
 
@@ -112,10 +114,10 @@ Panel {
                 text: card.serviceNote
                 color: Theme.textMuted
                 font.family: Theme.sans
-                font.pixelSize: Theme.captionSize + 1
+                font.size: Theme.captionSize + 1
                 lineHeightMode: Text.FixedHeight
                 lineHeight: Theme.captionLine + 2
-                wrapMode: Text.Wrap
+                wrap: Text.Wrap
             }
         }
 

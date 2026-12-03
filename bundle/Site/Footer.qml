@@ -1,6 +1,8 @@
-import QtQuick
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Ljos.Layout
+import Site
 import "../nav.js" as Nav
 
 // Under every page: what HAL-C2 is in a line, and where to go. On a wide page it stands on the page's
@@ -20,13 +22,13 @@ Rectangle {
     readonly property real column: (innerWidth - (Theme.columns - 1) * Theme.columnGap) / Theme.columns
 
     height: inner.implicitHeight + Theme.xxl + Theme.xl
-    color: Theme.surface
+    fill: Theme.surface
 
     Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
         height: 1
-        color: Theme.divider
+        fill: Theme.divider
     }
 
     Column {
@@ -51,11 +53,11 @@ Rectangle {
                 }
                 Text {
                     width: parent.width
-                    wrapMode: Text.Wrap
+                    wrap: Text.Wrap
                     text: t`The open-source control plane for coding agents.`
                     color: Theme.text
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     font.weight: Font.DemiBold
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
@@ -73,7 +75,7 @@ Rectangle {
                         text: t`Product`
                         color: Theme.textMuted
                         font.family: Theme.sans
-                        font.pixelSize: Theme.captionSize
+                        font.size: Theme.captionSize
                         font.weight: Font.DemiBold
                         font.letterSpacing: 1.1
                         font.capitalization: Font.AllUppercase
@@ -90,7 +92,7 @@ Rectangle {
                         text: t`Project`
                         color: Theme.textMuted
                         font.family: Theme.sans
-                        font.pixelSize: Theme.captionSize
+                        font.size: Theme.captionSize
                         font.weight: Font.DemiBold
                         font.letterSpacing: 1.1
                         font.capitalization: Font.AllUppercase
@@ -106,17 +108,17 @@ Rectangle {
         Rectangle {
             width: parent.width
             height: 1
-            color: Theme.divider
+            fill: Theme.divider
         }
         Text {
             width: parent.width
             text: t`This site is a Ljós app, QML written to HTML when it’s built and live in your browser, with shells you can swap like HAL-C2’s own.`
             color: Theme.textMuted
             font.family: Theme.sans
-            font.pixelSize: Theme.captionSize
+            font.size: Theme.captionSize
             lineHeightMode: Text.FixedHeight
             lineHeight: Theme.captionLine
-            wrapMode: Text.Wrap
+            wrap: Text.Wrap
         }
     }
 }

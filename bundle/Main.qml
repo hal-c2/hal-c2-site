@@ -1,7 +1,10 @@
-import QtQuick
+pragma Scripts: JavaScript
+import Ljos.Ui
+import Ljos.Core
+import Ljos.Layout
+import Ljos.Core as LjosCore
 import Site
 import Shells
-import Ljos.Core
 import Ljos.Blocks
 import "nav.js" as Nav
 import "shells.js" as Frames
@@ -30,19 +33,19 @@ Rectangle {
     id: main
 
     property string route: "/"
-    property var page: null
+    property unknown page: null
 
     // Bound, not anchored: an anchor to the view an entry is mounted in
     // is settled as the page is made, before that parent stands, and a
     // prerender would write the page at no size at all.
     width: parent ? parent.width : 1440
     height: parent ? parent.height : 900
-    color: Theme.canvas
+    fill: Theme.canvas
 
     // What a shell is given as `site`: the state, and what it may ask.
-    readonly property var router: siteRouter
-    readonly property var preferences: sitePreferences
-    readonly property var theme: Theme
+    readonly property unknown router: siteRouter
+    readonly property unknown preferences: sitePreferences
+    readonly property unknown theme: Theme
     // A phone's menu, open or not; a shell that has one shows it.
     property bool menuOpen: false
     // How long the page took to be taken over, in ms (-1 until it has):
@@ -56,11 +59,11 @@ Rectangle {
 
     // Where the page is put: the item the shown shell's `site.page` slot
     // holds. Null until a shell is in; the page stands in this item then.
-    property var pageHost: null
+    property unknown pageHost: null
     // The shell framing the page, by name.
     property string framed: "hal"
     // Called once the next shell is in, to let a swap's transition go.
-    property var arrived: null
+    property unknown arrived: null
     // A kept shell is put in once the page has been taken over; the page
     // the head script held back is shown once it is (shells.js `shown`).
     property bool revealing: false
@@ -80,7 +83,7 @@ Rectangle {
     // What a shell keeps of its own (a collapsed sidebar, a widget's
     // tab), by its objectName: a shell made again on coming back to it
     // puts it back.
-    property var shellStates: ({})
+    property unknown shellStates: ({})
     function keep(name, state) {
         shellStates[name] = state;
     }
@@ -201,7 +204,7 @@ Rectangle {
             width: skipWords.implicitWidth + 2 * Theme.s
             height: 40
             radius: Theme.radiusSmall
-            color: Theme.surfaceRaised
+            fill: Theme.surfaceRaised
             border.color: Theme.focusRing
             border.width: 2
             activeFocusOnTab: true
@@ -210,7 +213,7 @@ Rectangle {
             Accessible.name: skipWords.text
             Accessible.onPressAction: () => pageView.forceActiveFocus()
             Keys.onPressed: (event) => {
-                if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+                if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
                     pageView.forceActiveFocus();
                     event.accepted = true;
                 }
@@ -222,7 +225,7 @@ Rectangle {
                 text: t`Skip to content`
                 color: Theme.text
                 font.family: Theme.sans
-                font.pixelSize: Theme.bodySize
+                font.size: Theme.bodySize
                 Accessible.ignored: true
             }
         }
@@ -294,8 +297,8 @@ Rectangle {
                     model: siteRouter.sections
 
                     NavLink {
-                        required property var modelData
-                        anchors.verticalCenter: parent.verticalCenter
+                        required property unknown modelData
+                        Layout.alignment: Align.VCenter
                         label: modelData.label
                         to: modelData.to
                         current: modelData.current
@@ -316,7 +319,7 @@ Rectangle {
                     model: siteRouter.all
 
                     NavLink {
-                        required property var modelData
+                        required property unknown modelData
                         label: modelData.label
                         to: modelData.to
                         current: modelData.current
@@ -392,7 +395,7 @@ Rectangle {
     // is given the site here; the others come when first picked
     // (Shells/later.js) and are given it once they are in. Ljós on the
     // desktop takes a shell by its address alone.
-    readonly property var hal: Qt.platform.os === "wasm" ? halShell : Qt.resolvedUrl("Shells/Hal.qml")
+    readonly property unknown hal: App.platform.os === "wasm" ? halShell : LjosCore.url("Shells/Hal.qml")
     Component {
         id: halShell
         Hal {
@@ -422,7 +425,7 @@ Rectangle {
             }
             if (main.revealing) {
                 main.revealing = false;
-                Qt.callLater(main.settle);
+                LjosCore.later(main.settle);
             }
         }
     }

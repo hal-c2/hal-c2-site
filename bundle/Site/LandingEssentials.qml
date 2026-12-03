@@ -1,6 +1,8 @@
-import QtQuick
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Ljos.Layout
+import Site
 
 // Compact six-item grid of everyday HAL-C2 features: worktrees, PR
 // wake-ups, collaborative browser, devices, scheduler, and Spaces.
@@ -14,7 +16,7 @@ Item {
     readonly property int rowGap: Theme.xl
     readonly property real tileWidth: Math.floor((width - (columns - 1) * colGap) / columns)
 
-    readonly property var items: [
+    readonly property unknown items: [
         {
             icon: "worktrees",
             title: t`Git worktrees`,
@@ -61,7 +63,7 @@ Item {
             model: essentials.items
 
             Column {
-                required property var modelData
+                required property unknown modelData
                 required property int index
                 width: essentials.tileWidth
                 spacing: Theme.s
@@ -74,12 +76,12 @@ Item {
 
                     Rectangle {
                         anchors.fill: parent
-                        color: Theme.divider
+                        fill: Theme.divider
                     }
                     Rectangle {
                         width: 28
                         height: 1
-                        color: index % 3 === 0 ? Theme.accent : index % 3 === 1 ? Theme.accent2 : Theme.accent3
+                        fill: index % 3 === 0 ? Theme.accent : index % 3 === 1 ? Theme.accent2 : Theme.accent3
                     }
                 }
 
@@ -94,10 +96,10 @@ Item {
                         width: 28
                         height: 28
                         radius: Theme.brackets ? 0 : Theme.radiusSmall
-                        color: Theme.surfaceRaised
+                        fill: Theme.surfaceRaised
                         border.color: Theme.divider
                         border.width: 1
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                         Accessible.ignored: true
 
                         // 1. Worktrees: split trunk + two branch dots
@@ -106,10 +108,10 @@ Item {
                             anchors.centerIn: parent
                             width: 14
                             height: 14
-                            Rectangle { x: 2; y: 2; width: 2; height: 10; color: Theme.accent }
-                            Rectangle { x: 2; y: 6; width: 8; height: 2; color: Theme.accent }
-                            Rectangle { x: 9; y: 2; width: 4; height: 4; radius: Theme.brackets ? 0 : 2; color: Theme.accent2 }
-                            Rectangle { x: 9; y: 9; width: 4; height: 4; radius: Theme.brackets ? 0 : 2; color: Theme.accent }
+                            Rectangle { x: 2; y: 2; width: 2; height: 10; fill: Theme.accent }
+                            Rectangle { x: 2; y: 6; width: 8; height: 2; fill: Theme.accent }
+                            Rectangle { x: 9; y: 2; width: 4; height: 4; radius: Theme.brackets ? 0 : 2; fill: Theme.accent2 }
+                            Rectangle { x: 9; y: 9; width: 4; height: 4; radius: Theme.brackets ? 0 : 2; fill: Theme.accent }
                         }
 
                         // 2. Pull requests: twin commits bridged
@@ -118,11 +120,11 @@ Item {
                             anchors.centerIn: parent
                             width: 14
                             height: 14
-                            Rectangle { x: 1; y: 5; width: 4; height: 4; radius: Theme.brackets ? 0 : 2; color: Theme.accent }
-                            Rectangle { x: 5; y: 6; width: 4; height: 2; color: Theme.textMuted }
-                            Rectangle { x: 9; y: 5; width: 4; height: 4; radius: Theme.brackets ? 0 : 2; color: Theme.accent3 }
-                            Rectangle { x: 2; y: 1; width: 2; height: 4; color: Theme.accent; opacity: 0.6 }
-                            Rectangle { x: 10; y: 9; width: 2; height: 4; color: Theme.accent3; opacity: 0.6 }
+                            Rectangle { x: 1; y: 5; width: 4; height: 4; radius: Theme.brackets ? 0 : 2; fill: Theme.accent }
+                            Rectangle { x: 5; y: 6; width: 4; height: 2; fill: Theme.textMuted }
+                            Rectangle { x: 9; y: 5; width: 4; height: 4; radius: Theme.brackets ? 0 : 2; fill: Theme.accent3 }
+                            Rectangle { x: 2; y: 1; width: 2; height: 4; fill: Theme.accent; opacity: 0.6 }
+                            Rectangle { x: 10; y: 9; width: 2; height: 4; fill: Theme.accent3; opacity: 0.6 }
                         }
 
                         // 3. Collaborative browser: window frame + address bar
@@ -134,13 +136,13 @@ Item {
                             Rectangle {
                                 anchors.fill: parent
                                 radius: Theme.brackets ? 0 : 2
-                                color: "transparent"
+                                fill: "transparent"
                                 border.color: Theme.accent
                                 border.width: 1.5
                             }
-                            Rectangle { x: 2; y: 4; width: 12; height: 1; color: Theme.divider }
-                            Rectangle { x: 3; y: 2; width: 2; height: 1.5; color: Theme.accent2 }
-                            Rectangle { x: 6; y: 2; width: 2; height: 1.5; color: Theme.accent3 }
+                            Rectangle { x: 2; y: 4; width: 12; height: 1; fill: Theme.divider }
+                            Rectangle { x: 3; y: 2; width: 2; height: 1.5; fill: Theme.accent2 }
+                            Rectangle { x: 6; y: 2; width: 2; height: 1.5; fill: Theme.accent3 }
                         }
 
                         // 4. Devices: phone/simulator outline
@@ -152,11 +154,11 @@ Item {
                             Rectangle {
                                 anchors.fill: parent
                                 radius: Theme.brackets ? 0 : 2
-                                color: "transparent"
+                                fill: "transparent"
                                 border.color: Theme.accent3
                                 border.width: 1.5
                             }
-                            Rectangle { x: 3; y: 12; width: 5; height: 1.5; color: Theme.accent3 }
+                            Rectangle { x: 3; y: 12; width: 5; height: 1.5; fill: Theme.accent3 }
                         }
 
                         // 5. Scheduler: three cadence bars
@@ -165,9 +167,9 @@ Item {
                             anchors.centerIn: parent
                             width: 14
                             height: 12
-                            Rectangle { x: 1; y: 2; width: 12; height: 2; color: Theme.accent2 }
-                            Rectangle { x: 1; y: 6; width: 8; height: 2; color: Theme.accent }
-                            Rectangle { x: 1; y: 10; width: 10; height: 2; color: Theme.accent2; opacity: 0.7 }
+                            Rectangle { x: 1; y: 2; width: 12; height: 2; fill: Theme.accent2 }
+                            Rectangle { x: 1; y: 6; width: 8; height: 2; fill: Theme.accent }
+                            Rectangle { x: 1; y: 10; width: 10; height: 2; fill: Theme.accent2; opacity: 0.7 }
                         }
 
                         // 6. Spaces: page with header & content lines
@@ -179,13 +181,13 @@ Item {
                             Rectangle {
                                 anchors.fill: parent
                                 radius: Theme.brackets ? 0 : 2
-                                color: "transparent"
+                                fill: "transparent"
                                 border.color: Theme.accent
                                 border.width: 1.5
                             }
-                            Rectangle { x: 3; y: 4; width: 8; height: 2; color: Theme.accent2 }
-                            Rectangle { x: 3; y: 8; width: 8; height: 1.5; color: Theme.textMuted }
-                            Rectangle { x: 3; y: 11; width: 5; height: 1.5; color: Theme.textMuted }
+                            Rectangle { x: 3; y: 4; width: 8; height: 2; fill: Theme.accent2 }
+                            Rectangle { x: 3; y: 8; width: 8; height: 1.5; fill: Theme.textMuted }
+                            Rectangle { x: 3; y: 11; width: 5; height: 1.5; fill: Theme.textMuted }
                         }
                     }
 
@@ -194,12 +196,12 @@ Item {
                         text: modelData.title
                         color: Theme.onCanvasStrong
                         font.family: Theme.sans
-                        font.pixelSize: Theme.bodySize
+                        font.size: Theme.bodySize
                         font.weight: Font.DemiBold
                         lineHeightMode: Text.FixedHeight
                         lineHeight: Theme.bodyLine - 2
-                        wrapMode: Text.WordWrap
-                        anchors.verticalCenter: parent.verticalCenter
+                        wrap: Text.WordWrap
+                        Layout.alignment: Align.VCenter
                     }
                 }
 
@@ -208,10 +210,10 @@ Item {
                     text: modelData.body
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.captionSize + 1
+                    font.size: Theme.captionSize + 1
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.captionLine + 2
-                    wrapMode: Text.WordWrap
+                    wrap: Text.WordWrap
                 }
             }
         }

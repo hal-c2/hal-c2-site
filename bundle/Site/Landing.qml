@@ -1,7 +1,8 @@
-import QtQuick
-import QtQuick.Effects
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Ljos.Layout
+import Site
 import "../nav.js" as Nav
 
 // The front page (`/`): hero with a live QML-drawn miniature of HAL-C2,
@@ -16,13 +17,13 @@ PageBase {
     readonly property int heroMockWidth: heroBeside ? page.width - heroWordsWidth - heroGap : page.width
 
     readonly property string activeShell: SiteState.site ? SiteState.site.preferences.shell : Theme.lookName
-    readonly property var shellChoices: [
+    readonly property unknown shellChoices: [
         { name: "hal", label: t`HAL-C2`, about: t`Calm, roomy, in HAL-C2's own colours.` },
         { name: "terminal", label: t`Terminal`, about: t`Tokyo Night, monospace type, and crisp square frames.` },
         { name: "glass", label: t`Glass`, about: t`Graphite surfaces with a translucent, cool palette.` },
         { name: "dashboard", label: t`Dashboard`, about: t`Warm Rosé surfaces shaped for status and widgets.` }
     ]
-    readonly property var activeShellMeta: {
+    readonly property unknown activeShellMeta: {
         for (var i = 0; i < shellChoices.length; ++i) {
             if (shellChoices[i].name === activeShell)
                 return shellChoices[i];
@@ -30,7 +31,7 @@ PageBase {
         return shellChoices[0];
     }
 
-    readonly property var providers: [
+    readonly property unknown providers: [
         { name: t`Claude Code`, icon: "/harnesses/claude-ai-icon.svg", w: 18, h: 18 },
         { name: t`Codex`, icon: "/harnesses/openai_dark.svg", w: 18, h: 18 },
         { name: t`Cursor`, icon: "/harnesses/cursor_light.svg", w: 16, h: 18 },
@@ -62,7 +63,7 @@ PageBase {
                 width: eyebrowRow.implicitWidth + Theme.m + 4
                 height: 28
                 radius: Theme.brackets ? 0 : 14
-                color: Theme.surfaceRaised
+                fill: Theme.surfaceRaised
                 border.color: Theme.divider
                 border.width: 1
 
@@ -75,17 +76,17 @@ PageBase {
                         width: 6
                         height: 6
                         radius: Theme.brackets ? 0 : 3
-                        color: Theme.accent2
-                        anchors.verticalCenter: parent.verticalCenter
+                        fill: Theme.accent2
+                        Layout.alignment: Align.VCenter
                         Accessible.ignored: true
                     }
                     Text {
                         text: t`Open-source control plane`
                         color: Theme.text
                         font.family: Theme.mono
-                        font.pixelSize: Theme.captionSize - 1
+                        font.size: Theme.captionSize - 1
                         font.weight: Font.Medium
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                     }
                 }
             }
@@ -102,10 +103,10 @@ PageBase {
                 text: t`Bring the subscriptions you already have and run them on your own machines. Switch providers mid-thread, delegate across models, and rewrite the desktop shell live.`
                 color: Theme.textMuted
                 font.family: Theme.sans
-                font.pixelSize: page.wide ? Theme.subtitleSize : Theme.bodySize
+                font.size: page.wide ? Theme.subtitleSize : Theme.bodySize
                 lineHeightMode: Text.FixedHeight
                 lineHeight: page.wide ? Theme.subtitleLine : Theme.bodyLine
-                wrapMode: Text.WordWrap
+                wrap: Text.WordWrap
             }
 
             Flow {
@@ -143,10 +144,10 @@ PageBase {
                 text: t`Live QML preview — click the composer chip to swap providers, or switch shells below.`
                 color: Theme.textMuted
                 font.family: Theme.sans
-                font.pixelSize: Theme.captionSize
+                font.size: Theme.captionSize
                 lineHeightMode: Text.FixedHeight
                 lineHeight: Theme.captionLine
-                wrapMode: Text.WordWrap
+                wrap: Text.WordWrap
             }
         }
     }
@@ -161,7 +162,7 @@ PageBase {
             Rectangle {
                 width: parent.width
                 height: 1
-                color: Theme.divider
+                fill: Theme.divider
                 Accessible.ignored: true
             }
 
@@ -174,11 +175,11 @@ PageBase {
                     text: t`Works with the subscriptions you already have`
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.captionSize + 1
+                    font.size: Theme.captionSize + 1
                     font.weight: Font.Medium
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.captionLine + 2
-                    wrapMode: Text.WordWrap
+                    wrap: Text.WordWrap
                 }
 
                 Flow {
@@ -189,11 +190,11 @@ PageBase {
                         model: page.providers
 
                         Rectangle {
-                            required property var modelData
+                            required property unknown modelData
                             width: Math.min(page.width, provRow.implicitWidth + Theme.m + 4)
                             height: 40
                             radius: Theme.brackets ? 0 : Theme.radius
-                            color: Theme.surface
+                            fill: Theme.surface
                             border.color: Theme.divider
                             border.width: 1
 
@@ -208,17 +209,17 @@ PageBase {
                                     width: 26
                                     height: 26
                                     radius: Theme.brackets ? 0 : Theme.radiusSmall
-                                    color: Theme.dark ? Theme.surfaceRaised : Theme.onCanvasStrong
+                                    fill: Theme.dark ? Theme.surfaceRaised : Theme.onCanvasStrong
                                     border.color: Theme.dark ? Theme.divider : "transparent"
                                     border.width: Theme.dark ? 1 : 0
-                                    anchors.verticalCenter: parent.verticalCenter
+                                    Layout.alignment: Align.VCenter
                                     Accessible.ignored: true
 
                                     Text {
                                         anchors.centerIn: parent
                                         width: modelData.w
                                         height: modelData.h
-                                        textFormat: Text.RichText
+                                        format: Text.RichText
                                         text: Nav.picture("/", modelData.icon, modelData.w, modelData.h, "")
                                         Accessible.ignored: true
                                     }
@@ -228,9 +229,9 @@ PageBase {
                                     text: modelData.name
                                     color: Theme.text
                                     font.family: Theme.sans
-                                    font.pixelSize: Theme.captionSize + 1
+                                    font.size: Theme.captionSize + 1
                                     font.weight: Font.Medium
-                                    anchors.verticalCenter: parent.verticalCenter
+                                    Layout.alignment: Align.VCenter
                                 }
                             }
                         }
@@ -242,28 +243,28 @@ PageBase {
                         width: Math.min(page.width, acpText.implicitWidth + Theme.m + 8)
                         height: 40
                         radius: Theme.brackets ? 0 : Theme.radius
-                        color: acpArea.pressed ? Theme.surfacePressed : acpArea.containsMouse ? Theme.surfaceHover : Theme.surfaceRaised
+                        fill: acpArea.pressed ? Theme.surfacePressed : acpArea.containsMouse ? Theme.surfaceHover : Theme.surfaceRaised
                         border.color: acpArea.containsMouse ? Theme.border : Theme.divider
                         border.width: 1
 
                         Text {
                             id: acpText
                             anchors.centerIn: parent
-                            textFormat: Text.RichText
+                            format: Text.RichText
                             text: Nav.anchor(Nav.at(Content.base, "/providers/"), t`+ any ACP Registry agent`, acpArea.containsMouse, color)
                             color: acpArea.containsMouse ? Theme.link : Theme.accent2Text
                             linkColor: color
                             font.family: Theme.mono
-                            font.pixelSize: Theme.captionSize
+                            font.size: Theme.captionSize
                             font.weight: Font.Medium
                             onLinkActivated: (link) => Nav.go(link)
                         }
 
-                        MouseArea {
+                        PointerArea {
                             id: acpArea
                             anchors.fill: parent
                             hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
+                            cursorShape: Cursor.PointingHand
                             Accessible.ignored: true
                             onClicked: Nav.go(Nav.at(Content.base, "/providers/"))
                         }
@@ -274,7 +275,7 @@ PageBase {
             Rectangle {
                 width: parent.width
                 height: 1
-                color: Theme.divider
+                fill: Theme.divider
                 Accessible.ignored: true
             }
         }
@@ -303,10 +304,10 @@ PageBase {
                     text: t`One control plane across providers, an interface you can edit live, plugins from UI to server, and typed flows.`
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: page.wide ? Theme.subtitleSize - 1 : Theme.bodySize
+                    font.size: page.wide ? Theme.subtitleSize - 1 : Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: page.wide ? Theme.subtitleLine - 2 : Theme.bodyLine
-                    wrapMode: Text.WordWrap
+                    wrap: Text.WordWrap
                 }
             }
 
@@ -402,7 +403,7 @@ PageBase {
                 width: parent.width
                 height: shellContent.implicitHeight + 2 * shellBand.padY
                 radius: Theme.brackets ? 0 : Theme.radiusLarge
-                color: Theme.surface
+                fill: Theme.surface
                 border.color: Theme.brackets ? Theme.accent : Theme.border
                 border.width: 1
                 clip: true
@@ -447,7 +448,7 @@ PageBase {
                             text: t`LIVE SHELL SWITCHER`
                             color: Theme.accent2Text
                             font.family: Theme.mono
-                            font.pixelSize: Theme.captionSize - 1
+                            font.size: Theme.captionSize - 1
                             font.weight: Font.DemiBold
                             font.letterSpacing: 1.0
                         }
@@ -464,10 +465,10 @@ PageBase {
                             text: t`Just like HAL-C2’s desktop app, this site separates the page from the shell around it. Pick a look below — or use the switcher in the header — and watch this page reframe live.`
                             color: Theme.textMuted
                             font.family: Theme.sans
-                            font.pixelSize: Theme.bodySize
+                            font.size: Theme.bodySize
                             lineHeightMode: Text.FixedHeight
                             lineHeight: Theme.bodyLine
-                            wrapMode: Text.WordWrap
+                            wrap: Text.WordWrap
                         }
                     }
 
@@ -480,13 +481,13 @@ PageBase {
                             model: page.shellChoices
 
                             Rectangle {
-                                required property var modelData
+                                required property unknown modelData
                                 readonly property bool current: page.activeShell === modelData.name
 
                                 width: btnRow.implicitWidth + Theme.l + 4
                                 height: Theme.target
                                 radius: Theme.brackets ? 0 : Theme.radius
-                                color: current
+                                fill: current
                                     ? Theme.accent
                                     : btnArea.pressed
                                         ? Theme.surfacePressed
@@ -506,7 +507,7 @@ PageBase {
                                         SiteState.site.preferences.setShell(modelData.name);
                                 }
                                 Keys.onPressed: (event) => {
-                                    if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+                                    if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
                                         if (SiteState.site)
                                             SiteState.site.preferences.setShell(modelData.name);
                                         event.accepted = true;
@@ -523,25 +524,25 @@ PageBase {
                                         width: 6
                                         height: 6
                                         radius: Theme.brackets ? 0 : 3
-                                        color: Theme.textOnAccent
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        fill: Theme.textOnAccent
+                                        Layout.alignment: Align.VCenter
                                         Accessible.ignored: true
                                     }
                                     Text {
                                         text: modelData.label
                                         color: parent.parent.current ? Theme.textOnAccent : Theme.text
                                         font.family: Theme.sans
-                                        font.pixelSize: Theme.captionSize + 1
+                                        font.size: Theme.captionSize + 1
                                         font.weight: parent.parent.current ? Font.DemiBold : Font.Medium
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        Layout.alignment: Align.VCenter
                                     }
                                 }
 
-                                MouseArea {
+                                PointerArea {
                                     id: btnArea
                                     anchors.fill: parent
                                     hoverEnabled: true
-                                    cursorShape: Qt.PointingHandCursor
+                                    cursorShape: Cursor.PointingHand
                                     Accessible.ignored: true
                                     onClicked: {
                                         if (SiteState.site)
@@ -562,29 +563,29 @@ PageBase {
                             text: page.activeShellMeta.label + ": " + page.activeShellMeta.about
                             color: Theme.textMuted
                             font.family: Theme.mono
-                            font.pixelSize: Theme.captionSize
+                            font.size: Theme.captionSize
                             lineHeightMode: Text.FixedHeight
                             lineHeight: Theme.captionLine
-                            wrapMode: Text.WordWrap
+                            wrap: Text.WordWrap
                         }
 
                         Text {
-                            textFormat: Text.RichText
+                            format: Text.RichText
                             text: Nav.anchor(Nav.at(Content.base, "/shells/"), t`How shells work →`, shellMoreArea.containsMouse, color)
                             color: Theme.link
                             linkColor: color
                             font.family: Theme.mono
-                            font.pixelSize: Theme.captionSize
+                            font.size: Theme.captionSize
                             font.weight: Font.Medium
                             lineHeightMode: Text.FixedHeight
                             lineHeight: Theme.captionLine
                             onLinkActivated: (link) => Nav.go(link)
 
-                            MouseArea {
+                            PointerArea {
                                 id: shellMoreArea
                                 anchors.fill: parent
                                 hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
+                                cursorShape: Cursor.PointingHand
                                 Accessible.ignored: true
                                 onClicked: Nav.go(Nav.at(Content.base, "/shells/"))
                             }
@@ -618,10 +619,10 @@ PageBase {
                     text: t`The workflows you reach for across every session, built straight into the server and desktop.`
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.WordWrap
+                    wrap: Text.WordWrap
                 }
             }
 
@@ -639,7 +640,7 @@ PageBase {
             width: page.width
             height: closingCol.implicitHeight + 2 * (page.wide ? Theme.xxl : Theme.xl)
             radius: Theme.brackets ? 0 : Theme.radiusLarge
-            color: Theme.surface
+            fill: Theme.surface
             border.color: Theme.brackets ? Theme.accent : Theme.border
             border.width: 1
             clip: true
@@ -680,10 +681,10 @@ PageBase {
                         text: t`Run the MC on Linux or macOS, connect the coding agents you already pay for, and start running them side by side.`
                         color: Theme.textMuted
                         font.family: Theme.sans
-                        font.pixelSize: Theme.bodySize
+                        font.size: Theme.bodySize
                         lineHeightMode: Text.FixedHeight
                         lineHeight: Theme.bodyLine
-                        wrapMode: Text.WordWrap
+                        wrap: Text.WordWrap
                     }
                 }
 
@@ -707,10 +708,10 @@ PageBase {
                     text: t`HAL-C2 is early and open source. Expect rough edges — issues, ideas, and pull requests are welcome.`
                     color: Theme.textMuted
                     font.family: Theme.mono
-                    font.pixelSize: Theme.captionSize
+                    font.size: Theme.captionSize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.captionLine
-                    wrapMode: Text.WordWrap
+                    wrap: Text.WordWrap
                 }
             }
         }

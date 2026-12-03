@@ -1,7 +1,8 @@
-import QtQuick
-import QtQuick.Effects
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Ljos.Layout
+import Site
 import "../nav.js" as Nav
 
 // A live, QML-drawn miniature of HAL-C2's desktop window: a thread
@@ -28,12 +29,12 @@ Item {
     property int step: 2
     property int composerIndex: 0
 
-    readonly property var composerProviders: [
+    readonly property unknown composerProviders: [
         { name: t`Claude Code`, dot: Theme.accent2 },
         { name: t`Codex`, dot: Theme.accent },
         { name: t`Antigravity`, dot: Theme.accent3 }
     ]
-    readonly property var activeComposer: composerProviders[composerIndex]
+    readonly property unknown activeComposer: composerProviders[composerIndex]
 
     implicitHeight: wash.height
     height: implicitHeight
@@ -113,7 +114,7 @@ Item {
         width: mock.width - 2 * mock.pad
         height: titleBar.height + bodyArea.height
         radius: mock.winRadius
-        color: Theme.paper
+        fill: Theme.paper
         border.color: Theme.brackets ? Theme.accent : Theme.stageEdge
         border.width: 1
         clip: true
@@ -125,7 +126,7 @@ Item {
             id: titleBar
             width: parent.width
             height: 36
-            color: Theme.surface
+            fill: Theme.surface
 
             Row {
                 x: Theme.s
@@ -139,7 +140,7 @@ Item {
                         width: 8
                         height: 8
                         radius: Theme.brackets ? 0 : 4
-                        color: modelData
+                        fill: modelData
                         opacity: 0.75
                         Accessible.ignored: true
                     }
@@ -158,19 +159,19 @@ Item {
                     text: t`HAL-C2`
                     color: Theme.onCanvasStrong
                     font.family: Theme.mono
-                    font.pixelSize: Theme.captionSize - 1
+                    font.size: Theme.captionSize - 1
                     font.weight: Font.DemiBold
-                    anchors.verticalCenter: parent.verticalCenter
+                    Layout.alignment: Align.VCenter
                 }
                 Text {
                     visible: mock.width >= 340
                     text: t`· feat/flows-editor`
                     color: Theme.textMuted
                     font.family: Theme.mono
-                    font.pixelSize: Theme.captionSize - 1
+                    font.size: Theme.captionSize - 1
                     elide: Text.ElideRight
                     width: Math.max(0, parent.width - titleBrand.implicitWidth - Theme.xs)
-                    anchors.verticalCenter: parent.verticalCenter
+                    Layout.alignment: Align.VCenter
                 }
             }
 
@@ -181,7 +182,7 @@ Item {
                 width: mcRow.implicitWidth + Theme.s
                 height: 20
                 radius: Theme.brackets ? 0 : 10
-                color: Theme.surfaceRaised
+                fill: Theme.surfaceRaised
                 border.color: Theme.divider
                 border.width: 1
 
@@ -194,9 +195,9 @@ Item {
                         width: 6
                         height: 6
                         radius: Theme.brackets ? 0 : 3
-                        color: Theme.accent2
+                        fill: Theme.accent2
                         opacity: mock.live ? (mock.pulseOn ? 1.0 : 0.45) : 0.9
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                         Behavior on opacity {
                             NumberAnimation { duration: 420; easing.type: Easing.InOutSine }
                         }
@@ -205,8 +206,8 @@ Item {
                         text: t`local MC`
                         color: Theme.textMuted
                         font.family: Theme.mono
-                        font.pixelSize: Theme.captionSize - 2
-                        anchors.verticalCenter: parent.verticalCenter
+                        font.size: Theme.captionSize - 2
+                        Layout.alignment: Align.VCenter
                     }
                 }
             }
@@ -216,7 +217,7 @@ Item {
                 y: parent.height - 1
                 width: parent.width
                 height: 1
-                color: Theme.divider
+                fill: Theme.divider
             }
             Rectangle {
                 y: parent.height - 1
@@ -249,7 +250,7 @@ Item {
                 visible: !mock.showSidebar
                 width: parent.width
                 height: visible ? compactRow.implicitHeight + Theme.s : 0
-                color: Theme.surface
+                fill: Theme.surface
 
                 Flow {
                     id: compactRow
@@ -263,7 +264,7 @@ Item {
                         width: c1Row.implicitWidth + Theme.s
                         height: 24
                         radius: Theme.brackets ? 0 : Theme.radiusSmall
-                        color: Theme.surfaceSelected
+                        fill: Theme.surfaceSelected
                         border.color: Theme.accent
                         border.width: 1
 
@@ -275,16 +276,16 @@ Item {
                                 width: 6
                                 height: 6
                                 radius: Theme.brackets ? 0 : 3
-                                color: Theme.accent2
-                                anchors.verticalCenter: parent.verticalCenter
+                                fill: Theme.accent2
+                                Layout.alignment: Align.VCenter
                             }
                             Text {
                                 text: t`Claude · Flow sockets`
                                 color: Theme.text
                                 font.family: Theme.mono
-                                font.pixelSize: Theme.captionSize - 2
+                                font.size: Theme.captionSize - 2
                                 font.weight: Font.DemiBold
-                                anchors.verticalCenter: parent.verticalCenter
+                                Layout.alignment: Align.VCenter
                             }
                         }
                     }
@@ -294,7 +295,7 @@ Item {
                         width: c2Row.implicitWidth + Theme.s
                         height: 24
                         radius: Theme.brackets ? 0 : Theme.radiusSmall
-                        color: Theme.surfaceRaised
+                        fill: Theme.surfaceRaised
                         border.color: Theme.divider
                         border.width: 1
 
@@ -306,9 +307,9 @@ Item {
                                 width: 6
                                 height: 6
                                 radius: Theme.brackets ? 0 : 3
-                                color: mock.step === 2 ? Theme.accent : Theme.accent2
+                                fill: mock.step === 2 ? Theme.accent : Theme.accent2
                                 opacity: mock.step < 2 && mock.live ? (mock.pulseOn ? 1.0 : 0.35) : 1.0
-                                anchors.verticalCenter: parent.verticalCenter
+                                Layout.alignment: Align.VCenter
                                 Behavior on opacity {
                                     NumberAnimation { duration: 400; easing.type: Easing.InOutSine }
                                 }
@@ -317,8 +318,8 @@ Item {
                                 text: t`Codex · Review`
                                 color: Theme.textMuted
                                 font.family: Theme.mono
-                                font.pixelSize: Theme.captionSize - 2
-                                anchors.verticalCenter: parent.verticalCenter
+                                font.size: Theme.captionSize - 2
+                                Layout.alignment: Align.VCenter
                             }
                         }
                     }
@@ -328,7 +329,7 @@ Item {
                     y: parent.height - 1
                     width: parent.width
                     height: 1
-                    color: Theme.divider
+                    fill: Theme.divider
                 }
             }
 
@@ -338,7 +339,7 @@ Item {
                 visible: mock.showSidebar
                 width: bodyArea.sidebarWidth
                 height: parent.height
-                color: Theme.surface
+                fill: Theme.surface
 
                 Column {
                     id: sidebarCol
@@ -353,7 +354,7 @@ Item {
                         text: t`THREADS`
                         color: Theme.textMuted
                         font.family: Theme.mono
-                        font.pixelSize: Theme.captionSize - 2
+                        font.size: Theme.captionSize - 2
                         font.weight: Font.DemiBold
                         font.letterSpacing: 0.9
                     }
@@ -363,13 +364,13 @@ Item {
                         width: parent.width
                         height: t1Col.implicitHeight + Theme.s
                         radius: Theme.brackets ? 0 : Theme.radiusSmall
-                        color: Theme.surfaceSelected
+                        fill: Theme.surfaceSelected
 
                         Rectangle {
                             width: 2
                             height: parent.height - 10
                             y: 5
-                            color: Theme.accent
+                            fill: Theme.accent
                         }
                         Column {
                             id: t1Col
@@ -383,7 +384,7 @@ Item {
                                 text: t`Flow node sockets`
                                 color: Theme.onCanvasStrong
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.captionSize
+                                font.size: Theme.captionSize
                                 font.weight: Font.DemiBold
                                 maximumLineCount: 1
                                 elide: Text.ElideRight
@@ -394,9 +395,9 @@ Item {
                                     width: 6
                                     height: 6
                                     radius: Theme.brackets ? 0 : 3
-                                    color: Theme.accent2
+                                    fill: Theme.accent2
                                     opacity: mock.live ? (mock.pulseOn ? 1.0 : 0.45) : 1.0
-                                    anchors.verticalCenter: parent.verticalCenter
+                                    Layout.alignment: Align.VCenter
                                     Behavior on opacity {
                                         NumberAnimation { duration: 400; easing.type: Easing.InOutSine }
                                     }
@@ -405,9 +406,9 @@ Item {
                                     text: t`Claude`
                                     color: Theme.accent2Text
                                     font.family: Theme.mono
-                                    font.pixelSize: Theme.captionSize - 2
+                                    font.size: Theme.captionSize - 2
                                     font.weight: Font.Medium
-                                    anchors.verticalCenter: parent.verticalCenter
+                                    Layout.alignment: Align.VCenter
                                 }
                             }
                         }
@@ -418,7 +419,7 @@ Item {
                         width: parent.width
                         height: t2Col.implicitHeight + Theme.s
                         radius: Theme.brackets ? 0 : Theme.radiusSmall
-                        color: "transparent"
+                        fill: "transparent"
 
                         Column {
                             id: t2Col
@@ -432,7 +433,7 @@ Item {
                                 text: t`↳ Review cycle guard`
                                 color: Theme.text
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.captionSize
+                                font.size: Theme.captionSize
                                 maximumLineCount: 1
                                 elide: Text.ElideRight
                             }
@@ -442,9 +443,9 @@ Item {
                                     width: 6
                                     height: 6
                                     radius: Theme.brackets ? 0 : 3
-                                    color: mock.step === 2 ? Theme.accent : Theme.accent2
+                                    fill: mock.step === 2 ? Theme.accent : Theme.accent2
                                     opacity: mock.step < 2 && mock.live ? (mock.pulseOn ? 1.0 : 0.35) : 1.0
-                                    anchors.verticalCenter: parent.verticalCenter
+                                    Layout.alignment: Align.VCenter
                                     Behavior on opacity {
                                         NumberAnimation { duration: 400; easing.type: Easing.InOutSine }
                                     }
@@ -453,8 +454,8 @@ Item {
                                     text: mock.step === 2 ? t`Codex · done` : t`Codex · running`
                                     color: mock.step === 2 ? Theme.link : Theme.accent2Text
                                     font.family: Theme.mono
-                                    font.pixelSize: Theme.captionSize - 2
-                                    anchors.verticalCenter: parent.verticalCenter
+                                    font.size: Theme.captionSize - 2
+                                    Layout.alignment: Align.VCenter
                                 }
                             }
                         }
@@ -465,7 +466,7 @@ Item {
                         width: parent.width
                         height: t3Col.implicitHeight + Theme.s
                         radius: Theme.brackets ? 0 : Theme.radiusSmall
-                        color: "transparent"
+                        fill: "transparent"
 
                         Column {
                             id: t3Col
@@ -479,7 +480,7 @@ Item {
                                 text: t`Glass shell layout`
                                 color: Theme.textMuted
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.captionSize
+                                font.size: Theme.captionSize
                                 maximumLineCount: 1
                                 elide: Text.ElideRight
                             }
@@ -489,16 +490,16 @@ Item {
                                     width: 6
                                     height: 6
                                     radius: Theme.brackets ? 0 : 3
-                                    color: Theme.accent3
+                                    fill: Theme.accent3
                                     opacity: 0.75
-                                    anchors.verticalCenter: parent.verticalCenter
+                                    Layout.alignment: Align.VCenter
                                 }
                                 Text {
                                     text: t`Antigravity`
                                     color: Theme.textMuted
                                     font.family: Theme.mono
-                                    font.pixelSize: Theme.captionSize - 2
-                                    anchors.verticalCenter: parent.verticalCenter
+                                    font.size: Theme.captionSize - 2
+                                    Layout.alignment: Align.VCenter
                                 }
                             }
                         }
@@ -509,7 +510,7 @@ Item {
                         width: parent.width
                         height: t4Col.implicitHeight + Theme.s
                         radius: Theme.brackets ? 0 : Theme.radiusSmall
-                        color: "transparent"
+                        fill: "transparent"
 
                         Column {
                             id: t4Col
@@ -523,7 +524,7 @@ Item {
                                 text: t`PR wake-up hooks`
                                 color: Theme.textMuted
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.captionSize
+                                font.size: Theme.captionSize
                                 maximumLineCount: 1
                                 elide: Text.ElideRight
                             }
@@ -533,15 +534,15 @@ Item {
                                     width: 6
                                     height: 6
                                     radius: Theme.brackets ? 0 : 3
-                                    color: Theme.border
-                                    anchors.verticalCenter: parent.verticalCenter
+                                    fill: Theme.border
+                                    Layout.alignment: Align.VCenter
                                 }
                                 Text {
                                     text: t`Cursor`
                                     color: Theme.textMuted
                                     font.family: Theme.mono
-                                    font.pixelSize: Theme.captionSize - 2
-                                    anchors.verticalCenter: parent.verticalCenter
+                                    font.size: Theme.captionSize - 2
+                                    Layout.alignment: Align.VCenter
                                 }
                             }
                         }
@@ -552,7 +553,7 @@ Item {
                     Rectangle {
                         width: parent.width
                         height: 1
-                        color: Theme.divider
+                        fill: Theme.divider
                     }
                     Text {
                         leftPadding: Theme.xs
@@ -561,7 +562,7 @@ Item {
                         text: mock.step === 2 ? t`worktree · 1 active` : t`worktree · 2 active`
                         color: Theme.textMuted
                         font.family: Theme.mono
-                        font.pixelSize: Theme.captionSize - 2
+                        font.size: Theme.captionSize - 2
                         maximumLineCount: 1
                         elide: Text.ElideRight
                     }
@@ -574,7 +575,7 @@ Item {
                 x: bodyArea.sidebarWidth
                 width: 1
                 height: parent.height
-                color: Theme.divider
+                fill: Theme.divider
             }
 
             // Conversation + composer pane.
@@ -604,7 +605,7 @@ Item {
                             text: t`Flow node sockets`
                             color: Theme.onCanvasStrong
                             font.family: Theme.sans
-                            font.pixelSize: Theme.captionSize + 2
+                            font.size: Theme.captionSize + 2
                             font.weight: Font.DemiBold
                             maximumLineCount: 1
                             elide: Text.ElideRight
@@ -616,7 +617,7 @@ Item {
                             width: handoffText.implicitWidth + Theme.s
                             height: 22
                             radius: Theme.brackets ? 0 : 11
-                            color: Theme.surfaceRaised
+                            fill: Theme.surfaceRaised
                             border.color: Theme.divider
                             border.width: 1
 
@@ -626,7 +627,7 @@ Item {
                                 text: t`Claude → Codex`
                                 color: Theme.textMuted
                                 font.family: Theme.mono
-                                font.pixelSize: Theme.captionSize - 2
+                                font.size: Theme.captionSize - 2
                             }
                         }
                     }
@@ -636,7 +637,7 @@ Item {
                         width: parent.width
                         height: userMsg.implicitHeight + 2 * Theme.xs + 4
                         radius: Theme.brackets ? 0 : Theme.radiusSmall
-                        color: Theme.surface
+                        fill: Theme.surface
                         border.color: Theme.divider
                         border.width: 1
 
@@ -651,7 +652,7 @@ Item {
                                 text: t`You`
                                 color: Theme.textMuted
                                 font.family: Theme.mono
-                                font.pixelSize: Theme.captionSize - 2
+                                font.size: Theme.captionSize - 2
                                 font.weight: Font.Medium
                             }
                             Text {
@@ -659,10 +660,10 @@ Item {
                                 text: t`Wire typed sockets in the flow editor and have Codex verify the cycle guard.`
                                 color: Theme.text
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.captionSize
+                                font.size: Theme.captionSize
                                 lineHeightMode: Text.FixedHeight
                                 lineHeight: Theme.captionLine - 1
-                                wrapMode: Text.WordWrap
+                                wrap: Text.WordWrap
                             }
                         }
                     }
@@ -678,23 +679,23 @@ Item {
                                 width: 7
                                 height: 7
                                 radius: Theme.brackets ? 0 : 4
-                                color: Theme.accent2
-                                anchors.verticalCenter: parent.verticalCenter
+                                fill: Theme.accent2
+                                Layout.alignment: Align.VCenter
                             }
                             Text {
                                 text: t`Claude Code`
                                 color: Theme.accent2Text
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.captionSize
+                                font.size: Theme.captionSize
                                 font.weight: Font.DemiBold
-                                anchors.verticalCenter: parent.verticalCenter
+                                Layout.alignment: Align.VCenter
                             }
                             Text {
                                 text: t`· delegate_task`
                                 color: Theme.textMuted
                                 font.family: Theme.mono
-                                font.pixelSize: Theme.captionSize - 2
-                                anchors.verticalCenter: parent.verticalCenter
+                                font.size: Theme.captionSize - 2
+                                Layout.alignment: Align.VCenter
                             }
                         }
 
@@ -703,10 +704,10 @@ Item {
                             text: t`Wiring port types in the canvas now. Delegating the cycle guard review to Codex.`
                             color: Theme.text
                             font.family: Theme.sans
-                            font.pixelSize: Theme.captionSize
+                            font.size: Theme.captionSize
                             lineHeightMode: Text.FixedHeight
                             lineHeight: Theme.captionLine - 1
-                            wrapMode: Text.WordWrap
+                            wrap: Text.WordWrap
                         }
 
                         // Delegated child task card
@@ -715,7 +716,7 @@ Item {
                             width: parent.width
                             height: taskInner.implicitHeight + 2 * Theme.xs + 4
                             radius: Theme.brackets ? 0 : Theme.radiusSmall
-                            color: Theme.surfaceRaised
+                            fill: Theme.surfaceRaised
                             border.color: Theme.divider
                             border.width: 1
                             clip: true
@@ -724,7 +725,7 @@ Item {
                             Rectangle {
                                 width: 3
                                 height: parent.height
-                                color: mock.step === 2 ? Theme.accent : Theme.accent2
+                                fill: mock.step === 2 ? Theme.accent : Theme.accent2
                             }
 
                             Column {
@@ -749,8 +750,8 @@ Item {
                                             width: codexTag.implicitWidth + 10
                                             height: 18
                                             radius: Theme.brackets ? 0 : 4
-                                            color: Theme.surfaceSelected
-                                            anchors.verticalCenter: parent.verticalCenter
+                                            fill: Theme.surfaceSelected
+                                            Layout.alignment: Align.VCenter
 
                                             Text {
                                                 id: codexTag
@@ -758,7 +759,7 @@ Item {
                                                 text: t`Codex`
                                                 color: Theme.link
                                                 font.family: Theme.mono
-                                                font.pixelSize: Theme.captionSize - 2
+                                                font.size: Theme.captionSize - 2
                                                 font.weight: Font.DemiBold
                                             }
                                         }
@@ -766,12 +767,12 @@ Item {
                                             text: t`Review cycle guard`
                                             color: Theme.onCanvasStrong
                                             font.family: Theme.sans
-                                            font.pixelSize: Theme.captionSize
+                                            font.size: Theme.captionSize
                                             font.weight: Font.Medium
                                             maximumLineCount: 1
                                             elide: Text.ElideRight
                                             width: Math.max(0, parent.width - codexTag.implicitWidth - 16)
-                                            anchors.verticalCenter: parent.verticalCenter
+                                            Layout.alignment: Align.VCenter
                                         }
                                     }
 
@@ -783,7 +784,7 @@ Item {
                                         width: 80
                                         height: 20
                                         radius: Theme.brackets ? 0 : 10
-                                        color: Theme.surface
+                                        fill: Theme.surface
                                         border.color: mock.step === 2 ? Theme.accent : Theme.divider
                                         border.width: 1
 
@@ -795,9 +796,9 @@ Item {
                                                 width: 6
                                                 height: 6
                                                 radius: Theme.brackets ? 0 : 3
-                                                color: mock.step === 2 ? Theme.accent : Theme.accent2
+                                                fill: mock.step === 2 ? Theme.accent : Theme.accent2
                                                 opacity: mock.step < 2 && mock.live ? (mock.pulseOn ? 1.0 : 0.35) : 1.0
-                                                anchors.verticalCenter: parent.verticalCenter
+                                                Layout.alignment: Align.VCenter
                                                 Behavior on opacity {
                                                     NumberAnimation { duration: 400; easing.type: Easing.InOutSine }
                                                 }
@@ -806,9 +807,9 @@ Item {
                                                 text: mock.step === 2 ? t`Done` : t`Running`
                                                 color: mock.step === 2 ? Theme.link : Theme.accent2Text
                                                 font.family: Theme.mono
-                                                font.pixelSize: Theme.captionSize - 2
+                                                font.size: Theme.captionSize - 2
                                                 font.weight: Font.DemiBold
-                                                anchors.verticalCenter: parent.verticalCenter
+                                                Layout.alignment: Align.VCenter
                                             }
                                         }
                                     }
@@ -824,7 +825,7 @@ Item {
                                             : t`Cycle guard verified · woke parent thread`
                                     color: Theme.textMuted
                                     font.family: Theme.mono
-                                    font.pixelSize: Theme.captionSize - 2
+                                    font.size: Theme.captionSize - 2
                                     maximumLineCount: 1
                                     elide: Text.ElideRight
                                 }
@@ -837,7 +838,7 @@ Item {
                         width: parent.width
                         height: composerCol.implicitHeight + 2 * Theme.xs + 4
                         radius: Theme.brackets ? 0 : Theme.radiusSmall
-                        color: Theme.surface
+                        fill: Theme.surface
                         border.color: Theme.border
                         border.width: 1
 
@@ -856,18 +857,18 @@ Item {
                                     text: t`Message or switch provider…`
                                     color: Theme.textMuted
                                     font.family: Theme.sans
-                                    font.pixelSize: Theme.captionSize
+                                    font.size: Theme.captionSize
                                     maximumLineCount: 1
                                     elide: Text.ElideRight
                                     width: Math.min(implicitWidth, parent.width - 8)
-                                    anchors.verticalCenter: parent.verticalCenter
+                                    Layout.alignment: Align.VCenter
                                 }
                                 Rectangle {
                                     width: 2
                                     height: 14
-                                    color: Theme.accent
+                                    fill: Theme.accent
                                     opacity: mock.live ? (mock.caretOn ? 1.0 : 0.0) : 0.65
-                                    anchors.verticalCenter: parent.verticalCenter
+                                    Layout.alignment: Align.VCenter
                                     Accessible.ignored: true
                                     Behavior on opacity {
                                         NumberAnimation { duration: 120 }
@@ -886,7 +887,7 @@ Item {
                                     width: chipRow.implicitWidth + Theme.s + 4
                                     height: 24
                                     radius: Theme.brackets ? 0 : 12
-                                    color: chipArea.pressed ? Theme.surfacePressed : chipArea.containsMouse ? Theme.surfaceHover : Theme.surfaceSelected
+                                    fill: chipArea.pressed ? Theme.surfacePressed : chipArea.containsMouse ? Theme.surfaceHover : Theme.surfaceSelected
                                     border.color: Theme.divider
                                     border.width: 1
                                     activeFocusOnTab: true
@@ -894,7 +895,7 @@ Item {
                                     Accessible.name: t`Switch preview composer provider`
                                     Accessible.onPressAction: () => mock.composerIndex = (mock.composerIndex + 1) % mock.composerProviders.length
                                     Keys.onPressed: (event) => {
-                                        if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+                                        if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
                                             mock.composerIndex = (mock.composerIndex + 1) % mock.composerProviders.length;
                                             event.accepted = true;
                                         }
@@ -909,30 +910,30 @@ Item {
                                             width: 6
                                             height: 6
                                             radius: Theme.brackets ? 0 : 3
-                                            color: mock.activeComposer.dot
-                                            anchors.verticalCenter: parent.verticalCenter
+                                            fill: mock.activeComposer.dot
+                                            Layout.alignment: Align.VCenter
                                         }
                                         Text {
                                             text: mock.activeComposer.name
                                             color: Theme.text
                                             font.family: Theme.mono
-                                            font.pixelSize: Theme.captionSize - 2
+                                            font.size: Theme.captionSize - 2
                                             font.weight: Font.Medium
-                                            anchors.verticalCenter: parent.verticalCenter
+                                            Layout.alignment: Align.VCenter
                                         }
                                         Text {
                                             text: "▾"
                                             color: Theme.textMuted
                                             font.family: Theme.sans
-                                            font.pixelSize: Theme.captionSize - 2
-                                            anchors.verticalCenter: parent.verticalCenter
+                                            font.size: Theme.captionSize - 2
+                                            Layout.alignment: Align.VCenter
                                         }
                                     }
-                                    MouseArea {
+                                    PointerArea {
                                         id: chipArea
                                         anchors.fill: parent
                                         hoverEnabled: true
-                                        cursorShape: Qt.PointingHandCursor
+                                        cursorShape: Cursor.PointingHand
                                         Accessible.ignored: true
                                         onClicked: mock.composerIndex = (mock.composerIndex + 1) % mock.composerProviders.length
                                     }
@@ -945,7 +946,7 @@ Item {
                                     width: 26
                                     height: 24
                                     radius: Theme.brackets ? 0 : 6
-                                    color: Theme.accent
+                                    fill: Theme.accent
                                     Accessible.ignored: true
 
                                     Text {
@@ -953,7 +954,7 @@ Item {
                                         text: "↑"
                                         color: Theme.textOnAccent
                                         font.family: Theme.sans
-                                        font.pixelSize: Theme.captionSize
+                                        font.size: Theme.captionSize
                                         font.weight: Font.Bold
                                     }
                                 }

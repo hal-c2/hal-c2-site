@@ -1,5 +1,7 @@
-import QtQuick
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Ljos.Layout
 import Ljos.Blocks
 
 // Terminal shell: Tokyo Night on a tiling desktop. Sharp corners, a
@@ -12,8 +14,8 @@ Rectangle {
     id: shell
     objectName: "terminalShell"
 
-    property var site: null
-    readonly property var router: site ? site.router : null
+    property unknown site: null
+    readonly property unknown router: site ? site.router : null
     readonly property bool wide: site ? site.preferences.wide : width >= 1000
     readonly property bool calm: site ? site.preferences.calm : false
     readonly property bool menuOpen: site ? site.menuOpen && !wide : false
@@ -41,7 +43,7 @@ Rectangle {
     }
 
     // Colours and type drawn solely from site.theme.
-    QtObject {
+    Object {
         id: look
         readonly property bool dark: shell.site ? shell.site.theme.dark : true
         readonly property color canvas: shell.site ? shell.site.theme.canvas : "transparent"
@@ -67,8 +69,8 @@ Rectangle {
     }
 
     // 16-colour swatch strip derived exclusively from site.theme roles.
-    readonly property var swatches: {
-        var shift = (c) => look.dark ? Qt.lighter(c, 1.18) : Qt.darker(c, 1.14);
+    readonly property unknown swatches: {
+        var shift = (c) => look.dark ? Color.of(c).lighter(1.18) : Color.of(c).darker(1.14);
         return [
             look.stage, look.danger, look.accent2, look.accent3,
             look.accent, look.link, look.border, look.textMuted,
@@ -79,7 +81,7 @@ Rectangle {
 
     width: parent ? parent.width : 1440
     height: parent ? parent.height : 900
-    color: look.canvas
+    fill: look.canvas
     border.width: 1
     border.color: look.stageEdge
 
@@ -91,7 +93,7 @@ Rectangle {
         y: 1
         width: Math.max(0, parent.width - 2)
         height: shell.topHeight
-        color: look.canvas
+        fill: look.canvas
         Accessible.role: Accessible.Section
         Accessible.name: "HAL-C2"
 
@@ -100,7 +102,7 @@ Rectangle {
             y: parent.height - 1
             width: parent.width
             height: 1
-            color: look.stageEdge
+            fill: look.stageEdge
         }
 
         // Left: brand mark, prompt path, and desktop tab strip.
@@ -111,38 +113,38 @@ Rectangle {
             spacing: shell.wide ? 14 : 8
 
             Row {
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 Slot { name: "site.mark" }
             }
 
             // Prompt-like wordmark: `hal-c2 ❯ ~/shells`
             Row {
                 id: promptRow
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 spacing: 6
 
                 Text {
                     id: promptHost
-                    anchors.verticalCenter: parent.verticalCenter
+                    Layout.alignment: Align.VCenter
                     text: "hal-c2"
                     color: look.accent
                     font.family: look.mono
-                    font.pixelSize: 13
+                    font.size: 13
                     font.weight: Font.Bold
                     Accessible.ignored: true
                 }
                 Text {
-                    anchors.verticalCenter: parent.verticalCenter
+                    Layout.alignment: Align.VCenter
                     text: "❯"
                     color: look.accent3
                     font.family: look.mono
-                    font.pixelSize: 13
+                    font.size: 13
                     font.weight: Font.Bold
                     Accessible.ignored: true
                 }
                 Text {
                     id: promptDir
-                    anchors.verticalCenter: parent.verticalCenter
+                    Layout.alignment: Align.VCenter
                     readonly property real room: shell.wide
                         ? Math.max(48, topBar.width - rightBar.width - navFrame.width - 170)
                         : Math.max(48, topBar.width - 170)
@@ -151,14 +153,14 @@ Rectangle {
                     text: shell.promptPath
                     color: look.link
                     font.family: look.mono
-                    font.pixelSize: 13
+                    font.size: 13
                     font.weight: Font.DemiBold
                 }
                 Rectangle {
-                    anchors.verticalCenter: parent.verticalCenter
+                    Layout.alignment: Align.VCenter
                     width: 7
                     height: 14
-                    color: look.accent
+                    fill: look.accent
                     opacity: 0.85
                     visible: shell.wide
                 }
@@ -168,17 +170,17 @@ Rectangle {
             Rectangle {
                 id: navFrame
                 visible: shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 width: navSlotWrap.implicitWidth + 28
                 height: 32
-                color: look.surface
+                fill: look.surface
                 border.width: 1
                 border.color: look.divider
 
                 Rectangle {
                     width: 2
                     height: parent.height
-                    color: look.accent
+                    fill: look.accent
                 }
 
                 Row {
@@ -199,34 +201,34 @@ Rectangle {
 
             Row {
                 visible: shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 Slot { name: "site.switcher" }
             }
             Rectangle {
                 visible: shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 width: 1
                 height: 20
-                color: look.divider
+                fill: look.divider
             }
             Row {
                 visible: shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 Slot { name: "site.preferences" }
             }
             Row {
                 visible: shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 Slot { name: "site.github" }
             }
             Row {
                 visible: shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 Slot { name: "site.cta" }
             }
             Row {
                 visible: !shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 Slot { name: "site.menu" }
             }
         }
@@ -254,7 +256,7 @@ Rectangle {
         height: Math.max(0, parent.height - 2 - shell.topHeight - shell.statusHeight)
         visible: !shell.wide && (shell.menuOpen || opacity > 0)
         opacity: shell.menuOpen ? 1 : 0
-        color: look.canvas
+        fill: look.canvas
 
         Behavior on opacity {
             NumberAnimation {
@@ -272,7 +274,7 @@ Rectangle {
         Loader {
             anchors.fill: parent
             active: shell.menuOpen || menu.opacity > 0
-            sourceComponent: Component {
+            component: Component {
                 Flickable {
                     anchors.fill: parent
                     contentWidth: width
@@ -290,7 +292,7 @@ Rectangle {
                             text: "// navigation"
                             color: look.textMuted
                             font.family: look.mono
-                            font.pixelSize: 11
+                            font.size: 11
                         }
                         Column {
                             width: parent.width
@@ -299,13 +301,13 @@ Rectangle {
                         Rectangle {
                             width: parent.width
                             height: 1
-                            color: look.divider
+                            fill: look.divider
                         }
                         Text {
                             text: "// session"
                             color: look.textMuted
                             font.family: look.mono
-                            font.pixelSize: 11
+                            font.size: 11
                         }
                         Row {
                             Slot { name: "site.switcher" }
@@ -332,14 +334,14 @@ Rectangle {
         y: parent.height - 1 - shell.statusHeight
         width: Math.max(0, parent.width - 2)
         height: shell.statusHeight
-        color: look.stage
+        fill: look.stage
         Accessible.role: Accessible.Section
         Accessible.name: t`Status`
 
         Rectangle {
             width: parent.width
             height: 1
-            color: look.stageEdge
+            fill: look.stageEdge
         }
 
         // Left status blocks: mode, route, page title.
@@ -353,7 +355,7 @@ Rectangle {
             Rectangle {
                 width: modeLabel.implicitWidth + 20
                 height: parent.height
-                color: shell.menuOpen ? look.accent3 : look.accent
+                fill: shell.menuOpen ? look.accent3 : look.accent
 
                 Text {
                     id: modeLabel
@@ -361,7 +363,7 @@ Rectangle {
                     text: shell.menuOpen ? "MENU" : "NORMAL"
                     color: look.textOnAccent
                     font.family: look.mono
-                    font.pixelSize: 11
+                    font.size: 11
                     font.weight: Font.Bold
                     font.letterSpacing: 0.8
                 }
@@ -371,7 +373,7 @@ Rectangle {
             Rectangle {
                 width: Math.min(routeLabel.implicitWidth + 20, shell.wide ? 220 : Math.max(80, statusBar.width - 150))
                 height: parent.height
-                color: look.surfaceRaised
+                fill: look.surfaceRaised
 
                 Text {
                     id: routeLabel
@@ -382,14 +384,14 @@ Rectangle {
                     text: shell.promptPath
                     color: look.link
                     font.family: look.mono
-                    font.pixelSize: 11
+                    font.size: 11
                     font.weight: Font.DemiBold
                 }
                 Rectangle {
                     x: parent.width - 1
                     width: 1
                     height: parent.height
-                    color: look.divider
+                    fill: look.divider
                 }
             }
 
@@ -405,7 +407,7 @@ Rectangle {
                     text: shell.routeTitle
                     color: look.textMuted
                     font.family: look.mono
-                    font.pixelSize: 11
+                    font.size: 11
                 }
             }
         }
@@ -429,7 +431,7 @@ Rectangle {
                     anchors.centerIn: parent
                     width: 8 * 7 + 7 * 1 + 6
                     height: 2 * 7 + 1 + 6
-                    color: look.canvas
+                    fill: look.canvas
                     border.width: 1
                     border.color: look.divider
 
@@ -437,13 +439,13 @@ Rectangle {
                         model: shell.swatches
 
                         Rectangle {
-                            required property var modelData
+                            required property unknown modelData
                             required property int index
                             x: 3 + (index % 8) * 8
                             y: 3 + Math.floor(index / 8) * 8
                             width: 7
                             height: 7
-                            color: modelData
+                            fill: modelData
                         }
                     }
                 }
@@ -454,7 +456,7 @@ Rectangle {
                 visible: shell.wide
                 width: 1
                 height: parent.height
-                color: look.divider
+                fill: look.divider
             }
 
             // Hydration timing readout.
@@ -469,7 +471,7 @@ Rectangle {
                     text: shell.hydratedMs >= 0 ? ("hydrated in " + shell.hydratedMs + " ms") : "prerendered"
                     color: look.accent2Text
                     font.family: look.mono
-                    font.pixelSize: 11
+                    font.size: 11
                 }
             }
 
@@ -477,18 +479,18 @@ Rectangle {
             Rectangle {
                 width: Math.max(54, scrollText.implicitWidth + 20)
                 height: parent.height
-                color: look.surfaceRaised
+                fill: look.surfaceRaised
 
                 Rectangle {
                     width: 1
                     height: parent.height
-                    color: look.divider
+                    fill: look.divider
                 }
                 Rectangle {
                     x: 1
                     width: Math.round((parent.width - 1) * (shell.scrollPct / 100))
                     height: 2
-                    color: look.accent
+                    fill: look.accent
                 }
                 Text {
                     id: scrollText
@@ -496,7 +498,7 @@ Rectangle {
                     text: shell.scrollPct + "%"
                     color: look.text
                     font.family: look.mono
-                    font.pixelSize: 11
+                    font.size: 11
                     font.weight: Font.Bold
                 }
             }

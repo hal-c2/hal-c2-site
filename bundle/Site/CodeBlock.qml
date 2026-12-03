@@ -1,6 +1,7 @@
-import QtQuick
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Site
 import "../nav.js" as Nav
 
 // Highlighted code on the site's code ground: shows pre-highlighted HTML
@@ -24,7 +25,7 @@ Rectangle {
     implicitHeight: headerHeight + (hasHeader ? 1 : 0) + codeText.implicitHeight + 2 * padY
     height: implicitHeight
     radius: Theme.radius
-    color: Theme.codeBg
+    fill: Theme.codeBg
     border.width: 1
     border.color: Theme.border
     clip: true
@@ -65,7 +66,7 @@ Rectangle {
             text: block.label
             color: Theme.textMuted
             font.family: Theme.mono
-            font.pixelSize: Theme.captionSize
+            font.size: Theme.captionSize
             font.weight: Font.Medium
         }
 
@@ -77,7 +78,7 @@ Rectangle {
             height: 28
             width: copyLabel.implicitWidth + 20
             radius: Theme.radiusSmall
-            color: copyArea.pressed ? Theme.surfacePressed : copyArea.containsMouse ? Theme.surfaceHover : "transparent"
+            fill: copyArea.pressed ? Theme.surfacePressed : copyArea.containsMouse ? Theme.surfaceHover : "transparent"
             border.width: 1
             border.color: block.copied ? Theme.accent : Theme.divider
 
@@ -86,7 +87,7 @@ Rectangle {
             Accessible.name: block.copied ? t`Copied` : t`Copy commands`
             Accessible.onPressAction: () => block.copyText()
             Keys.onPressed: (event) => {
-                if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+                if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
                     block.copyText();
                     event.accepted = true;
                 }
@@ -98,16 +99,16 @@ Rectangle {
                 text: block.copied ? t`Copied` : t`Copy`
                 color: block.copied ? Theme.accent : Theme.textMuted
                 font.family: Theme.mono
-                font.pixelSize: Theme.captionSize
+                font.size: Theme.captionSize
                 font.weight: Font.Medium
                 Accessible.ignored: true
             }
 
-            MouseArea {
+            PointerArea {
                 id: copyArea
                 anchors.fill: parent
                 hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
+                cursorShape: Cursor.PointingHand
                 Accessible.ignored: true
                 onClicked: block.copyText()
             }
@@ -119,7 +120,7 @@ Rectangle {
         y: block.headerHeight
         width: block.width
         height: 1
-        color: Theme.divider
+        fill: Theme.divider
     }
 
     // Horizontally scrollable code well so lines keep their exact spacing.
@@ -136,14 +137,14 @@ Rectangle {
 
         Text {
             id: codeText
-            textFormat: block.html.length > 0 ? Text.RichText : Text.PlainText
+            format: block.html.length > 0 ? Text.RichText : Text.PlainText
             text: block.html.length > 0 ? block.html : block.code
             color: Theme.codeFg
             font.family: Theme.mono
-            font.pixelSize: Theme.codeSize
+            font.size: Theme.codeSize
             lineHeightMode: Text.FixedHeight
             lineHeight: Theme.codeLine
-            wrapMode: Text.NoWrap
+            wrap: Text.NoWrap
         }
     }
 
@@ -164,7 +165,7 @@ Rectangle {
                 y: parent.bottom ? 9 : 0
                 width: 10
                 height: 1
-                color: Theme.accent
+                fill: Theme.accent
                 opacity: 0.5
             }
             Rectangle {
@@ -172,7 +173,7 @@ Rectangle {
                 y: 0
                 width: 1
                 height: 10
-                color: Theme.accent
+                fill: Theme.accent
                 opacity: 0.5
             }
         }

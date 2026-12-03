@@ -1,6 +1,7 @@
-import QtQuick
-import QtQuick.Effects
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Ljos.Layout
 import Ljos.Blocks
 import Site
 
@@ -16,14 +17,14 @@ Rectangle {
     id: shell
     objectName: "dashboardShell"
 
-    property var site: null
-    readonly property var router: site ? site.router : null
+    property unknown site: null
+    readonly property unknown router: site ? site.router : null
     readonly property bool wide: site ? site.preferences.wide : width >= 1000
     readonly property bool calm: site ? site.preferences.calm : false
     readonly property bool menuOpen: site ? site.menuOpen && !wide : false
     readonly property string route: router ? router.route : "/"
     readonly property string routeTitle: router ? router.nameOf(route) : ""
-    readonly property var pages: router ? router.all : []
+    readonly property unknown pages: router ? router.all : []
     readonly property int pageWidest: 1080
     readonly property int scrollPct: {
         if (!site)
@@ -34,7 +35,7 @@ Rectangle {
 
     property bool drawerOpen: false
     property bool settingsOpen: false
-    property var clock: makeClock(new Date())
+    property unknown clock: makeClock(new Date())
 
     readonly property int pad: wide ? 12 : 0
     readonly property int gap: 12
@@ -131,7 +132,7 @@ Rectangle {
     }
 
     // Colours and type drawn solely from site.theme.
-    QtObject {
+    Object {
         id: look
         readonly property bool dark: shell.site ? shell.site.theme.dark : false
         readonly property color canvas: shell.site ? shell.site.theme.canvas : "transparent"
@@ -177,7 +178,7 @@ Rectangle {
         Accessible.selected: active
         Accessible.onPressAction: () => railBtn.trigger()
         Keys.onPressed: (event) => {
-            if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+            if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
                 railBtn.trigger();
                 event.accepted = true;
             }
@@ -193,11 +194,11 @@ Rectangle {
         Rectangle {
             anchors.fill: parent
             radius: 13
-            color: railBtn.active ? look.accent : railArea.pressed ? look.surfacePressed : railArea.containsMouse ? look.surfaceSelected : "transparent"
+            fill: railBtn.active ? look.accent : railArea.pressed ? look.surfacePressed : railArea.containsMouse ? look.surfaceSelected : "transparent"
             border.width: railBtn.activeFocus ? 2 : 0
             border.color: look.focusRing
 
-            Behavior on color {
+            Behavior on fill {
                 ColorAnimation { duration: shell.calm ? 0 : 120 }
             }
 
@@ -209,11 +210,11 @@ Rectangle {
             }
         }
 
-        MouseArea {
+        PointerArea {
             id: railArea
             anchors.fill: parent
             hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
+            cursorShape: Cursor.PointingHand
             Accessible.ignored: true
             onClicked: railBtn.trigger()
         }
@@ -227,7 +228,7 @@ Rectangle {
             width: tipLabel.implicitWidth + 18
             height: 28
             radius: 9
-            color: look.surfaceRaised
+            fill: look.surfaceRaised
             border.width: 1
             border.color: look.divider
             Accessible.ignored: true
@@ -247,7 +248,7 @@ Rectangle {
                 text: railBtn.tip
                 color: look.text
                 font.family: look.sans
-                font.pixelSize: 12
+                font.size: 12
                 font.weight: Font.Medium
             }
         }
@@ -256,7 +257,7 @@ Rectangle {
     // Reusable rounded Rosé widget card for the drawer.
     component DashCard: Rectangle {
         radius: 18
-        color: look.surface
+        fill: look.surface
         border.width: 1
         border.color: look.divider
 
@@ -291,7 +292,7 @@ Rectangle {
             Rectangle {
                 anchors.fill: parent
                 radius: 7
-                color: look.surfaceHover
+                fill: look.surfaceHover
             }
 
             Rectangle {
@@ -300,7 +301,7 @@ Rectangle {
                 width: parent.width
                 height: Math.max(14, Math.round(parent.height * meter.ratio))
                 radius: 7
-                color: meter.tint
+                fill: meter.tint
 
                 Behavior on height {
                     NumberAnimation {
@@ -314,23 +315,23 @@ Rectangle {
         Text {
             y: trackWrap.height + 6
             width: parent.width
-            horizontalAlignment: Text.AlignHCenter
+            align: Text.AlignHCenter
             text: "" + meter.value
             color: look.text
             font.family: look.sans
-            font.pixelSize: 13
+            font.size: 13
             font.weight: Font.Bold
         }
 
         Text {
             y: trackWrap.height + 24
             width: parent.width
-            horizontalAlignment: Text.AlignHCenter
+            align: Text.AlignHCenter
             elide: Text.ElideRight
             text: meter.label
             color: look.textMuted
             font.family: look.sans
-            font.pixelSize: 9
+            font.size: 9
             font.weight: Font.DemiBold
             font.letterSpacing: 0.5
         }
@@ -338,7 +339,7 @@ Rectangle {
 
     width: parent ? parent.width : 1440
     height: parent ? parent.height : 900
-    color: shell.wide ? look.stage : look.canvas
+    fill: shell.wide ? look.stage : look.canvas
 
     // Warm Rosé gradient floor on desktop.
     Rectangle {
@@ -346,8 +347,8 @@ Rectangle {
         anchors.fill: parent
         gradient: Gradient {
             orientation: Gradient.Vertical
-            GradientStop { position: 0.0; color: look.dark ? Qt.lighter(look.stage, 1.08) : Qt.lighter(look.stage, 1.02) }
-            GradientStop { position: 1.0; color: look.dark ? Qt.darker(look.stage, 1.08) : Qt.darker(look.stage, 1.04) }
+            GradientStop { position: 0.0; color: look.dark ? Color.of(look.stage).lighter(1.08) : Color.of(look.stage).lighter(1.02) }
+            GradientStop { position: 1.0; color: look.dark ? Color.of(look.stage).darker(1.08) : Color.of(look.stage).darker(1.04) }
         }
         Accessible.ignored: true
     }
@@ -361,7 +362,7 @@ Rectangle {
         width: Math.max(0, parent.width - 2 * shell.pad)
         height: shell.topHeight
         radius: shell.wide ? 18 : 0
-        color: look.canvas
+        fill: look.canvas
         border.width: shell.wide ? 1 : 0
         border.color: look.divider
         Accessible.role: Accessible.Section
@@ -384,7 +385,7 @@ Rectangle {
             y: parent.height - 1
             width: parent.width
             height: 1
-            color: look.divider
+            fill: look.divider
         }
 
         // Left: brand + Dashboard drawer pill (desktop) or compact brand (phone).
@@ -395,32 +396,32 @@ Rectangle {
 
             Row {
                 visible: shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 Slot { name: "site.brand" }
             }
             Row {
                 visible: !shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 Slot { name: "site.brand.small" }
             }
 
             Rectangle {
                 visible: shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 width: 1
                 height: 22
-                color: look.divider
+                fill: look.divider
             }
 
             // Dashboard drawer trigger button (desktop).
             Rectangle {
                 id: dashButton
                 visible: shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 width: dashBtnRow.implicitWidth + 24
                 height: 36
                 radius: 18
-                color: shell.drawerOpen ? look.accent : dashBtnArea.pressed ? look.surfacePressed : dashBtnArea.containsMouse ? look.surfaceSelected : look.surfaceHover
+                fill: shell.drawerOpen ? look.accent : dashBtnArea.pressed ? look.surfacePressed : dashBtnArea.containsMouse ? look.surfaceSelected : look.surfaceHover
                 border.width: dashButton.activeFocus ? 2 : 1
                 border.color: dashButton.activeFocus ? look.focusRing : shell.drawerOpen ? look.accent : look.divider
                 activeFocusOnTab: true
@@ -430,13 +431,13 @@ Rectangle {
                 Accessible.checked: shell.drawerOpen
                 Accessible.onPressAction: () => shell.toggleDrawer()
                 Keys.onPressed: (event) => {
-                    if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+                    if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
                         shell.toggleDrawer();
                         event.accepted = true;
                     }
                 }
 
-                Behavior on color {
+                Behavior on fill {
                     ColorAnimation { duration: shell.calm ? 0 : 120 }
                 }
 
@@ -446,26 +447,26 @@ Rectangle {
                     spacing: 7
 
                     Glyph {
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                         name: "dashboard"
                         size: 15
                         color: shell.drawerOpen ? look.textOnAccent : look.accent
                     }
                     Text {
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                         text: t`Dashboard`
                         color: shell.drawerOpen ? look.textOnAccent : look.text
                         font.family: look.sans
-                        font.pixelSize: 13
+                        font.size: 13
                         font.weight: Font.DemiBold
                     }
                 }
 
-                MouseArea {
+                PointerArea {
                     id: dashBtnArea
                     anchors.fill: parent
                     hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
+                    cursorShape: Cursor.PointingHand
                     Accessible.ignored: true
                     onClicked: shell.toggleDrawer()
                 }
@@ -480,22 +481,22 @@ Rectangle {
 
             Row {
                 visible: shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 Slot { name: "site.switcher" }
             }
             Row {
                 visible: shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 Slot { name: "site.preferences" }
             }
             Row {
                 visible: shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 Slot { name: "site.github" }
             }
             Row {
                 visible: shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 Slot { name: "site.cta" }
             }
 
@@ -503,11 +504,11 @@ Rectangle {
             Rectangle {
                 id: phoneDashBtn
                 visible: !shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 width: 40
                 height: 40
                 radius: 12
-                color: shell.drawerOpen ? look.accent : phoneDashArea.pressed ? look.surfacePressed : phoneDashArea.containsMouse ? look.surfaceHover : look.surface
+                fill: shell.drawerOpen ? look.accent : phoneDashArea.pressed ? look.surfacePressed : phoneDashArea.containsMouse ? look.surfaceHover : look.surface
                 border.width: phoneDashBtn.activeFocus ? 2 : 1
                 border.color: phoneDashBtn.activeFocus ? look.focusRing : shell.drawerOpen ? look.accent : look.divider
                 activeFocusOnTab: true
@@ -515,7 +516,7 @@ Rectangle {
                 Accessible.name: shell.drawerOpen ? t`Close dashboard` : t`Dashboard`
                 Accessible.onPressAction: () => shell.toggleDrawer()
                 Keys.onPressed: (event) => {
-                    if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+                    if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
                         shell.toggleDrawer();
                         event.accepted = true;
                     }
@@ -528,11 +529,11 @@ Rectangle {
                     color: shell.drawerOpen ? look.textOnAccent : look.accent
                 }
 
-                MouseArea {
+                PointerArea {
                     id: phoneDashArea
                     anchors.fill: parent
                     hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
+                    cursorShape: Cursor.PointingHand
                     Accessible.ignored: true
                     onClicked: shell.toggleDrawer()
                 }
@@ -540,7 +541,7 @@ Rectangle {
 
             Row {
                 visible: !shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 Slot { name: "site.menu" }
             }
         }
@@ -556,7 +557,7 @@ Rectangle {
         width: shell.railWidth
         height: Math.max(0, parent.height - y - shell.pad)
         radius: 20
-        color: look.surface
+        fill: look.surface
         border.width: 1
         border.color: look.divider
         Accessible.role: Accessible.Section
@@ -582,7 +583,7 @@ Rectangle {
                 model: shell.pages
 
                 RailIconButton {
-                    required property var modelData
+                    required property unknown modelData
                     iconName: modelData.icon
                     label: modelData.label
                     tip: modelData.label
@@ -599,10 +600,10 @@ Rectangle {
             spacing: 8
 
             Rectangle {
-                x: 11
+                Layout.leftMargin: 11
                 width: 18
                 height: 1
-                color: look.divider
+                fill: look.divider
             }
 
             RailIconButton {
@@ -619,7 +620,7 @@ Rectangle {
     }
 
     // Click-away layer behind the Settings popover.
-    MouseArea {
+    PointerArea {
         z: 8
         anchors.fill: parent
         visible: shell.wide && shell.settingsOpen
@@ -637,7 +638,7 @@ Rectangle {
         width: 248
         height: settingsCol.implicitHeight + 32
         radius: 18
-        color: look.surfaceRaised
+        fill: look.surfaceRaised
         border.width: 1
         border.color: look.divider
         Accessible.role: Accessible.Section
@@ -665,11 +666,11 @@ Rectangle {
 
                 Text {
                     width: parent.width - 28
-                    anchors.verticalCenter: parent.verticalCenter
+                    Layout.alignment: Align.VCenter
                     text: t`Appearance & motion`
                     color: look.text
                     font.family: look.sans
-                    font.pixelSize: 13
+                    font.size: 13
                     font.weight: Font.Bold
                 }
 
@@ -678,7 +679,7 @@ Rectangle {
                     width: 28
                     height: 28
                     radius: 9
-                    color: closeSetArea.containsMouse ? look.surfaceHover : "transparent"
+                    fill: closeSetArea.containsMouse ? look.surfaceHover : "transparent"
                     border.width: activeFocus ? 2 : 0
                     border.color: look.focusRing
                     activeFocusOnTab: true
@@ -686,7 +687,7 @@ Rectangle {
                     Accessible.name: t`Close settings`
                     Accessible.onPressAction: () => { shell.settingsOpen = false; }
                     Keys.onPressed: (event) => {
-                        if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+                        if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
                             shell.settingsOpen = false;
                             event.accepted = true;
                         }
@@ -699,11 +700,11 @@ Rectangle {
                         color: look.textMuted
                     }
 
-                    MouseArea {
+                    PointerArea {
                         id: closeSetArea
                         anchors.fill: parent
                         hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
+                        cursorShape: Cursor.PointingHand
                         Accessible.ignored: true
                         onClicked: shell.settingsOpen = false
                     }
@@ -713,14 +714,14 @@ Rectangle {
             Rectangle {
                 width: parent.width
                 height: 1
-                color: look.divider
+                fill: look.divider
             }
 
             Text {
                 text: t`Scheme`
                 color: look.textMuted
                 font.family: look.sans
-                font.pixelSize: 11
+                font.size: 11
                 font.weight: Font.DemiBold
             }
 
@@ -736,12 +737,12 @@ Rectangle {
 
                     Rectangle {
                         id: schemeBtn
-                        required property var modelData
+                        required property unknown modelData
                         readonly property bool chosen: shell.site && shell.site.preferences.scheme === modelData.id
                         width: 68
                         height: 30
                         radius: 10
-                        color: chosen ? look.accent : schemeHit.containsMouse ? look.surfaceSelected : look.surfaceHover
+                        fill: chosen ? look.accent : schemeHit.containsMouse ? look.surfaceSelected : look.surfaceHover
                         border.width: activeFocus ? 2 : 0
                         border.color: look.focusRing
                         activeFocusOnTab: true
@@ -750,7 +751,7 @@ Rectangle {
                         Accessible.selected: chosen
                         Accessible.onPressAction: () => { if (shell.site) shell.site.preferences.setScheme(schemeBtn.modelData.id); }
                         Keys.onPressed: (event) => {
-                            if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+                            if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
                                 if (shell.site)
                                     shell.site.preferences.setScheme(schemeBtn.modelData.id);
                                 event.accepted = true;
@@ -762,15 +763,15 @@ Rectangle {
                             text: schemeBtn.modelData.label
                             color: schemeBtn.chosen ? look.textOnAccent : look.text
                             font.family: look.sans
-                            font.pixelSize: 12
+                            font.size: 12
                             font.weight: Font.DemiBold
                         }
 
-                        MouseArea {
+                        PointerArea {
                             id: schemeHit
                             anchors.fill: parent
                             hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
+                            cursorShape: Cursor.PointingHand
                             Accessible.ignored: true
                             onClicked: if (shell.site) shell.site.preferences.setScheme(schemeBtn.modelData.id)
                         }
@@ -782,7 +783,7 @@ Rectangle {
                 text: t`Motion`
                 color: look.textMuted
                 font.family: look.sans
-                font.pixelSize: 11
+                font.size: 11
                 font.weight: Font.DemiBold
             }
 
@@ -797,12 +798,12 @@ Rectangle {
 
                     Rectangle {
                         id: motionBtn
-                        required property var modelData
+                        required property unknown modelData
                         readonly property bool chosen: shell.calm === modelData.calm
                         width: 105
                         height: 30
                         radius: 10
-                        color: chosen ? look.accent : calmHit.containsMouse ? look.surfaceSelected : look.surfaceHover
+                        fill: chosen ? look.accent : calmHit.containsMouse ? look.surfaceSelected : look.surfaceHover
                         border.width: activeFocus ? 2 : 0
                         border.color: look.focusRing
                         activeFocusOnTab: true
@@ -811,7 +812,7 @@ Rectangle {
                         Accessible.selected: chosen
                         Accessible.onPressAction: () => { if (shell.site) shell.site.preferences.setCalm(motionBtn.modelData.calm); }
                         Keys.onPressed: (event) => {
-                            if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+                            if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
                                 if (shell.site)
                                     shell.site.preferences.setCalm(motionBtn.modelData.calm);
                                 event.accepted = true;
@@ -823,15 +824,15 @@ Rectangle {
                             text: motionBtn.modelData.label
                             color: motionBtn.chosen ? look.textOnAccent : look.text
                             font.family: look.sans
-                            font.pixelSize: 12
+                            font.size: 12
                             font.weight: Font.DemiBold
                         }
 
-                        MouseArea {
+                        PointerArea {
                             id: calmHit
                             anchors.fill: parent
                             hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
+                            cursorShape: Cursor.PointingHand
                             Accessible.ignored: true
                             onClicked: if (shell.site) shell.site.preferences.setCalm(motionBtn.modelData.calm)
                         }
@@ -865,7 +866,7 @@ Rectangle {
         width: shell.wide ? Math.max(0, parent.width - x - shell.pad) : parent.width
         height: shell.wide ? Math.max(0, parent.height - y - shell.pad) : Math.max(0, parent.height - shell.topHeight - shell.tabBarHeight)
         radius: shell.wide ? 20 : 0
-        color: look.canvas
+        fill: look.canvas
         border.width: shell.wide ? 1 : 0
         border.color: look.divider
         clip: true
@@ -884,7 +885,7 @@ Rectangle {
             radius: shell.wide ? 20 : 0
             visible: shell.wide && (shell.drawerOpen || opacity > 0)
             opacity: shell.drawerOpen ? 1 : 0
-            color: Qt.alpha(look.stage, look.dark ? 0.68 : 0.56)
+            fill: Color.of(look.stage).alpha(look.dark ? 0.68 : 0.56)
 
             Behavior on opacity {
                 NumberAnimation {
@@ -893,7 +894,7 @@ Rectangle {
                 }
             }
 
-            MouseArea {
+            PointerArea {
                 anchors.fill: parent
                 Accessible.ignored: true
                 onClicked: shell.drawerOpen = false
@@ -917,7 +918,7 @@ Rectangle {
             x: Math.round((parent.width - width) / 2)
             y: shell.drawerOpen || shell.calm ? 14 : -4
             radius: 22
-            color: look.stage
+            fill: look.stage
             border.width: 1
             border.color: look.divider
             Accessible.role: Accessible.Section
@@ -946,7 +947,7 @@ Rectangle {
                 Accessible.ignored: true
             }
 
-            MouseArea {
+            PointerArea {
                 anchors.fill: parent
                 Accessible.ignored: true
             }
@@ -976,7 +977,7 @@ Rectangle {
                             text: t`TODAY`
                             color: look.textMuted
                             font.family: look.sans
-                            font.pixelSize: 10
+                            font.size: 10
                             font.weight: Font.Bold
                             font.letterSpacing: 0.9
                         }
@@ -987,17 +988,17 @@ Rectangle {
                             spacing: 4
 
                             Text {
-                                anchors.horizontalCenter: parent.horizontalCenter
+                                Layout.alignment: Align.HCenter
                                 text: shell.clock.dd
                                 color: look.accent
                                 font.family: look.sans
-                                font.pixelSize: 44
+                                font.size: 44
                                 font.weight: Font.Bold
                                 font.letterSpacing: -1
                             }
 
                             Row {
-                                anchors.horizontalCenter: parent.horizontalCenter
+                                Layout.alignment: Align.HCenter
                                 spacing: 5
 
                                 Repeater {
@@ -1006,36 +1007,36 @@ Rectangle {
                                         width: 4
                                         height: 4
                                         radius: 2
-                                        color: look.accent
+                                        fill: look.accent
                                     }
                                 }
                             }
 
                             Text {
-                                anchors.horizontalCenter: parent.horizontalCenter
+                                Layout.alignment: Align.HCenter
                                 text: shell.clock.mm
                                 color: look.accent
                                 font.family: look.sans
-                                font.pixelSize: 44
+                                font.size: 44
                                 font.weight: Font.Bold
                                 font.letterSpacing: -1
                             }
 
                             Text {
-                                anchors.horizontalCenter: parent.horizontalCenter
+                                Layout.alignment: Align.HCenter
                                 text: shell.clock.weekday + ", wk " + shell.clock.week
                                 color: look.textMuted
                                 font.family: look.sans
-                                font.pixelSize: 12
+                                font.size: 12
                                 font.weight: Font.Medium
                             }
 
                             Text {
-                                anchors.horizontalCenter: parent.horizontalCenter
+                                Layout.alignment: Align.HCenter
                                 text: shell.clock.time
                                 color: look.text
                                 font.family: look.mono
-                                font.pixelSize: 12
+                                font.size: 12
                             }
                         }
                     }
@@ -1051,11 +1052,11 @@ Rectangle {
                             x: 14
                             y: 14
                             width: parent.width - 28
-                            horizontalAlignment: Text.AlignHCenter
+                            align: Text.AlignHCenter
                             text: shell.clock.monthYear
                             color: look.accent
                             font.family: look.sans
-                            font.pixelSize: 12
+                            font.size: 12
                             font.weight: Font.Bold
                             font.letterSpacing: 0.4
                         }
@@ -1076,11 +1077,11 @@ Rectangle {
                                     x: index * parent.colW
                                     y: 0
                                     width: parent.colW
-                                    horizontalAlignment: Text.AlignHCenter
+                                    align: Text.AlignHCenter
                                     text: modelData
                                     color: look.textMuted
                                     font.family: look.sans
-                                    font.pixelSize: 10
+                                    font.size: 10
                                     font.weight: Font.DemiBold
                                 }
                             }
@@ -1088,7 +1089,7 @@ Rectangle {
                             Repeater {
                                 model: shell.clock.cells
                                 Item {
-                                    required property var modelData
+                                    required property unknown modelData
                                     required property int index
                                     x: (index % 7) * parent.colW
                                     y: 20 + Math.floor(index / 7) * parent.rowH
@@ -1100,7 +1101,7 @@ Rectangle {
                                         width: 24
                                         height: 24
                                         radius: 12
-                                        color: look.accent
+                                        fill: look.accent
                                         visible: parent.modelData.today
                                     }
 
@@ -1109,7 +1110,7 @@ Rectangle {
                                         text: "" + parent.modelData.day
                                         color: parent.modelData.today ? look.textOnAccent : parent.modelData.inMonth ? look.text : look.divider
                                         font.family: look.sans
-                                        font.pixelSize: 11
+                                        font.size: 11
                                         font.weight: parent.modelData.today ? Font.Bold : Font.Medium
                                     }
                                 }
@@ -1134,7 +1135,7 @@ Rectangle {
                                 text: t`THIS PAGE`
                                 color: look.textMuted
                                 font.family: look.sans
-                                font.pixelSize: 10
+                                font.size: 10
                                 font.weight: Font.Bold
                                 font.letterSpacing: 0.9
                             }
@@ -1145,7 +1146,7 @@ Rectangle {
                                 text: shell.routeTitle
                                 color: look.text
                                 font.family: look.sans
-                                font.pixelSize: 18
+                                font.size: 18
                                 font.weight: Font.Bold
                             }
 
@@ -1153,7 +1154,7 @@ Rectangle {
                                 width: Math.min(parent.width, routeChipText.implicitWidth + 18)
                                 height: 24
                                 radius: 12
-                                color: look.surfaceHover
+                                fill: look.surfaceHover
 
                                 Text {
                                     id: routeChipText
@@ -1161,7 +1162,7 @@ Rectangle {
                                     text: shell.route
                                     color: look.accent
                                     font.family: look.mono
-                                    font.pixelSize: 11
+                                    font.size: 11
                                     font.weight: Font.DemiBold
                                 }
                             }
@@ -1174,14 +1175,14 @@ Rectangle {
                                     text: t`Reading progress`
                                     color: look.textMuted
                                     font.family: look.sans
-                                    font.pixelSize: 11
+                                    font.size: 11
                                 }
                                 Text {
                                     x: parent.width - width
                                     text: shell.scrollPct + "%"
                                     color: look.text
                                     font.family: look.mono
-                                    font.pixelSize: 11
+                                    font.size: 11
                                     font.weight: Font.Bold
                                 }
                                 Rectangle {
@@ -1189,13 +1190,13 @@ Rectangle {
                                     width: parent.width
                                     height: 8
                                     radius: 4
-                                    color: look.surfaceHover
+                                    fill: look.surfaceHover
 
                                     Rectangle {
                                         width: Math.max(8, Math.round(parent.width * (shell.scrollPct / 100)))
                                         height: parent.height
                                         radius: 4
-                                        color: look.accent
+                                        fill: look.accent
                                     }
                                 }
                             }
@@ -1203,7 +1204,7 @@ Rectangle {
                             Rectangle {
                                 width: parent.width
                                 height: 1
-                                color: look.divider
+                                fill: look.divider
                             }
 
                             Flow {
@@ -1215,12 +1216,12 @@ Rectangle {
 
                                     Rectangle {
                                         id: jumpChip
-                                        required property var modelData
+                                        required property unknown modelData
                                         readonly property string href: shell.router ? shell.router.address(modelData.to) : ""
                                         width: jumpLbl.implicitWidth + 16
                                         height: 24
                                         radius: 12
-                                        color: modelData.current ? look.accent : jumpHit.containsMouse ? look.surfaceSelected : look.surfaceHover
+                                        fill: modelData.current ? look.accent : jumpHit.containsMouse ? look.surfaceSelected : look.surfaceHover
                                         border.width: activeFocus ? 2 : 0
                                         border.color: look.focusRing
                                         activeFocusOnTab: true
@@ -1233,7 +1234,7 @@ Rectangle {
                                                 shell.router.go(jumpChip.modelData.to);
                                         }
                                         Keys.onPressed: (event) => {
-                                            if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+                                            if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
                                                 shell.drawerOpen = false;
                                                 if (shell.router)
                                                     shell.router.go(jumpChip.modelData.to);
@@ -1247,15 +1248,15 @@ Rectangle {
                                             text: jumpChip.modelData.short
                                             color: jumpChip.modelData.current ? look.textOnAccent : look.text
                                             font.family: look.sans
-                                            font.pixelSize: 11
+                                            font.size: 11
                                             font.weight: Font.DemiBold
                                         }
 
-                                        MouseArea {
+                                        PointerArea {
                                             id: jumpHit
                                             anchors.fill: parent
                                             hoverEnabled: true
-                                            cursorShape: Qt.PointingHandCursor
+                                            cursorShape: Cursor.PointingHand
                                             Accessible.ignored: true
                                             onClicked: {
                                                 shell.drawerOpen = false;
@@ -1282,7 +1283,7 @@ Rectangle {
                             text: t`THREADS`
                             color: look.textMuted
                             font.family: look.sans
-                            font.pixelSize: 10
+                            font.size: 10
                             font.weight: Font.Bold
                             font.letterSpacing: 0.9
                         }
@@ -1293,7 +1294,7 @@ Rectangle {
                             text: t`Sample workspace`
                             color: look.textMuted
                             font.family: look.sans
-                            font.pixelSize: 11
+                            font.size: 11
                         }
 
                         Row {
@@ -1355,14 +1356,14 @@ Rectangle {
         y: parent.height - shell.tabBarHeight
         width: parent.width
         height: shell.tabBarHeight
-        color: look.surface
+        fill: look.surface
         Accessible.role: Accessible.Section
         Accessible.name: t`Navigation`
 
         Rectangle {
             width: parent.width
             height: 1
-            color: look.divider
+            fill: look.divider
         }
 
         Row {
@@ -1374,7 +1375,7 @@ Rectangle {
 
                 Item {
                     id: tabItem
-                    required property var modelData
+                    required property unknown modelData
                     readonly property string href: shell.router ? shell.router.address(modelData.to) : ""
 
                     width: parent.tabW
@@ -1385,7 +1386,7 @@ Rectangle {
                     Accessible.selected: modelData.current
                     Accessible.onPressAction: () => { if (shell.router) shell.router.go(tabItem.modelData.to); }
                     Keys.onPressed: (event) => {
-                        if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+                        if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
                             if (shell.router)
                                 shell.router.go(tabItem.modelData.to);
                             event.accepted = true;
@@ -1398,7 +1399,7 @@ Rectangle {
                         width: 44
                         height: 26
                         radius: 13
-                        color: tabItem.modelData.current ? look.surfaceSelected : tabArea.containsMouse ? look.surfaceHover : "transparent"
+                        fill: tabItem.modelData.current ? look.surfaceSelected : tabArea.containsMouse ? look.surfaceHover : "transparent"
 
                         Glyph {
                             anchors.centerIn: parent
@@ -1412,20 +1413,20 @@ Rectangle {
                         y: 35
                         width: parent.width - 4
                         x: 2
-                        horizontalAlignment: Text.AlignHCenter
+                        align: Text.AlignHCenter
                         elide: Text.ElideRight
                         text: tabItem.modelData.short
                         color: tabItem.modelData.current ? look.accent : look.textMuted
                         font.family: look.sans
-                        font.pixelSize: 10
+                        font.size: 10
                         font.weight: tabItem.modelData.current ? Font.Bold : Font.Medium
                     }
 
-                    MouseArea {
+                    PointerArea {
                         id: tabArea
                         anchors.fill: parent
                         hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
+                        cursorShape: Cursor.PointingHand
                         Accessible.ignored: true
                         onClicked: {
                             if (shell.site && shell.site.menuOpen)
@@ -1449,7 +1450,7 @@ Rectangle {
         height: Math.max(0, parent.height - shell.topHeight - shell.tabBarHeight)
         visible: !shell.wide && (shell.menuOpen || opacity > 0)
         opacity: shell.menuOpen ? 1 : 0
-        color: look.canvas
+        fill: look.canvas
         Accessible.role: Accessible.Section
         Accessible.name: t`Menu`
 
@@ -1469,7 +1470,7 @@ Rectangle {
         Loader {
             anchors.fill: parent
             active: !shell.wide && (shell.menuOpen || phoneMenu.opacity > 0)
-            sourceComponent: Component {
+            component: Component {
                 Flickable {
                     anchors.fill: parent
                     contentWidth: width
@@ -1491,7 +1492,7 @@ Rectangle {
                         Rectangle {
                             width: parent.width
                             height: 1
-                            color: look.divider
+                            fill: look.divider
                         }
 
                         Row {
@@ -1523,7 +1524,7 @@ Rectangle {
         height: parent.height
         visible: !shell.wide && (shell.drawerOpen || opacity > 0)
         opacity: shell.drawerOpen ? 1 : 0
-        color: look.stage
+        fill: look.stage
         Accessible.role: Accessible.Section
         Accessible.name: t`Dashboard widgets`
 
@@ -1545,13 +1546,13 @@ Rectangle {
             id: phoneDrawerHead
             width: parent.width
             height: shell.topHeight
-            color: look.canvas
+            fill: look.canvas
 
             Rectangle {
                 y: parent.height - 1
                 width: parent.width
                 height: 1
-                color: look.divider
+                fill: look.divider
             }
 
             Row {
@@ -1560,17 +1561,17 @@ Rectangle {
                 spacing: 8
 
                 Glyph {
-                    anchors.verticalCenter: parent.verticalCenter
+                    Layout.alignment: Align.VCenter
                     name: "dashboard"
                     size: 16
                     color: look.accent
                 }
                 Text {
-                    anchors.verticalCenter: parent.verticalCenter
+                    Layout.alignment: Align.VCenter
                     text: t`Dashboard`
                     color: look.text
                     font.family: look.sans
-                    font.pixelSize: 15
+                    font.size: 15
                     font.weight: Font.Bold
                 }
             }
@@ -1582,7 +1583,7 @@ Rectangle {
                 width: 36
                 height: 36
                 radius: 12
-                color: closeDrawerArea.pressed ? look.surfacePressed : closeDrawerArea.containsMouse ? look.surfaceHover : look.surface
+                fill: closeDrawerArea.pressed ? look.surfacePressed : closeDrawerArea.containsMouse ? look.surfaceHover : look.surface
                 border.width: 1
                 border.color: look.divider
                 activeFocusOnTab: true
@@ -1590,7 +1591,7 @@ Rectangle {
                 Accessible.name: t`Close dashboard`
                 Accessible.onPressAction: () => { shell.drawerOpen = false; }
                 Keys.onPressed: (event) => {
-                    if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+                    if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
                         shell.drawerOpen = false;
                         event.accepted = true;
                     }
@@ -1603,11 +1604,11 @@ Rectangle {
                     color: look.text
                 }
 
-                MouseArea {
+                PointerArea {
                     id: closeDrawerArea
                     anchors.fill: parent
                     hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
+                    cursorShape: Cursor.PointingHand
                     Accessible.ignored: true
                     onClicked: shell.drawerOpen = false
                 }
@@ -1640,7 +1641,7 @@ Rectangle {
                         text: t`TODAY`
                         color: look.textMuted
                         font.family: look.sans
-                        font.pixelSize: 10
+                        font.size: 10
                         font.weight: Font.Bold
                         font.letterSpacing: 0.9
                     }
@@ -1651,49 +1652,49 @@ Rectangle {
                         spacing: 18
 
                         Row {
-                            anchors.verticalCenter: parent.verticalCenter
+                            Layout.alignment: Align.VCenter
                             spacing: 6
 
                             Text {
                                 text: shell.clock.dd
                                 color: look.accent
                                 font.family: look.sans
-                                font.pixelSize: 44
+                                font.size: 44
                                 font.weight: Font.Bold
                             }
                             Text {
-                                anchors.verticalCenter: parent.verticalCenter
+                                Layout.alignment: Align.VCenter
                                 text: "/"
                                 color: look.divider
                                 font.family: look.sans
-                                font.pixelSize: 32
+                                font.size: 32
                                 font.weight: Font.Light
                             }
                             Text {
                                 text: shell.clock.mm
                                 color: look.accent
                                 font.family: look.sans
-                                font.pixelSize: 44
+                                font.size: 44
                                 font.weight: Font.Bold
                             }
                         }
 
                         Column {
-                            anchors.verticalCenter: parent.verticalCenter
+                            Layout.alignment: Align.VCenter
                             spacing: 4
 
                             Text {
                                 text: shell.clock.weekday + ", wk " + shell.clock.week
                                 color: look.text
                                 font.family: look.sans
-                                font.pixelSize: 14
+                                font.size: 14
                                 font.weight: Font.DemiBold
                             }
                             Text {
                                 text: shell.clock.time
                                 color: look.textMuted
                                 font.family: look.mono
-                                font.pixelSize: 13
+                                font.size: 13
                             }
                         }
                     }
@@ -1708,11 +1709,11 @@ Rectangle {
                         x: 16
                         y: 14
                         width: parent.width - 32
-                        horizontalAlignment: Text.AlignHCenter
+                        align: Text.AlignHCenter
                         text: shell.clock.monthYear
                         color: look.accent
                         font.family: look.sans
-                        font.pixelSize: 12
+                        font.size: 12
                         font.weight: Font.Bold
                     }
 
@@ -1731,11 +1732,11 @@ Rectangle {
                                 required property int index
                                 x: index * parent.colW
                                 width: parent.colW
-                                horizontalAlignment: Text.AlignHCenter
+                                align: Text.AlignHCenter
                                 text: modelData
                                 color: look.textMuted
                                 font.family: look.sans
-                                font.pixelSize: 10
+                                font.size: 10
                                 font.weight: Font.DemiBold
                             }
                         }
@@ -1743,7 +1744,7 @@ Rectangle {
                         Repeater {
                             model: shell.clock.cells
                             Item {
-                                required property var modelData
+                                required property unknown modelData
                                 required property int index
                                 x: (index % 7) * parent.colW
                                 y: 20 + Math.floor(index / 7) * parent.rowH
@@ -1755,7 +1756,7 @@ Rectangle {
                                     width: 24
                                     height: 24
                                     radius: 12
-                                    color: look.accent
+                                    fill: look.accent
                                     visible: parent.modelData.today
                                 }
 
@@ -1764,7 +1765,7 @@ Rectangle {
                                     text: "" + parent.modelData.day
                                     color: parent.modelData.today ? look.textOnAccent : parent.modelData.inMonth ? look.text : look.divider
                                     font.family: look.sans
-                                    font.pixelSize: 11
+                                    font.size: 11
                                     font.weight: parent.modelData.today ? Font.Bold : Font.Medium
                                 }
                             }
@@ -1787,7 +1788,7 @@ Rectangle {
                             text: t`THIS PAGE`
                             color: look.textMuted
                             font.family: look.sans
-                            font.pixelSize: 10
+                            font.size: 10
                             font.weight: Font.Bold
                             font.letterSpacing: 0.9
                         }
@@ -1796,20 +1797,20 @@ Rectangle {
                             spacing: 10
 
                             Text {
-                                anchors.verticalCenter: parent.verticalCenter
+                                Layout.alignment: Align.VCenter
                                 text: shell.routeTitle
                                 color: look.text
                                 font.family: look.sans
-                                font.pixelSize: 17
+                                font.size: 17
                                 font.weight: Font.Bold
                             }
 
                             Rectangle {
-                                anchors.verticalCenter: parent.verticalCenter
+                                Layout.alignment: Align.VCenter
                                 width: phoneRouteTxt.implicitWidth + 16
                                 height: 22
                                 radius: 11
-                                color: look.surfaceHover
+                                fill: look.surfaceHover
 
                                 Text {
                                     id: phoneRouteTxt
@@ -1817,7 +1818,7 @@ Rectangle {
                                     text: shell.route
                                     color: look.accent
                                     font.family: look.mono
-                                    font.pixelSize: 11
+                                    font.size: 11
                                 }
                             }
                         }
@@ -1830,14 +1831,14 @@ Rectangle {
                                 text: t`Reading progress`
                                 color: look.textMuted
                                 font.family: look.sans
-                                font.pixelSize: 11
+                                font.size: 11
                             }
                             Text {
                                 x: parent.width - width
                                 text: shell.scrollPct + "%"
                                 color: look.text
                                 font.family: look.mono
-                                font.pixelSize: 11
+                                font.size: 11
                                 font.weight: Font.Bold
                             }
                             Rectangle {
@@ -1845,13 +1846,13 @@ Rectangle {
                                 width: parent.width
                                 height: 8
                                 radius: 4
-                                color: look.surfaceHover
+                                fill: look.surfaceHover
 
                                 Rectangle {
                                     width: Math.max(8, Math.round(parent.width * (shell.scrollPct / 100)))
                                     height: parent.height
                                     radius: 4
-                                    color: look.accent
+                                    fill: look.accent
                                 }
                             }
                         }
@@ -1869,7 +1870,7 @@ Rectangle {
                         text: t`THREADS`
                         color: look.textMuted
                         font.family: look.sans
-                        font.pixelSize: 10
+                        font.size: 10
                         font.weight: Font.Bold
                         font.letterSpacing: 0.9
                     }
@@ -1880,7 +1881,7 @@ Rectangle {
                         text: t`Sample workspace`
                         color: look.textMuted
                         font.family: look.sans
-                        font.pixelSize: 11
+                        font.size: 11
                     }
 
                     Row {

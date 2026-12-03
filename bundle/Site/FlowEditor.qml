@@ -1,7 +1,8 @@
-import QtQuick
-import QtQuick.Shapes
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Ljos.Layout
+import Site
 import "FlowGraph.js" as Graph
 
 // Live, interactive mini node editor for /flows/.
@@ -9,11 +10,11 @@ import "FlowGraph.js" as Graph
 // first paint, and hydrates with node dragging, typed socket wiring, loop and
 // type checks, wire deletion, Shift+A add menu, animated Run (with Calm mode
 // step-through), Reset, and a responsive inspector.
-FocusScope {
+Item {
     id: editor
 
-    property var nodes: Graph.initialNodes()
-    property var edges: Graph.initialEdges()
+    property unknown nodes: Graph.initialNodes()
+    property unknown edges: Graph.initialEdges()
     property string selectedNodeId: "n3"
     property int layoutTick: 0
     property int addedCounter: 0
@@ -23,9 +24,9 @@ FocusScope {
     property bool addMenuOpen: false
     property bool phoneInteract: false
     property string hoveredEdgeId: ""
-    property var hoveredSocket: null
-    property var nodeDrag: null
-    property var wireDrag: null
+    property unknown hoveredSocket: null
+    property unknown nodeDrag: null
+    property unknown wireDrag: null
 
     // Feedback & shake state
     property string toastText: ""
@@ -35,13 +36,13 @@ FocusScope {
 
     // Run simulation state
     property bool running: false
-    property var runOrder: []
+    property unknown runOrder: []
     property int runIndex: -1
     property string activeNodeId: ""
-    property var activeEdgeIds: []
+    property unknown activeEdgeIds: []
     property real pulseProgress: 0
-    property var runResults: ({})
-    property var runLog: []
+    property unknown runResults: ({})
+    property unknown runLog: []
     property int runVersion: 0
 
     readonly property bool wideLayout: width >= 820
@@ -49,8 +50,8 @@ FocusScope {
     readonly property bool canDrag: !compactPhone || phoneInteract
     readonly property int frameRadius: Theme.brackets ? 0 : Theme.radius
     readonly property int chipRadius: Theme.brackets ? 0 : Theme.radiusSmall
-    readonly property var selectedNode: Graph.nodeById(nodes, selectedNodeId)
-    readonly property var selectedSpec: selectedNode ? Graph.specOf(selectedNode.type) : null
+    readonly property unknown selectedNode: Graph.nodeById(nodes, selectedNodeId)
+    readonly property unknown selectedSpec: selectedNode ? Graph.specOf(selectedNode.type) : null
 
     implicitHeight: frame.implicitHeight
     height: implicitHeight
@@ -61,11 +62,11 @@ FocusScope {
         case "trigger":
             return Theme.accent2;
         case "transform":
-            return Qt.tint(Theme.accent, Qt.alpha(Theme.accent2, 0.5));
+            return Color.of(Theme.accent).tint(Color.of(Theme.accent2).alpha(0.5));
         case "ai":
             return Theme.accent;
         case "read":
-            return Qt.tint(Theme.accent2, Qt.alpha(Theme.accent3, 0.45));
+            return Color.of(Theme.accent2).tint(Color.of(Theme.accent3).alpha(0.45));
         case "effect":
             return Theme.accent3;
         default:
@@ -82,9 +83,9 @@ FocusScope {
         case "thread":
             return Theme.accent3;
         case "page":
-            return Qt.tint(Theme.accent, Qt.alpha(Theme.accent2, 0.5));
+            return Color.of(Theme.accent).tint(Color.of(Theme.accent2).alpha(0.5));
         case "image":
-            return Qt.tint(Theme.accent3, Qt.alpha(Theme.accent2, 0.45));
+            return Color.of(Theme.accent3).tint(Color.of(Theme.accent2).alpha(0.45));
         case "json":
         case "list":
             return Theme.link;
@@ -290,13 +291,13 @@ FocusScope {
     }
 
     Keys.onPressed: function (event) {
-        if (event.key === Qt.Key_A && (event.modifiers & Qt.ShiftModifier)) {
+        if (event.key === Key.A && (event.modifiers & Modifier.Shift)) {
             editor.addMenuOpen = !editor.addMenuOpen;
             event.accepted = true;
-        } else if (event.key === Qt.Key_Escape && editor.addMenuOpen) {
+        } else if (event.key === Key.Escape && editor.addMenuOpen) {
             editor.addMenuOpen = false;
             event.accepted = true;
-        } else if ((event.key === Qt.Key_Delete || event.key === Qt.Key_X) && editor.selectedNodeId !== "" && !editor.addMenuOpen) {
+        } else if ((event.key === Key.Delete || event.key === Key.X) && editor.selectedNodeId !== "" && !editor.addMenuOpen) {
             editor.removeNode(editor.selectedNodeId);
             event.accepted = true;
         }
@@ -308,7 +309,7 @@ FocusScope {
         implicitHeight: bodyCol.implicitHeight
         height: implicitHeight
         radius: editor.frameRadius
-        color: Theme.surface
+        fill: Theme.surface
         border.width: 1
         border.color: Theme.divider
 
@@ -335,7 +336,7 @@ FocusScope {
                 id: toolbar
                 width: parent.width
                 height: toolbarContent.implicitHeight + 20
-                color: Theme.surfaceRaised
+                fill: Theme.surfaceRaised
                 radius: Math.max(0, editor.frameRadius - 1)
 
                 Rectangle {
@@ -343,7 +344,7 @@ FocusScope {
                     anchors.right: parent.right
                     anchors.bottom: parent.bottom
                     height: 1
-                    color: Theme.divider
+                    fill: Theme.divider
                 }
 
                 Flow {
@@ -359,28 +360,28 @@ FocusScope {
                         spacing: 8
 
                         Rectangle {
-                            anchors.verticalCenter: parent.verticalCenter
+                            Layout.alignment: Align.VCenter
                             width: 8
                             height: 8
                             radius: Theme.brackets ? 0 : 4
-                            color: editor.running ? Theme.accent2 : Theme.accent
+                            fill: editor.running ? Theme.accent2 : Theme.accent
                         }
 
                         Text {
-                            anchors.verticalCenter: parent.verticalCenter
+                            Layout.alignment: Align.VCenter
                             text: t`Morning PR digest`
                             color: Theme.text
                             font.family: Theme.sans
-                            font.pixelSize: Theme.uiSize
+                            font.size: Theme.uiSize
                             font.weight: Font.DemiBold
                         }
 
                         Text {
-                            anchors.verticalCenter: parent.verticalCenter
+                            Layout.alignment: Align.VCenter
                             text: t`${editor.nodes.length} nodes · ${editor.edges.length} wires`
                             color: Theme.textMuted
                             font.family: Theme.mono
-                            font.pixelSize: Theme.captionSize
+                            font.size: Theme.captionSize
                         }
                     }
 
@@ -404,7 +405,7 @@ FocusScope {
                             width: interactLabel.implicitWidth + 20
                             height: 32
                             radius: editor.chipRadius
-                            color: editor.phoneInteract ? Qt.alpha(Theme.accent, 0.2) : Theme.surface
+                            fill: editor.phoneInteract ? Color.of(Theme.accent).alpha(0.2) : Theme.surface
                             border.width: 1
                             border.color: editor.phoneInteract ? Theme.accent : Theme.border
 
@@ -414,15 +415,14 @@ FocusScope {
                                 text: editor.phoneInteract ? t`Done editing` : t`Edit canvas`
                                 color: editor.phoneInteract ? Theme.link : Theme.text
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.captionSize
+                                font.size: Theme.captionSize
                                 font.weight: Font.DemiBold
                             }
 
-                            MouseArea {
-                                anchors.fill: parent
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked: editor.phoneInteract = !editor.phoneInteract
-                            }
+                            Tap {
+                                gesturePolicy: Tap.ReleaseWithinBounds; longPressThreshold: 0
+                                onTapped: editor.phoneInteract = !editor.phoneInteract
+                            } Hover { cursorShape: Cursor.PointingHand }
                         }
 
                         // + Add node button
@@ -432,7 +432,7 @@ FocusScope {
                             width: addRow.implicitWidth + 20
                             height: 32
                             radius: editor.chipRadius
-                            color: editor.addMenuOpen ? Theme.surfaceSelected : (addMouse.containsMouse ? Theme.surfaceHover : Theme.surface)
+                            fill: editor.addMenuOpen ? Theme.surfaceSelected : (addMouse.containsMouse ? Theme.surfaceHover : Theme.surface)
                             border.width: 1
                             border.color: editor.addMenuOpen ? Theme.accent : Theme.border
                             Accessible.role: Accessible.Button
@@ -447,7 +447,7 @@ FocusScope {
                                     text: t`+ Add node`
                                     color: Theme.text
                                     font.family: Theme.sans
-                                    font.pixelSize: Theme.captionSize
+                                    font.size: Theme.captionSize
                                     font.weight: Font.DemiBold
                                 }
 
@@ -456,16 +456,16 @@ FocusScope {
                                     text: t`Shift+A`
                                     color: Theme.textMuted
                                     font.family: Theme.mono
-                                    font.pixelSize: 10
-                                    anchors.verticalCenter: parent.verticalCenter
+                                    font.size: 10
+                                    Layout.alignment: Align.VCenter
                                 }
                             }
 
-                            MouseArea {
+                            PointerArea {
                                 id: addMouse
                                 anchors.fill: parent
                                 hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
+                                cursorShape: Cursor.PointingHand
                                 onClicked: {
                                     editor.forceActiveFocus();
                                     editor.addMenuOpen = !editor.addMenuOpen;
@@ -480,7 +480,7 @@ FocusScope {
                             width: runLabel.implicitWidth + 24
                             height: 32
                             radius: editor.chipRadius
-                            color: runMouse.pressed ? Theme.accentPressed : (runMouse.containsMouse ? Theme.accentHover : Theme.accent)
+                            fill: runMouse.pressed ? Theme.accentPressed : (runMouse.containsMouse ? Theme.accentHover : Theme.accent)
                             Accessible.role: Accessible.Button
                             Accessible.name: t`Run flow`
 
@@ -490,15 +490,15 @@ FocusScope {
                                 text: editor.running ? t`Running…` : t`▶ Run`
                                 color: Theme.textOnAccent
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.captionSize
+                                font.size: Theme.captionSize
                                 font.weight: Font.DemiBold
                             }
 
-                            MouseArea {
+                            PointerArea {
                                 id: runMouse
                                 anchors.fill: parent
                                 hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
+                                cursorShape: Cursor.PointingHand
                                 onClicked: {
                                     editor.forceActiveFocus();
                                     editor.startRun();
@@ -513,7 +513,7 @@ FocusScope {
                             width: resetLabel.implicitWidth + 20
                             height: 32
                             radius: editor.chipRadius
-                            color: resetMouse.pressed ? Theme.surfacePressed : (resetMouse.containsMouse ? Theme.surfaceHover : Theme.surface)
+                            fill: resetMouse.pressed ? Theme.surfacePressed : (resetMouse.containsMouse ? Theme.surfaceHover : Theme.surface)
                             border.width: 1
                             border.color: Theme.border
                             Accessible.role: Accessible.Button
@@ -525,15 +525,15 @@ FocusScope {
                                 text: t`Reset`
                                 color: Theme.text
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.captionSize
+                                font.size: Theme.captionSize
                                 font.weight: Font.DemiBold
                             }
 
-                            MouseArea {
+                            PointerArea {
                                 id: resetMouse
                                 anchors.fill: parent
                                 hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
+                                cursorShape: Cursor.PointingHand
                                 onClicked: {
                                     editor.forceActiveFocus();
                                     editor.resetFlow();
@@ -562,7 +562,7 @@ FocusScope {
                     y: 0
                     width: mainArea.stageW
                     height: editor.wideLayout ? mainArea.height : mainArea.stageH
-                    color: Theme.stage
+                    fill: Theme.stage
                     clip: true
 
                     // Subtle calm background grid (lightweight hairlines)
@@ -574,7 +574,7 @@ FocusScope {
                             y: 0
                             width: 1
                             height: stage.height
-                            color: Qt.alpha(Theme.divider, 0.45)
+                            fill: Color.of(Theme.divider).alpha(0.45)
                         }
                     }
                     Repeater {
@@ -585,7 +585,7 @@ FocusScope {
                             y: Math.round((index + 1) * stage.height / 5)
                             width: stage.width
                             height: 1
-                            color: Qt.alpha(Theme.divider, 0.45)
+                            fill: Color.of(Theme.divider).alpha(0.45)
                         }
                     }
 
@@ -605,9 +605,9 @@ FocusScope {
 
                             delegate: Shape {
                                 id: wireItem
-                                required property var modelData
+                                required property unknown modelData
 
-                                readonly property var curve: editor.layoutTick >= 0 ? Graph.edgeCurve(modelData, editor.nodes) : Graph.edgeCurve(modelData, editor.nodes)
+                                readonly property unknown curve: editor.layoutTick >= 0 ? Graph.edgeCurve(modelData, editor.nodes) : Graph.edgeCurve(modelData, editor.nodes)
                                 readonly property bool hovered: editor.hoveredEdgeId === modelData.id
                                 readonly property bool active: editor.activeEdgeIds.indexOf(modelData.id) >= 0
                                 readonly property color wireColour: hovered ? Theme.danger : editor.colourForPort(editor.edgeSourcePortType(modelData))
@@ -640,7 +640,7 @@ FocusScope {
                             visible: editor.wireDrag !== null
                             z: 5
 
-                            readonly property var pCurve: {
+                            readonly property unknown pCurve: {
                                 if (!editor.wireDrag)
                                     return { sx: 0, sy: 0, c1x: 0, c1y: 0, c2x: 0, c2y: 0, ex: 0, ey: 0 };
                                 return Graph.wireCurve(
@@ -677,7 +677,7 @@ FocusScope {
                             model: editor.nodes
 
                             delegate: FlowNode {
-                                required property var modelData
+                                required property unknown modelData
                                 nodeData: modelData
                                 layoutTick: editor.layoutTick
                                 selected: editor.selectedNodeId === modelData.id
@@ -699,14 +699,14 @@ FocusScope {
                                 required property string modelData
                                 z: 8
 
-                                readonly property var edgeObj: {
+                                readonly property unknown edgeObj: {
                                     for (var i = 0; i < editor.edges.length; i++) {
                                         if (editor.edges[i].id === modelData)
                                             return editor.edges[i];
                                     }
                                     return null;
                                 }
-                                readonly property var pt: {
+                                readonly property unknown pt: {
                                     if (!edgeObj)
                                         return { x: -100, y: -100 };
                                     var c = Graph.edgeCurve(edgeObj, editor.nodes);
@@ -721,7 +721,7 @@ FocusScope {
                                     width: 18
                                     height: 18
                                     radius: Theme.brackets ? 0 : 9
-                                    color: Qt.alpha(pulseWrap.dotColor, 0.3)
+                                    fill: Color.of(pulseWrap.dotColor).alpha(0.3)
                                 }
 
                                 // Crisp inner pulse
@@ -731,7 +731,7 @@ FocusScope {
                                     width: 9
                                     height: 9
                                     radius: Theme.brackets ? 0 : 4.5
-                                    color: pulseWrap.dotColor
+                                    fill: pulseWrap.dotColor
                                     border.width: 1.5
                                     border.color: Theme.surfaceRaised
                                 }
@@ -743,7 +743,7 @@ FocusScope {
                     // On desktop (or phone when "Edit canvas" is active), preventStealing
                     // enables smooth dragging; on phone by default it stays false so vertical
                     // swipes scroll the page naturally past the editor.
-                    MouseArea {
+                    PointerArea {
                         id: canvasMouse
                         objectName: "flowCanvasInput"
                         anchors.fill: parent
@@ -753,10 +753,10 @@ FocusScope {
 
                         cursorShape: {
                             if (editor.nodeDrag)
-                                return Qt.ClosedHandCursor;
+                                return Cursor.ClosedHand;
                             if (editor.wireDrag || editor.hoveredSocket || editor.hoveredEdgeId !== "")
-                                return Qt.PointingHandCursor;
-                            return Qt.ArrowCursor;
+                                return Cursor.PointingHand;
+                            return Cursor.Arrow;
                         }
 
                         function toWorld(mx, my) {
@@ -985,7 +985,7 @@ FocusScope {
                         width: hoverHintText.implicitWidth + 16
                         height: 24
                         radius: editor.chipRadius
-                        color: Theme.surfaceRaised
+                        fill: Theme.surfaceRaised
                         border.width: 1
                         border.color: Theme.danger
 
@@ -995,7 +995,7 @@ FocusScope {
                             text: t`Click wire to remove`
                             color: Theme.danger
                             font.family: Theme.sans
-                            font.pixelSize: 11
+                            font.size: 11
                             font.weight: Font.DemiBold
                         }
                     }
@@ -1010,7 +1010,7 @@ FocusScope {
                         width: scrollNote.implicitWidth + 14
                         height: 22
                         radius: editor.chipRadius
-                        color: Theme.surfaceRaised
+                        fill: Theme.surfaceRaised
                         border.width: 1
                         border.color: Theme.divider
 
@@ -1020,7 +1020,7 @@ FocusScope {
                             text: t`Tap a node to inspect · Edit canvas to drag`
                             color: Theme.textMuted
                             font.family: Theme.sans
-                            font.pixelSize: 10
+                            font.size: 10
                         }
                     }
 
@@ -1036,7 +1036,7 @@ FocusScope {
                         width: Math.min(parent.width - 24, toastLabel.implicitWidth + 22)
                         height: 28
                         radius: editor.chipRadius
-                        color: Theme.surfaceRaised
+                        fill: Theme.surfaceRaised
                         border.width: 1.5
                         border.color: editor.toastError ? Theme.danger : Theme.accent
 
@@ -1044,11 +1044,11 @@ FocusScope {
                             id: toastLabel
                             anchors.centerIn: parent
                             width: Math.min(implicitWidth, parent.width - 16)
-                            horizontalAlignment: Text.AlignHCenter
+                            align: Text.AlignHCenter
                             text: editor.toastText
                             color: editor.toastError ? Theme.danger : Theme.text
                             font.family: Theme.sans
-                            font.pixelSize: 11
+                            font.size: 11
                             font.weight: Font.DemiBold
                             elide: Text.ElideRight
                         }
@@ -1065,7 +1065,7 @@ FocusScope {
                         width: Math.min(248, parent.width - 24)
                         height: menuCol.implicitHeight + 16
                         radius: editor.chipRadius
-                        color: Theme.surfaceRaised
+                        fill: Theme.surfaceRaised
                         border.width: 1
                         border.color: Theme.border
 
@@ -1077,11 +1077,11 @@ FocusScope {
                             spacing: 4
 
                             Text {
-                                x: 6
+                                Layout.leftMargin: 6
                                 text: t`Add a node`
                                 color: Theme.textMuted
                                 font.family: Theme.mono
-                                font.pixelSize: 10
+                                font.size: 10
                                 font.weight: Font.DemiBold
                                 bottomPadding: 4
                             }
@@ -1092,13 +1092,13 @@ FocusScope {
                                 delegate: Rectangle {
                                     id: optRow
                                     required property string modelData
-                                    readonly property var optSpec: Graph.specOf(modelData)
+                                    readonly property unknown optSpec: Graph.specOf(modelData)
 
                                     objectName: "flowAddOption:" + modelData
                                     width: menuCol.width
                                     height: 40
                                     radius: editor.chipRadius
-                                    color: optMouse.containsMouse ? Theme.surfaceHover : "transparent"
+                                    fill: optMouse.containsMouse ? Theme.surfaceHover : "transparent"
 
                                     Row {
                                         x: 8
@@ -1107,11 +1107,11 @@ FocusScope {
                                         width: parent.width - 16
 
                                         Rectangle {
-                                            anchors.verticalCenter: parent.verticalCenter
+                                            Layout.alignment: Align.VCenter
                                             width: 8
                                             height: 8
                                             radius: Theme.brackets ? 0 : 4
-                                            color: editor.colourForCategory(optRow.optSpec.category)
+                                            fill: editor.colourForCategory(optRow.optSpec.category)
                                         }
 
                                         Column {
@@ -1122,7 +1122,7 @@ FocusScope {
                                                 text: optRow.optSpec.label
                                                 color: Theme.text
                                                 font.family: Theme.sans
-                                                font.pixelSize: 12
+                                                font.size: 12
                                                 font.weight: Font.DemiBold
                                             }
 
@@ -1131,17 +1131,17 @@ FocusScope {
                                                 text: optRow.optSpec.type
                                                 color: Theme.textMuted
                                                 font.family: Theme.mono
-                                                font.pixelSize: 10
+                                                font.size: 10
                                                 elide: Text.ElideRight
                                             }
                                         }
                                     }
 
-                                    MouseArea {
+                                    PointerArea {
                                         id: optMouse
                                         anchors.fill: parent
                                         hoverEnabled: true
-                                        cursorShape: Qt.PointingHandCursor
+                                        cursorShape: Cursor.PointingHand
                                         onClicked: editor.addNodeOfType(optRow.modelData)
                                     }
                                 }
@@ -1156,7 +1156,7 @@ FocusScope {
                     y: editor.wideLayout ? 0 : mainArea.stageH
                     width: editor.wideLayout ? 1 : mainArea.width
                     height: editor.wideLayout ? mainArea.height : 1
-                    color: Theme.divider
+                    fill: Theme.divider
                 }
 
                 // --- Inspector Pane (side on desktop, bottom on narrow/phone) ---
@@ -1167,7 +1167,7 @@ FocusScope {
                     y: editor.wideLayout ? 0 : (mainArea.stageH + 1)
                     width: editor.wideLayout ? mainArea.inspectorWideW : mainArea.width
                     height: editor.wideLayout ? mainArea.height : (inspectorCol.implicitHeight + 28)
-                    color: Theme.surface
+                    fill: Theme.surface
 
                     Column {
                         id: inspectorCol
@@ -1186,7 +1186,7 @@ FocusScope {
                                 text: t`INSPECTOR`
                                 color: Theme.textMuted
                                 font.family: Theme.mono
-                                font.pixelSize: 10
+                                font.size: 10
                                 font.weight: Font.DemiBold
                                 font.letterSpacing: 1
                             }
@@ -1198,15 +1198,15 @@ FocusScope {
                                 text: t`Remove`
                                 color: removeMouse.containsMouse ? Theme.danger : Theme.textMuted
                                 font.family: Theme.sans
-                                font.pixelSize: 11
+                                font.size: 11
                                 font.weight: Font.DemiBold
 
-                                MouseArea {
+                                PointerArea {
                                     id: removeMouse
                                     anchors.fill: parent
                                     anchors.margins: -4
                                     hoverEnabled: true
-                                    cursorShape: Qt.PointingHandCursor
+                                    cursorShape: Cursor.PointingHand
                                     onClicked: {
                                         if (editor.selectedNode)
                                             editor.removeNode(editor.selectedNode.id);
@@ -1222,11 +1222,11 @@ FocusScope {
                             width: parent.width
 
                             Rectangle {
-                                anchors.verticalCenter: parent.verticalCenter
+                                Layout.alignment: Align.VCenter
                                 width: 9
                                 height: 9
                                 radius: Theme.brackets ? 0 : 4.5
-                                color: editor.selectedSpec ? editor.colourForCategory(editor.selectedSpec.category) : Theme.accent
+                                fill: editor.selectedSpec ? editor.colourForCategory(editor.selectedSpec.category) : Theme.accent
                             }
 
                             Text {
@@ -1234,7 +1234,7 @@ FocusScope {
                                 text: editor.selectedSpec ? editor.selectedSpec.label : ""
                                 color: Theme.text
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.bodySize
+                                font.size: Theme.bodySize
                                 font.weight: Font.DemiBold
                             }
                         }
@@ -1249,7 +1249,7 @@ FocusScope {
                                 width: typeIdText.implicitWidth + 12
                                 height: 20
                                 radius: editor.chipRadius
-                                color: Theme.codeBg
+                                fill: Theme.codeBg
                                 border.width: 1
                                 border.color: Theme.divider
 
@@ -1260,7 +1260,7 @@ FocusScope {
                                     text: editor.selectedSpec ? editor.selectedSpec.type : ""
                                     color: Theme.codeFg
                                     font.family: Theme.mono
-                                    font.pixelSize: 11
+                                    font.size: 11
                                 }
                             }
 
@@ -1268,7 +1268,7 @@ FocusScope {
                                 width: catTagText.implicitWidth + 12
                                 height: 20
                                 radius: editor.chipRadius
-                                color: editor.selectedSpec ? Qt.alpha(editor.colourForCategory(editor.selectedSpec.category), Theme.dark ? 0.22 : 0.14) : Theme.surfaceRaised
+                                fill: editor.selectedSpec ? Color.of(editor.colourForCategory(editor.selectedSpec.category)).alpha(Theme.dark ? 0.22 : 0.14) : Theme.surfaceRaised
 
                                 Text {
                                     id: catTagText
@@ -1276,7 +1276,7 @@ FocusScope {
                                     text: editor.selectedSpec ? Graph.categoryName(editor.selectedSpec.category) : ""
                                     color: Theme.text
                                     font.family: Theme.sans
-                                    font.pixelSize: 11
+                                    font.size: 11
                                 }
                             }
 
@@ -1285,7 +1285,7 @@ FocusScope {
                                 width: chipBadgeText.implicitWidth + 12
                                 height: 20
                                 radius: editor.chipRadius
-                                color: Qt.alpha(Theme.accent, Theme.dark ? 0.22 : 0.14)
+                                fill: Color.of(Theme.accent).alpha(Theme.dark ? 0.22 : 0.14)
 
                                 Text {
                                     id: chipBadgeText
@@ -1293,7 +1293,7 @@ FocusScope {
                                     text: editor.selectedNode && editor.selectedNode.chip ? editor.selectedNode.chip : ""
                                     color: Theme.link
                                     font.family: Theme.mono
-                                    font.pixelSize: 11
+                                    font.size: 11
                                     font.weight: Font.DemiBold
                                 }
                             }
@@ -1306,10 +1306,10 @@ FocusScope {
                             text: editor.selectedSpec ? editor.selectedSpec.description : ""
                             color: Theme.textMuted
                             font.family: Theme.sans
-                            font.pixelSize: Theme.captionSize
+                            font.size: Theme.captionSize
                             lineHeightMode: Text.FixedHeight
                             lineHeight: Theme.captionLine
-                            wrapMode: Text.WordWrap
+                            wrap: Text.WordWrap
                         }
 
                         // Config preview line when present
@@ -1318,7 +1318,7 @@ FocusScope {
                             width: parent.width
                             height: metaValText.implicitHeight + 10
                             radius: editor.chipRadius
-                            color: Theme.surfaceRaised
+                            fill: Theme.surfaceRaised
                             border.width: 1
                             border.color: Theme.divider
 
@@ -1330,8 +1330,8 @@ FocusScope {
                                 text: editor.selectedNode ? editor.selectedNode.meta : ""
                                 color: Theme.text
                                 font.family: Theme.mono
-                                font.pixelSize: 11
-                                wrapMode: Text.WordWrap
+                                font.size: 11
+                                wrap: Text.WordWrap
                             }
                         }
 
@@ -1345,7 +1345,7 @@ FocusScope {
                                 text: t`PORTS`
                                 color: Theme.textMuted
                                 font.family: Theme.mono
-                                font.pixelSize: 10
+                                font.size: 10
                                 font.weight: Font.DemiBold
                                 font.letterSpacing: 1
                             }
@@ -1353,41 +1353,41 @@ FocusScope {
                             Repeater {
                                 model: editor.selectedSpec ? editor.selectedSpec.inputs : []
                                 delegate: Row {
-                                    required property var modelData
+                                    required property unknown modelData
                                     spacing: 6
                                     width: inspectorCol.width
 
                                     Rectangle {
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        Layout.alignment: Align.VCenter
                                         width: 8
                                         height: 8
                                         radius: Theme.brackets ? 0 : 4
-                                        color: editor.colourForPort(modelData.type)
+                                        fill: editor.colourForPort(modelData.type)
                                     }
 
                                     Text {
                                         text: t`In`
                                         color: Theme.textMuted
                                         font.family: Theme.mono
-                                        font.pixelSize: 10
+                                        font.size: 10
                                         width: 22
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        Layout.alignment: Align.VCenter
                                     }
 
                                     Text {
                                         text: modelData.label
                                         color: Theme.text
                                         font.family: Theme.sans
-                                        font.pixelSize: 12
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        font.size: 12
+                                        Layout.alignment: Align.VCenter
                                     }
 
                                     Text {
                                         text: modelData.optional ? (modelData.type + "?") : modelData.type
                                         color: Theme.textMuted
                                         font.family: Theme.mono
-                                        font.pixelSize: 10
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        font.size: 10
+                                        Layout.alignment: Align.VCenter
                                     }
                                 }
                             }
@@ -1395,41 +1395,41 @@ FocusScope {
                             Repeater {
                                 model: editor.selectedSpec ? editor.selectedSpec.outputs : []
                                 delegate: Row {
-                                    required property var modelData
+                                    required property unknown modelData
                                     spacing: 6
                                     width: inspectorCol.width
 
                                     Rectangle {
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        Layout.alignment: Align.VCenter
                                         width: 8
                                         height: 8
                                         radius: Theme.brackets ? 0 : 4
-                                        color: editor.colourForPort(modelData.type)
+                                        fill: editor.colourForPort(modelData.type)
                                     }
 
                                     Text {
                                         text: t`Out`
                                         color: Theme.textMuted
                                         font.family: Theme.mono
-                                        font.pixelSize: 10
+                                        font.size: 10
                                         width: 22
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        Layout.alignment: Align.VCenter
                                     }
 
                                     Text {
                                         text: modelData.label
                                         color: Theme.text
                                         font.family: Theme.sans
-                                        font.pixelSize: 12
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        font.size: 12
+                                        Layout.alignment: Align.VCenter
                                     }
 
                                     Text {
                                         text: modelData.type
                                         color: Theme.textMuted
                                         font.family: Theme.mono
-                                        font.pixelSize: 10
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        font.size: 10
+                                        Layout.alignment: Align.VCenter
                                     }
                                 }
                             }
@@ -1440,7 +1440,7 @@ FocusScope {
                             width: parent.width
                             height: runRecordText.implicitHeight + 12
                             radius: editor.chipRadius
-                            color: Theme.surfaceRaised
+                            fill: Theme.surfaceRaised
                             border.width: 1
                             border.color: editor.runVersion >= 0 && editor.selectedNode && editor.runResults[editor.selectedNode.id]
                                 ? Theme.accent
@@ -1463,8 +1463,8 @@ FocusScope {
                                 font.family: editor.runVersion >= 0 && editor.selectedNode && editor.runResults[editor.selectedNode.id]
                                     ? Theme.mono
                                     : Theme.sans
-                                font.pixelSize: 11
-                                wrapMode: Text.WordWrap
+                                font.size: 11
+                                wrap: Text.WordWrap
                             }
                         }
                     }
@@ -1476,7 +1476,7 @@ FocusScope {
                 id: statusBar
                 width: parent.width
                 height: statusText.implicitHeight + 16
-                color: Theme.surfaceRaised
+                fill: Theme.surfaceRaised
                 radius: Math.max(0, editor.frameRadius - 1)
 
                 Rectangle {
@@ -1484,7 +1484,7 @@ FocusScope {
                     y: 0
                     width: parent.width
                     height: 1
-                    color: Theme.divider
+                    fill: Theme.divider
                 }
 
                 Text {
@@ -1495,8 +1495,8 @@ FocusScope {
                     width: parent.width - 28
                     color: editor.runLog.length > 0 ? Theme.text : Theme.textMuted
                     font.family: editor.runLog.length > 0 ? Theme.mono : Theme.sans
-                    font.pixelSize: 11
-                    wrapMode: Text.WordWrap
+                    font.size: 11
+                    wrap: Text.WordWrap
                     text: {
                         if (editor.running)
                             return t`Running flow… stepping node by node (${editor.runLog.length}/${editor.runOrder.length})`;

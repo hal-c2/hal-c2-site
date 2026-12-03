@@ -1,4 +1,5 @@
-import QtQuick
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Site
 
 // Crisp line icons drawn in pure rectangles so they prerender cleanly,
@@ -40,7 +41,7 @@ Item {
                 height: 10 * glyph.s
                 radius: 1.5 * glyph.s
                 rotation: 45
-                color: "transparent"
+                fill: "transparent"
                 border.color: glyph.color
                 border.width: glyph.stroke
             }
@@ -51,7 +52,7 @@ Item {
             width: glyph.stroke
             height: 8.2 * glyph.s
             radius: glyph.stroke / 2
-            color: glyph.color
+            fill: glyph.color
         }
         Rectangle {
             x: 14.5 * glyph.s - glyph.stroke
@@ -59,7 +60,7 @@ Item {
             width: glyph.stroke
             height: 8.2 * glyph.s
             radius: glyph.stroke / 2
-            color: glyph.color
+            fill: glyph.color
         }
         Rectangle {
             x: 3.5 * glyph.s
@@ -67,7 +68,7 @@ Item {
             width: 11 * glyph.s
             height: glyph.stroke
             radius: glyph.stroke / 2
-            color: glyph.color
+            fill: glyph.color
         }
         Rectangle {
             x: 7.2 * glyph.s
@@ -76,7 +77,7 @@ Item {
             height: 4.8 * glyph.s
             topLeftRadius: 1.2 * glyph.s
             topRightRadius: 1.2 * glyph.s
-            color: "transparent"
+            fill: "transparent"
             border.color: glyph.color
             border.width: glyph.stroke
         }
@@ -93,7 +94,7 @@ Item {
             width: 9 * glyph.s
             height: 9 * glyph.s
             radius: 2 * glyph.s
-            color: "transparent"
+            fill: "transparent"
             border.color: glyph.color
             border.width: glyph.stroke
         }
@@ -103,7 +104,7 @@ Item {
             width: 3.5 * glyph.s
             height: 3.5 * glyph.s
             radius: 0.75 * glyph.s
-            color: glyph.color
+            fill: glyph.color
         }
         Repeater {
             model: [
@@ -117,13 +118,13 @@ Item {
                 { x: 13.3, y: 10.7, w: 3.2, h: 0 }
             ]
             Rectangle {
-                required property var modelData
+                required property unknown modelData
                 x: modelData.x * glyph.s
                 y: modelData.y * glyph.s
                 width: modelData.w > 0 ? modelData.w * glyph.s : glyph.stroke
                 height: modelData.h > 0 ? modelData.h * glyph.s : glyph.stroke
                 radius: glyph.stroke / 2
-                color: glyph.color
+                fill: glyph.color
             }
         }
     }
@@ -139,7 +140,7 @@ Item {
             width: 15 * glyph.s
             height: 13 * glyph.s
             radius: 2.5 * glyph.s
-            color: "transparent"
+            fill: "transparent"
             border.color: glyph.color
             border.width: glyph.stroke
         }
@@ -148,14 +149,14 @@ Item {
             y: 2.5 * glyph.s
             width: glyph.stroke
             height: 13 * glyph.s
-            color: glyph.color
+            fill: glyph.color
         }
         Rectangle {
             x: 6 * glyph.s
             y: 6.5 * glyph.s
             width: 10.5 * glyph.s
             height: glyph.stroke
-            color: glyph.color
+            fill: glyph.color
         }
     }
 
@@ -172,13 +173,13 @@ Item {
                 { x: 10.4, y: 1.6, w: 5.6, h: 5.6 }
             ]
             Rectangle {
-                required property var modelData
+                required property unknown modelData
                 x: modelData.x * glyph.s
                 y: modelData.y * glyph.s
                 width: modelData.w * glyph.s
                 height: modelData.h * glyph.s
                 radius: 1.6 * glyph.s
-                color: "transparent"
+                fill: "transparent"
                 border.color: glyph.color
                 border.width: glyph.stroke
             }
@@ -196,7 +197,7 @@ Item {
             width: 5 * glyph.s
             height: 5 * glyph.s
             radius: 2.5 * glyph.s
-            color: "transparent"
+            fill: "transparent"
             border.color: glyph.color
             border.width: glyph.stroke
         }
@@ -206,7 +207,7 @@ Item {
             width: 5 * glyph.s
             height: 5 * glyph.s
             radius: 2.5 * glyph.s
-            color: "transparent"
+            fill: "transparent"
             border.color: glyph.color
             border.width: glyph.stroke
         }
@@ -216,7 +217,7 @@ Item {
             width: 5 * glyph.s
             height: 5 * glyph.s
             radius: 2.5 * glyph.s
-            color: "transparent"
+            fill: "transparent"
             border.color: glyph.color
             border.width: glyph.stroke
         }
@@ -225,7 +226,7 @@ Item {
             y: 9 * glyph.s - glyph.stroke / 2
             width: 3 * glyph.s
             height: glyph.stroke
-            color: glyph.color
+            fill: glyph.color
         }
         Rectangle {
             x: 8.5 * glyph.s - glyph.stroke / 2
@@ -233,21 +234,21 @@ Item {
             width: glyph.stroke
             height: 8 * glyph.s + glyph.stroke
             radius: glyph.stroke / 2
-            color: glyph.color
+            fill: glyph.color
         }
         Rectangle {
             x: 8.5 * glyph.s
             y: 5 * glyph.s - glyph.stroke / 2
             width: 3.5 * glyph.s
             height: glyph.stroke
-            color: glyph.color
+            fill: glyph.color
         }
         Rectangle {
             x: 8.5 * glyph.s
             y: 13 * glyph.s - glyph.stroke / 2
             width: 3.5 * glyph.s
             height: glyph.stroke
-            color: glyph.color
+            fill: glyph.color
         }
     }
 
@@ -262,7 +263,7 @@ Item {
             width: glyph.stroke
             height: 9.2 * glyph.s
             radius: glyph.stroke / 2
-            color: glyph.color
+            fill: glyph.color
         }
         Item {
             x: 3.5 * glyph.s
@@ -278,7 +279,7 @@ Item {
                 height: 6 * glyph.s
                 radius: 0.8 * glyph.s
                 rotation: 45
-                color: "transparent"
+                fill: "transparent"
                 border.color: glyph.color
                 border.width: glyph.stroke
             }
@@ -289,7 +290,7 @@ Item {
             width: glyph.stroke
             height: 4.5 * glyph.s
             radius: glyph.stroke / 2
-            color: glyph.color
+            fill: glyph.color
         }
         Rectangle {
             x: 15.5 * glyph.s - glyph.stroke
@@ -297,7 +298,7 @@ Item {
             width: glyph.stroke
             height: 4.5 * glyph.s
             radius: glyph.stroke / 2
-            color: glyph.color
+            fill: glyph.color
         }
         Rectangle {
             x: 2.5 * glyph.s
@@ -305,7 +306,7 @@ Item {
             width: 13 * glyph.s
             height: glyph.stroke
             radius: glyph.stroke / 2
-            color: glyph.color
+            fill: glyph.color
         }
     }
 
@@ -322,13 +323,13 @@ Item {
                 { x: 10, y: 10 }
             ]
             Rectangle {
-                required property var modelData
+                required property unknown modelData
                 x: modelData.x * glyph.s
                 y: modelData.y * glyph.s
                 width: 6 * glyph.s
                 height: 6 * glyph.s
                 radius: 1.8 * glyph.s
-                color: "transparent"
+                fill: "transparent"
                 border.color: glyph.color
                 border.width: glyph.stroke
             }
@@ -347,7 +348,7 @@ Item {
                 { y: 14, knob: 7.5 }
             ]
             Item {
-                required property var modelData
+                required property unknown modelData
                 anchors.fill: parent
 
                 Rectangle {
@@ -356,7 +357,7 @@ Item {
                     width: 14 * glyph.s
                     height: glyph.stroke
                     radius: glyph.stroke / 2
-                    color: glyph.color
+                    fill: glyph.color
                 }
                 Rectangle {
                     x: (modelData.knob - 2) * glyph.s
@@ -364,7 +365,7 @@ Item {
                     width: 4 * glyph.s
                     height: 4 * glyph.s
                     radius: 2 * glyph.s
-                    color: glyph.color
+                    fill: glyph.color
                 }
             }
         }
@@ -381,7 +382,7 @@ Item {
             width: 15 * glyph.s
             height: 13 * glyph.s
             radius: 2.5 * glyph.s
-            color: "transparent"
+            fill: "transparent"
             border.color: glyph.color
             border.width: glyph.stroke
         }
@@ -390,7 +391,7 @@ Item {
             y: 2.5 * glyph.s
             width: glyph.stroke
             height: 13 * glyph.s
-            color: glyph.color
+            fill: glyph.color
         }
         Rectangle {
             x: 3.3 * glyph.s
@@ -398,7 +399,7 @@ Item {
             width: 1.9 * glyph.s
             height: glyph.stroke
             radius: glyph.stroke / 2
-            color: glyph.color
+            fill: glyph.color
         }
         Rectangle {
             x: 3.3 * glyph.s
@@ -406,7 +407,7 @@ Item {
             width: 1.9 * glyph.s
             height: glyph.stroke
             radius: glyph.stroke / 2
-            color: glyph.color
+            fill: glyph.color
         }
     }
 
@@ -421,7 +422,7 @@ Item {
             height: glyph.stroke
             radius: glyph.stroke / 2
             rotation: 45
-            color: glyph.color
+            fill: glyph.color
         }
         Rectangle {
             anchors.centerIn: parent
@@ -429,7 +430,7 @@ Item {
             height: glyph.stroke
             radius: glyph.stroke / 2
             rotation: -45
-            color: glyph.color
+            fill: glyph.color
         }
     }
 }

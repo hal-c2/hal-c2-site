@@ -1,6 +1,7 @@
-import QtQuick
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Site
 
 // The narrow layout's menu: three bars that become a cross while the
 // menu is open.
@@ -22,7 +23,7 @@ IconButton {
             width: 18
             height: 2
             radius: 1
-            color: Theme.text
+            fill: Theme.text
             opacity: menu.open && index === 1 ? 0 : 1
             rotation: menu.open ? (index === 0 ? 45 : index === 2 ? -45 : 0) : 0
             Behavior on y { NumberAnimation { duration: Theme.calm ? 0 : Theme.moveSmall; easing.type: Easing.OutCubic } }

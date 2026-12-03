@@ -1,5 +1,7 @@
 pragma Singleton
-import QtQuick
+pragma Scripts: JavaScript
+import Ljos.Ui
+import Ljos.Core
 import "../motion.js" as Motion
 import "../scheme.js" as Scheme
 import "../tokens.js" as Tokens
@@ -18,12 +20,12 @@ import "../tokens.js" as Tokens
 // kept (scheme.js, under the one key the head's script reads) and said
 // on the page's root before the body is read, so the page is first
 // painted in it.
-QtObject {
+Object {
     id: theme
 
     // "light", "dark", or "" for the browser's own.
     property string picked: Scheme.picked()
-    readonly property bool dark: picked === "dark" || (picked !== "light" && Application.styleHints.colorScheme === Qt.ColorScheme.Dark)
+    readonly property bool dark: picked === "dark" || (picked !== "light" && App.hints.colorScheme === ColorScheme.Dark)
 
     function toggle() {
         var next = dark ? "light" : "dark";
@@ -46,7 +48,7 @@ QtObject {
     // and what fades still fades; a demo moves slower and softer, never
     // stops. It is the browser's prefers-reduced-motion until the reader
     // says otherwise for this site in the header, which is kept.
-    readonly property bool systemCalm: Application.styleHints.accessibility.motionPreference === Qt.MotionPreference.ReducedMotion
+    readonly property bool systemCalm: App.hints.accessibility.motionPreference === MotionPreference.Reduced
     // "calm", "full", or "" for the browser's own (motion.js).
     property string motion: Motion.picked()
     readonly property bool calm: motion === "calm" || (motion !== "full" && systemCalm)
@@ -66,11 +68,11 @@ QtObject {
     // default one, HAL, which is what every page is written in.
     property string shell: "hal"
     readonly property string lookName: Tokens.looks[shell] ? shell : "hal"
-    readonly property var look: Tokens.looks[lookName]
+    readonly property unknown look: Tokens.looks[lookName]
 
     // Colour roles: the scheme's own in the shell's look, from the one
     // table both the pages and the page's head read (tokens.js).
-    readonly property var tone: dark ? look.dark : look.light
+    readonly property unknown tone: dark ? look.dark : look.light
     readonly property color canvas: tone.canvas
     readonly property color surface: tone.surface
     readonly property color surfaceRaised: tone.surfaceRaised
@@ -129,7 +131,7 @@ QtObject {
     // display), a sans for the rest and a mono for code, each the site's
     // own face first (bundle/assets/fonts) and the system's after it.
     // Each step is a size and the line it sits on.
-    readonly property var type: look.type
+    readonly property unknown type: look.type
     readonly property string display: look.fonts.display
     readonly property int displayWeight: look.fonts.displayWeight
     // Letter spacing at the hero's size, in pixels; a smaller step is
@@ -232,7 +234,7 @@ QtObject {
     readonly property int enterPanel: 250
     readonly property int moveSmall: 150
     readonly property int exitSmall: 100
-    readonly property var easeOut: [0.23, 1, 0.32, 1, 1, 1]
+    readonly property unknown easeOut: [0.23, 1, 0.32, 1, 1, 1]
     // How far something entering travels: none for a reader who asked
     // for less movement, who still sees it fade.
     readonly property int travel: calm ? 0 : 8

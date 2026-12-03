@@ -1,25 +1,26 @@
-import QtQuick
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Site
 import "../nav.js" as Nav
 
 // Which page of the site is shown, and how a reader moves between them:
 // the route, the places the header names, and following a link. Its
 // state is the same whichever shell shows the page (Shells/), so a
 // shell only shows it and asks it to go.
-QtObject {
+Object {
     id: router
 
     // The route the build prerendered this page for, then the one shown.
     property string route: "/"
     // Where the page is read: the view whose scroll a reader's place is
     // (Site/PageView.qml).
-    property var view: null
+    property unknown view: null
 
     // Every page of the site, in the order a shell lists them. `short`
     // is what a tight bar (a status line, an icon rail's tooltip) says;
     // `icon` names the glyph a shell may draw beside it (Site/Glyph.qml).
-    readonly property var pages: [
+    readonly property unknown pages: [
         { route: "/", label: t`Home`, short: t`home`, icon: "home" },
         { route: "/providers/", label: t`Providers`, short: t`providers`, icon: "providers" },
         { route: "/shells/", label: t`Shells`, short: t`shells`, icon: "shells" },
@@ -30,9 +31,9 @@ QtObject {
     // Every page with which one the reader is in: what a rail or a tab
     // bar lists. `sections` are what a header names: neither home (the
     // name is its link) nor download (the header's own button).
-    readonly property var all: pages.map((one) => ({ label: one.label, short: one.short, to: one.route, icon: one.icon, current: one.route === route }))
-    readonly property var sections: all.filter((one) => one.to !== "/" && one.to !== "/download/")
-    readonly property var download: all[all.length - 1]
+    readonly property unknown all: pages.map((one) => ({ label: one.label, short: one.short, to: one.route, icon: one.icon, current: one.route === route }))
+    readonly property unknown sections: all.filter((one) => one.to !== "/" && one.to !== "/download/")
+    readonly property unknown download: all[all.length - 1]
     readonly property string github: Content.github
     // The route's name: a tab's words.
     readonly property string title: nameOf(route)

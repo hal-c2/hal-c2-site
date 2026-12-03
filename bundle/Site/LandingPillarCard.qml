@@ -1,7 +1,8 @@
-import QtQuick
-import QtQuick.Effects
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Ljos.Layout
+import Site
 import "../nav.js" as Nav
 
 // One of the landing page's four pillar cards: index mark, optional
@@ -48,11 +49,11 @@ Item {
         id: face
         anchors.fill: parent
         radius: Theme.brackets ? 0 : Theme.radiusLarge
-        color: card.lifted ? Theme.surfaceRaised : Theme.surface
+        fill: card.lifted ? Theme.surfaceRaised : Theme.surface
         border.color: Theme.brackets ? "transparent" : card.lifted ? Theme.border : Theme.divider
         border.width: 1
         Accessible.ignored: true
-        Behavior on color {
+        Behavior on fill {
             ColorAnimation { duration: Theme.moveSmall }
         }
     }
@@ -88,23 +89,23 @@ Item {
                 y: parent.atBottom ? parent.height - 2 : 0
                 width: parent.width
                 height: 2
-                color: card.lifted ? Theme.accent2 : Theme.accent
+                fill: card.lifted ? Theme.accent2 : Theme.accent
             }
             Rectangle {
                 x: parent.atRight ? parent.width - 2 : 0
                 width: 2
                 height: parent.height
-                color: card.lifted ? Theme.accent2 : Theme.accent
+                fill: card.lifted ? Theme.accent2 : Theme.accent
             }
         }
     }
 
-    MouseArea {
+    PointerArea {
         id: area
         anchors.fill: parent
         enabled: card.href !== ""
         hoverEnabled: card.href !== ""
-        cursorShape: card.href !== "" ? Qt.PointingHandCursor : Qt.ArrowCursor
+        cursorShape: card.href !== "" ? Cursor.PointingHand : Cursor.Arrow
         Accessible.ignored: true
         onClicked: card.followed(card.href)
     }
@@ -127,7 +128,7 @@ Item {
                 text: card.mark
                 color: Theme.accent2Text
                 font.family: Theme.mono
-                font.pixelSize: Theme.captionSize + 1
+                font.size: Theme.captionSize + 1
                 font.weight: Font.DemiBold
                 lineHeightMode: Text.FixedHeight
                 lineHeight: Theme.captionLine
@@ -138,7 +139,7 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 width: Math.max(0, (badgePill.visible ? badgePill.x - Theme.s : parent.width) - x)
                 height: 1
-                color: Theme.divider
+                fill: Theme.divider
                 Accessible.ignored: true
             }
             Rectangle {
@@ -149,7 +150,7 @@ Item {
                 width: badgeText.implicitWidth + Theme.s + 4
                 height: 22
                 radius: Theme.brackets ? 0 : 11
-                color: Theme.surfaceRaised
+                fill: Theme.surfaceRaised
                 border.color: Theme.accent2
                 border.width: 1
 
@@ -159,7 +160,7 @@ Item {
                     text: card.badge
                     color: Theme.accent2Text
                     font.family: Theme.mono
-                    font.pixelSize: Theme.captionSize - 1
+                    font.size: Theme.captionSize - 1
                     font.weight: Font.DemiBold
                 }
             }
@@ -168,19 +169,19 @@ Item {
         // Real anchor heading for SEO, keyboard tabbing, and no-JS fallback.
         Text {
             width: parent.width
-            textFormat: card.href !== "" ? Text.RichText : Text.PlainText
+            format: card.href !== "" ? Text.RichText : Text.PlainText
             text: card.href !== ""
                 ? Nav.anchor(Nav.at(Content.base, card.href), card.title, card.lifted, color)
                 : card.title
             color: card.lifted && card.href !== "" ? Theme.link : Theme.onCanvasStrong
             linkColor: color
             font.family: Theme.sans
-            font.pixelSize: Theme.titleSize - 1
+            font.size: Theme.titleSize - 1
             font.weight: Font.DemiBold
             font.letterSpacing: -0.2
             lineHeightMode: Text.FixedHeight
             lineHeight: Theme.titleLine - 2
-            wrapMode: Text.WordWrap
+            wrap: Text.WordWrap
             readonly property int headingLevel: 3
             Accessible.role: Accessible.Heading
             onLinkActivated: (link) => card.followed(link)
@@ -191,10 +192,10 @@ Item {
             text: card.body
             color: Theme.textMuted
             font.family: Theme.sans
-            font.pixelSize: Theme.bodySize - 1
+            font.size: Theme.bodySize - 1
             lineHeightMode: Text.FixedHeight
             lineHeight: Theme.bodyLine - 2
-            wrapMode: Text.WordWrap
+            wrap: Text.WordWrap
         }
     }
 
@@ -207,7 +208,7 @@ Item {
         text: card.actionLabel + " →"
         color: card.lifted ? Theme.link : Theme.textMuted
         font.family: Theme.mono
-        font.pixelSize: Theme.captionSize
+        font.size: Theme.captionSize
         font.weight: Font.Medium
         Accessible.ignored: true
     }

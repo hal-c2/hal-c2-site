@@ -1,6 +1,8 @@
-import QtQuick
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Ljos.Layout
+import Site
 import "excerpts.js" as Excerpts
 
 // /shells/ — "Your desktop, your shell"
@@ -15,7 +17,7 @@ PageBase {
 
     // Six real examples from apps/desktop-ljos/examples/, using their real
     // theme.json colours for the mini mocks and palette chip rows.
-    readonly property var examples: [
+    readonly property unknown examples: [
         {
             id: "minimal",
             name: t`Minimal`,
@@ -170,7 +172,7 @@ PageBase {
         }
     ]
 
-    readonly property var activeExample: {
+    readonly property unknown activeExample: {
         for (var i = 0; i < examples.length; i++) {
             if (examples[i].id === selectedExample)
                 return examples[i];
@@ -178,26 +180,26 @@ PageBase {
         return examples[0];
     }
 
-    readonly property var bricksList: [
+    readonly property unknown bricksList: [
         "TitleBar", "Sidebar", "SettingsNav", "SettingsHost",
         "CentreHost", "Workspace", "GitActions", "Composer",
         "RightPanel", "TerminalDrawer", "ShellTabs", "PluginPages",
         "Notifications"
     ]
 
-    readonly property var controlsList: [
+    readonly property unknown controlsList: [
         "ShellCard", "ShellButton", "ShellComboBox", "ShellTextField",
         "ShellMenu", "ShellIcon", "WindowControls"
     ]
 
-    readonly property var singletonsList: [
+    readonly property unknown singletonsList: [
         { api: "Shell.state.<key>", about: t`Live state published by HAL-C2 (sidebar, composer, workspace, git).` },
         { api: "Shell.dispatch(action, payload)", about: t`Trigger shell actions such as toggling the sidebar or opening settings.` },
         { api: "Theme.palette.color(role, fallback)", about: t`Read any role from theme.json, alongside Theme.radius, Theme.fontUi, and Theme.fontMono.` },
         { api: "Runtime.reload()", about: t`Reload the active shell on demand; saving shell.qml triggers it automatically.` }
     ]
 
-    readonly property var steps: [
+    readonly property unknown steps: [
         {
             mark: "01",
             title: t`Copy an example`,
@@ -231,15 +233,15 @@ PageBase {
                 Rectangle {
                     width: 24
                     height: 2
-                    anchors.verticalCenter: parent.verticalCenter
-                    color: Theme.accent
+                    Layout.alignment: Align.VCenter
+                    fill: Theme.accent
                 }
                 Text {
                     text: t`QML SHELLS`
-                    textFormat: Text.PlainText
+                    format: Text.PlainText
                     color: Theme.accent2Text
                     font.family: Theme.mono
-                    font.pixelSize: Theme.captionSize
+                    font.size: Theme.captionSize
                     font.weight: Font.Medium
                 }
             }
@@ -254,13 +256,13 @@ PageBase {
             Text {
                 width: Math.min(parent.width, Theme.measure)
                 text: t`HAL-C2's desktop window is a QML file you can rewrite. Drop a shell.qml and an optional theme.json into ~/.config/hal-c2/shell/ and the app reloads live on save, keeping your window state. A broken edit falls back safely to the built-in shell with the error in an overlay.`
-                textFormat: Text.PlainText
+                format: Text.PlainText
                 color: Theme.textMuted
                 font.family: Theme.sans
-                font.pixelSize: page.wide ? Theme.subtitleSize : Theme.bodySize
+                font.size: page.wide ? Theme.subtitleSize : Theme.bodySize
                 lineHeightMode: Text.FixedHeight
                 lineHeight: page.wide ? Theme.subtitleLine : Theme.bodyLine
-                wrapMode: Text.Wrap
+                wrap: Text.Wrap
             }
         }
 
@@ -288,13 +290,13 @@ PageBase {
                     Text {
                         width: Math.min(parent.width, Theme.measure)
                         text: t`This website is built with the same Slot and shell model as HAL-C2. Pick a shell below to restyle and reframe this page live — your place on the page stays put.`
-                        textFormat: Text.PlainText
+                        format: Text.PlainText
                         color: Theme.textMuted
                         font.family: Theme.sans
-                        font.pixelSize: Theme.bodySize - 1
+                        font.size: Theme.bodySize - 1
                         lineHeightMode: Text.FixedHeight
                         lineHeight: Theme.bodyLine - 2
-                        wrapMode: Text.Wrap
+                        wrap: Text.Wrap
                     }
                 }
 
@@ -331,13 +333,13 @@ PageBase {
                 Text {
                     width: Math.min(parent.width, Theme.measure)
                     text: t`Every folder in apps/desktop-ljos/examples/ is a complete shell.qml and theme.json pair you can copy straight into ~/.config/hal-c2/shell/.`
-                    textFormat: Text.PlainText
+                    format: Text.PlainText
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.Wrap
+                    wrap: Text.Wrap
                 }
             }
 
@@ -350,7 +352,7 @@ PageBase {
                     model: page.examples
 
                     GalleryExampleCard {
-                        required property var modelData
+                        required property unknown modelData
                         width: page.halfWidth
                         example: modelData
                         codeSelected: page.selectedExample === modelData.id
@@ -375,13 +377,13 @@ PageBase {
 
                         Rectangle {
                             id: tab
-                            required property var modelData
+                            required property unknown modelData
                             readonly property bool chosen: page.selectedExample === modelData.id
 
                             width: Math.min(tabLbl.implicitWidth + 24, page.width)
                             height: 36
                             radius: Theme.brackets ? 0 : Theme.radiusSmall
-                            color: chosen ? Theme.surfaceSelected
+                            fill: chosen ? Theme.surfaceSelected
                                 : tabMouse.containsMouse ? Theme.surfaceHover : Theme.surface
                             border.color: tab.activeFocus ? Theme.focusRing
                                 : chosen ? Theme.accent : Theme.divider
@@ -398,18 +400,18 @@ PageBase {
                                 id: tabLbl
                                 anchors.centerIn: parent
                                 text: tab.modelData.id
-                                textFormat: Text.PlainText
+                                format: Text.PlainText
                                 color: tab.chosen ? Theme.accent : Theme.textMuted
                                 font.family: Theme.mono
-                                font.pixelSize: Theme.captionSize
+                                font.size: Theme.captionSize
                                 font.weight: tab.chosen ? Font.DemiBold : Font.Normal
                             }
 
-                            MouseArea {
+                            PointerArea {
                                 id: tabMouse
                                 anchors.fill: parent
                                 hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
+                                cursorShape: Cursor.PointingHand
                                 onClicked: page.selectedExample = tab.modelData.id
                             }
                         }
@@ -452,13 +454,13 @@ PageBase {
                 Text {
                     width: Math.min(parent.width, Theme.measure)
                     text: t`Compose HAL-C2's own UI bricks inside a ShellWindow, or extend DefaultShell and override only the parts you want to change.`
-                    textFormat: Text.PlainText
+                    format: Text.PlainText
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.Wrap
+                    wrap: Text.Wrap
                 }
             }
 
@@ -482,34 +484,34 @@ PageBase {
 
                             Text {
                                 text: t`ROOT ELEMENT`
-                                textFormat: Text.PlainText
+                                format: Text.PlainText
                                 color: Theme.accent2Text
                                 font.family: Theme.mono
-                                font.pixelSize: Theme.captionSize - 1
+                                font.size: Theme.captionSize - 1
                                 font.weight: Font.Medium
                             }
 
                             Text {
                                 width: parent.width
                                 text: t`ShellWindow or DefaultShell`
-                                textFormat: Text.PlainText
+                                format: Text.PlainText
                                 color: Theme.text
                                 font.family: Theme.mono
-                                font.pixelSize: Theme.bodySize
+                                font.size: Theme.bodySize
                                 font.weight: Font.DemiBold
-                                wrapMode: Text.Wrap
+                                wrap: Text.Wrap
                             }
 
                             Text {
                                 width: parent.width
                                 text: t`ShellWindow gives you a blank window with the theme, error overlay, route, and window commands wired up. DefaultShell keeps the stock layout so you can replace a single slot like navigationPanel or toolbar.`
-                                textFormat: Text.PlainText
+                                format: Text.PlainText
                                 color: Theme.textMuted
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.bodySize - 1
+                                font.size: Theme.bodySize - 1
                                 lineHeightMode: Text.FixedHeight
                                 lineHeight: Theme.bodyLine - 2
-                                wrapMode: Text.Wrap
+                                wrap: Text.Wrap
                             }
                         }
                     }
@@ -524,10 +526,10 @@ PageBase {
 
                             Text {
                                 text: t`HALC2.BRICKS`
-                                textFormat: Text.PlainText
+                                format: Text.PlainText
                                 color: Theme.accent2Text
                                 font.family: Theme.mono
-                                font.pixelSize: Theme.captionSize - 1
+                                font.size: Theme.captionSize - 1
                                 font.weight: Font.Medium
                             }
 
@@ -542,7 +544,7 @@ PageBase {
                                         width: Math.min(brickTxt.implicitWidth + 16, parent.width)
                                         height: 28
                                         radius: Theme.brackets ? 0 : Theme.radiusSmall
-                                        color: Theme.surfaceRaised
+                                        fill: Theme.surfaceRaised
                                         border.color: Theme.divider
                                         border.width: 1
 
@@ -550,10 +552,10 @@ PageBase {
                                             id: brickTxt
                                             anchors.centerIn: parent
                                             text: modelData
-                                            textFormat: Text.PlainText
+                                            format: Text.PlainText
                                             color: Theme.text
                                             font.family: Theme.mono
-                                            font.pixelSize: Theme.captionSize - 1
+                                            font.size: Theme.captionSize - 1
                                         }
                                     }
                                 }
@@ -562,15 +564,15 @@ PageBase {
                             Rectangle {
                                 width: parent.width
                                 height: 1
-                                color: Theme.divider
+                                fill: Theme.divider
                             }
 
                             Text {
                                 text: t`THEMED CONTROLS`
-                                textFormat: Text.PlainText
+                                format: Text.PlainText
                                 color: Theme.accent2Text
                                 font.family: Theme.mono
-                                font.pixelSize: Theme.captionSize - 1
+                                font.size: Theme.captionSize - 1
                                 font.weight: Font.Medium
                             }
 
@@ -585,7 +587,7 @@ PageBase {
                                         width: Math.min(ctrlTxt.implicitWidth + 16, parent.width)
                                         height: 28
                                         radius: Theme.brackets ? 0 : Theme.radiusSmall
-                                        color: Theme.surfaceRaised
+                                        fill: Theme.surfaceRaised
                                         border.color: Theme.divider
                                         border.width: 1
 
@@ -593,10 +595,10 @@ PageBase {
                                             id: ctrlTxt
                                             anchors.centerIn: parent
                                             text: modelData
-                                            textFormat: Text.PlainText
+                                            format: Text.PlainText
                                             color: Theme.textMuted
                                             font.family: Theme.mono
-                                            font.pixelSize: Theme.captionSize - 1
+                                            font.size: Theme.captionSize - 1
                                         }
                                     }
                                 }
@@ -620,17 +622,17 @@ PageBase {
 
                             Text {
                                 text: t`HALC2.SHELL SINGLETONS`
-                                textFormat: Text.PlainText
+                                format: Text.PlainText
                                 color: Theme.accent2Text
                                 font.family: Theme.mono
-                                font.pixelSize: Theme.captionSize - 1
+                                font.size: Theme.captionSize - 1
                                 font.weight: Font.Medium
                             }
 
                             Repeater {
                                 model: page.singletonsList
                                 Column {
-                                    required property var modelData
+                                    required property unknown modelData
                                     required property int index
                                     width: parent.width
                                     spacing: 3
@@ -639,7 +641,7 @@ PageBase {
                                         visible: index > 0
                                         width: parent.width
                                         height: 1
-                                        color: Theme.divider
+                                        fill: Theme.divider
                                     }
 
                                     Item {
@@ -651,24 +653,24 @@ PageBase {
                                     Text {
                                         width: parent.width
                                         text: modelData.api
-                                        textFormat: Text.PlainText
+                                        format: Text.PlainText
                                         color: Theme.accent
                                         font.family: Theme.mono
-                                        font.pixelSize: Theme.captionSize
+                                        font.size: Theme.captionSize
                                         font.weight: Font.Medium
-                                        wrapMode: Text.Wrap
+                                        wrap: Text.Wrap
                                     }
 
                                     Text {
                                         width: parent.width
                                         text: modelData.about
-                                        textFormat: Text.PlainText
+                                        format: Text.PlainText
                                         color: Theme.textMuted
                                         font.family: Theme.sans
-                                        font.pixelSize: Theme.captionSize
+                                        font.size: Theme.captionSize
                                         lineHeightMode: Text.FixedHeight
                                         lineHeight: Theme.captionLine
-                                        wrapMode: Text.Wrap
+                                        wrap: Text.Wrap
                                     }
                                 }
                             }
@@ -713,13 +715,13 @@ PageBase {
                 Text {
                     width: Math.min(parent.width, Theme.measure)
                     text: t`No build step required. Copy an example into your config directory, tweak it in your editor, and save.`
-                    textFormat: Text.PlainText
+                    format: Text.PlainText
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.Wrap
+                    wrap: Text.Wrap
                 }
             }
 
@@ -732,7 +734,7 @@ PageBase {
                     model: page.steps
 
                     Panel {
-                        required property var modelData
+                        required property unknown modelData
                         width: page.thirdWidth
                         padding: Theme.m
                         raised: true
@@ -743,34 +745,34 @@ PageBase {
 
                             Text {
                                 text: modelData.mark
-                                textFormat: Text.PlainText
+                                format: Text.PlainText
                                 color: Theme.accent2Text
                                 font.family: Theme.mono
-                                font.pixelSize: Theme.captionSize
+                                font.size: Theme.captionSize
                                 font.weight: Font.Medium
                             }
 
                             Text {
                                 width: parent.width
                                 text: modelData.title
-                                textFormat: Text.PlainText
+                                format: Text.PlainText
                                 color: Theme.text
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.subtitleSize
+                                font.size: Theme.subtitleSize
                                 font.weight: Font.DemiBold
-                                wrapMode: Text.Wrap
+                                wrap: Text.Wrap
                             }
 
                             Text {
                                 width: parent.width
                                 text: modelData.body
-                                textFormat: Text.PlainText
+                                format: Text.PlainText
                                 color: Theme.textMuted
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.bodySize - 1
+                                font.size: Theme.bodySize - 1
                                 lineHeightMode: Text.FixedHeight
                                 lineHeight: Theme.bodyLine - 2
-                                wrapMode: Text.Wrap
+                                wrap: Text.Wrap
                             }
                         }
                     }
@@ -801,24 +803,24 @@ PageBase {
                         Text {
                             width: parent.width
                             text: t`Prefer not to edit JSON by hand?`
-                            textFormat: Text.PlainText
+                            format: Text.PlainText
                             color: Theme.text
                             font.family: Theme.sans
-                            font.pixelSize: Theme.subtitleSize
+                            font.size: Theme.subtitleSize
                             font.weight: Font.DemiBold
-                            wrapMode: Text.Wrap
+                            wrap: Text.Wrap
                         }
 
                         Text {
                             width: parent.width
                             text: t`Open Settings › Appearance inside HAL-C2 to pick colours role by role, import HAL-C2 or VS Code themes, and export theme.json. Or run vp run theme:qt to pull your current terminal's palette.`
-                            textFormat: Text.PlainText
+                            format: Text.PlainText
                             color: Theme.textMuted
                             font.family: Theme.sans
-                            font.pixelSize: Theme.bodySize - 1
+                            font.size: Theme.bodySize - 1
                             lineHeightMode: Text.FixedHeight
                             lineHeight: Theme.bodyLine - 2
-                            wrapMode: Text.Wrap
+                            wrap: Text.Wrap
                         }
                     }
 

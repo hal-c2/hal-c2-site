@@ -1,5 +1,7 @@
-import QtQuick
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Ljos.Layout
 import Ljos.Blocks
 
 // The HAL-C2 shell, and every page's as the build writes it: a header
@@ -17,8 +19,8 @@ Rectangle {
     id: shell
     objectName: "halShell"
 
-    property var site: null
-    readonly property var router: site ? site.router : null
+    property unknown site: null
+    readonly property unknown router: site ? site.router : null
     readonly property bool wide: site ? site.preferences.wide : width >= 1000
     readonly property bool calm: site ? site.preferences.calm : false
     readonly property int gutter: wide ? 32 : 20
@@ -40,7 +42,7 @@ Rectangle {
 
     // The colours the site draws in, for this shell's own lines: none of
     // its own before it is given the site.
-    QtObject {
+    Object {
         id: look
         readonly property color canvas: shell.site ? shell.site.theme.canvas : "transparent"
         readonly property color divider: shell.site ? shell.site.theme.divider : "transparent"
@@ -51,7 +53,7 @@ Rectangle {
 
     width: parent ? parent.width : 1440
     height: parent ? parent.height : 900
-    color: look.canvas
+    fill: look.canvas
 
     // The header. Each part of the shell is a landmark.
     Rectangle {
@@ -59,7 +61,7 @@ Rectangle {
         z: 3
         width: parent.width
         height: 64
-        color: look.canvas
+        fill: look.canvas
         Accessible.role: Accessible.Section
         Accessible.name: "HAL-C2"
 
@@ -67,7 +69,7 @@ Rectangle {
             y: parent.height - 1
             width: parent.width
             height: 1
-            color: look.divider
+            fill: look.divider
         }
         // The bright edge: the mark's blue, fading out either side.
         Rectangle {
@@ -88,12 +90,12 @@ Rectangle {
             spacing: 36
 
             Row {
-                y: Math.round((header.height - height) / 2)
+                Layout.alignment: Align.VCenter
                 Slot { name: "site.brand" }
             }
             Row {
                 visible: shell.wide
-                y: Math.round((header.height - height) / 2)
+                Layout.alignment: Align.VCenter
                 Slot { name: "site.nav" }
             }
         }
@@ -104,28 +106,28 @@ Rectangle {
 
             Row {
                 visible: shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 Slot { name: "site.switcher" }
             }
             Row {
                 visible: shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 Slot { name: "site.preferences" }
             }
             Row {
                 visible: shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 Slot { name: "site.github" }
             }
             Row {
                 visible: shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 Slot { name: "site.cta" }
             }
             // A phone's one control: the menu.
             Row {
                 visible: !shell.wide
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Align.VCenter
                 Slot { name: "site.menu" }
             }
         }
@@ -152,7 +154,7 @@ Rectangle {
         height: parent.height - header.height
         visible: !shell.wide && (shell.menuOpen || opacity > 0)
         opacity: shell.menuOpen ? 1 : 0
-        color: look.canvas
+        fill: look.canvas
         Behavior on opacity {
             NumberAnimation {
                 duration: shell.menuOpen ? 250 : 100
@@ -170,7 +172,7 @@ Rectangle {
         Loader {
             anchors.fill: parent
             active: shell.menuOpen || menu.opacity > 0
-            sourceComponent: Component {
+            component: Component {
                 Flickable {
                     anchors.fill: parent
                     contentWidth: width
@@ -191,7 +193,7 @@ Rectangle {
                         Rectangle {
                             width: parent.width
                             height: 1
-                            color: look.divider
+                            fill: look.divider
                         }
                         Row {
                             spacing: 8

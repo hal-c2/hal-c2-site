@@ -1,6 +1,7 @@
-import QtQuick
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Site
 
 // A syntax-highlighted code panel on Theme.codeBg with a file-path header
 // and horizontal scrolling so long lines never overflow a 390 px phone.
@@ -20,7 +21,7 @@ Rectangle {
     width: parent ? parent.width : 400
     height: headerHeight + codeScroll.height + 2
     radius: Theme.brackets ? 0 : Theme.radius
-    color: Theme.codeBg
+    fill: Theme.codeBg
     border.color: Theme.divider
     border.width: 1
     clip: true
@@ -33,7 +34,7 @@ Rectangle {
         y: 1
         width: Math.max(0, panel.width - 2)
         height: panel.headerHeight
-        color: Theme.surface
+        fill: Theme.surface
 
         // Subtle left accent bar on the header.
         Rectangle {
@@ -41,7 +42,7 @@ Rectangle {
             y: 8
             width: 2
             height: parent.height - 16
-            color: Theme.accent
+            fill: Theme.accent
         }
 
         Text {
@@ -50,10 +51,10 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             width: Math.max(0, parent.width - 2 * panel.padX - (langBadge.visible ? langBadge.width + Theme.xs : 0))
             text: panel.filePath
-            textFormat: Text.PlainText
+            format: Text.PlainText
             color: Theme.text
             font.family: Theme.mono
-            font.pixelSize: Theme.captionSize
+            font.size: Theme.captionSize
             elide: Text.ElideMiddle
         }
 
@@ -65,7 +66,7 @@ Rectangle {
             width: langText.implicitWidth + 14
             height: 22
             radius: Theme.brackets ? 0 : Theme.radiusSmall
-            color: Theme.surfaceRaised
+            fill: Theme.surfaceRaised
             border.color: Theme.divider
             border.width: 1
 
@@ -73,10 +74,10 @@ Rectangle {
                 id: langText
                 anchors.centerIn: parent
                 text: panel.lang.toUpperCase()
-                textFormat: Text.PlainText
+                format: Text.PlainText
                 color: Theme.textMuted
                 font.family: Theme.mono
-                font.pixelSize: Theme.captionSize - 2
+                font.size: Theme.captionSize - 2
                 font.weight: Font.Medium
             }
         }
@@ -85,7 +86,7 @@ Rectangle {
             y: parent.height - 1
             width: parent.width
             height: 1
-            color: Theme.divider
+            fill: Theme.divider
         }
     }
 
@@ -109,13 +110,13 @@ Rectangle {
             x: panel.padX
             y: panel.padY
             text: panel.html !== "" ? panel.html : panel.plainText
-            textFormat: panel.html !== "" ? Text.RichText : Text.PlainText
+            format: panel.html !== "" ? Text.RichText : Text.PlainText
             color: Theme.codeFg
             font.family: Theme.mono
-            font.pixelSize: Theme.codeSize
+            font.size: Theme.codeSize
             lineHeightMode: Text.FixedHeight
             lineHeight: Theme.codeLine
-            wrapMode: Text.NoWrap
+            wrap: Text.NoWrap
         }
     }
 
@@ -136,14 +137,14 @@ Rectangle {
                 y: bottom ? 7 : 0
                 width: 8
                 height: 1
-                color: Theme.accent
+                fill: Theme.accent
             }
             Rectangle {
                 x: right ? 7 : 0
                 y: 0
                 width: 1
                 height: 8
-                color: Theme.accent
+                fill: Theme.accent
             }
         }
     }

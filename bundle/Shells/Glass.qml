@@ -1,6 +1,7 @@
-import QtQuick
-import QtQuick.Effects
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Ljos.Layout
 import Ljos.Blocks
 import Site
 
@@ -15,8 +16,8 @@ Rectangle {
     id: shell
     objectName: "glassShell"
 
-    property var site: null
-    readonly property var router: site ? site.router : null
+    property unknown site: null
+    readonly property unknown router: site ? site.router : null
     readonly property bool wide: site ? site.preferences.wide : width >= 1000
     readonly property bool calm: site ? site.preferences.calm : false
     readonly property bool menuOpen: site ? site.menuOpen && !wide : false
@@ -57,7 +58,7 @@ Rectangle {
     }
 
     // Colours and type drawn solely from site.theme.
-    QtObject {
+    Object {
         id: look
         readonly property bool dark: shell.site ? shell.site.theme.dark : true
         readonly property color canvas: shell.site ? shell.site.theme.canvas : "transparent"
@@ -90,7 +91,7 @@ Rectangle {
     // Reusable decorative macOS traffic lights tinted strictly from site.theme.
     component TrafficLights: Row {
         id: lights
-        readonly property color rim: Qt.alpha(look.onCanvasStrong, look.dark ? 0.14 : 0.12)
+        readonly property color rim: Color.of(look.onCanvasStrong).alpha(look.dark ? 0.14 : 0.12)
         spacing: 8
         Accessible.ignored: true
 
@@ -98,7 +99,7 @@ Rectangle {
             width: 12
             height: 12
             radius: 6
-            color: Qt.alpha(look.danger, look.dark ? 0.92 : 0.85)
+            fill: Color.of(look.danger).alpha(look.dark ? 0.92 : 0.85)
             border.width: 1
             border.color: lights.rim
         }
@@ -106,7 +107,7 @@ Rectangle {
             width: 12
             height: 12
             radius: 6
-            color: Qt.alpha(look.accent3, look.dark ? 0.85 : 0.78)
+            fill: Color.of(look.accent3).alpha(look.dark ? 0.85 : 0.78)
             border.width: 1
             border.color: lights.rim
         }
@@ -114,7 +115,7 @@ Rectangle {
             width: 12
             height: 12
             radius: 6
-            color: Qt.alpha(look.accent2, look.dark ? 0.90 : 0.82)
+            fill: Color.of(look.accent2).alpha(look.dark ? 0.90 : 0.82)
             border.width: 1
             border.color: lights.rim
         }
@@ -130,7 +131,7 @@ Rectangle {
         width: 32
         height: 32
         radius: 8
-        color: area.pressed ? look.surfacePressed : area.containsMouse ? look.surfaceHover : "transparent"
+        fill: area.pressed ? look.surfacePressed : area.containsMouse ? look.surfaceHover : "transparent"
         border.width: activeFocus ? 2 : 0
         border.color: look.focusRing
         activeFocusOnTab: true
@@ -138,7 +139,7 @@ Rectangle {
         Accessible.name: label
         Accessible.onPressAction: () => btn.pressed()
         Keys.onPressed: (event) => {
-            if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+            if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
                 btn.pressed();
                 event.accepted = true;
             }
@@ -151,11 +152,11 @@ Rectangle {
             color: area.containsMouse ? look.text : look.textMuted
         }
 
-        MouseArea {
+        PointerArea {
             id: area
             anchors.fill: parent
             hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
+            cursorShape: Cursor.PointingHand
             Accessible.ignored: true
             onClicked: btn.pressed()
         }
@@ -163,7 +164,7 @@ Rectangle {
 
     width: parent ? parent.width : 1440
     height: parent ? parent.height : 900
-    color: shell.wide ? look.stage : look.canvas
+    fill: shell.wide ? look.stage : look.canvas
     clip: true
 
     // Soft desktop wallpaper wash behind the floating window (desktop only).
@@ -178,7 +179,7 @@ Rectangle {
             gradient: Gradient {
                 orientation: Gradient.Vertical
                 GradientStop { position: 0.0; color: look.stage }
-                GradientStop { position: 1.0; color: look.dark ? Qt.darker(look.stage, 1.12) : Qt.darker(look.stage, 1.04) }
+                GradientStop { position: 1.0; color: look.dark ? Color.of(look.stage).darker(1.12) : Color.of(look.stage).darker(1.04) }
             }
         }
 
@@ -194,7 +195,7 @@ Rectangle {
                 width: Math.round(parent.width * 0.56)
                 height: Math.round(parent.height * 0.65)
                 radius: width / 2
-                color: look.washStart
+                fill: look.washStart
             }
             Rectangle {
                 x: Math.round(parent.width * 0.42)
@@ -202,7 +203,7 @@ Rectangle {
                 width: Math.round(parent.width * 0.54)
                 height: Math.round(parent.height * 0.62)
                 radius: width / 2
-                color: look.washEnd
+                fill: look.washEnd
             }
             Rectangle {
                 x: -40
@@ -210,7 +211,7 @@ Rectangle {
                 width: 420
                 height: 420
                 radius: 210
-                color: Qt.alpha(look.accent2, look.dark ? 0.14 : 0.10)
+                fill: Color.of(look.accent2).alpha(look.dark ? 0.14 : 0.10)
             }
         }
 
@@ -246,7 +247,7 @@ Rectangle {
         width: Math.max(0, parent.width - 2 * shell.frameInset)
         height: Math.max(0, parent.height - 2 * shell.frameInset)
         radius: shell.windowRadius
-        color: "transparent"
+        fill: "transparent"
         border.width: shell.rim
         border.color: look.stageEdge
         clip: true
@@ -262,7 +263,7 @@ Rectangle {
             height: Math.max(0, parent.height - 2 * shell.rim)
             topLeftRadius: Math.max(0, shell.windowRadius - shell.rim)
             bottomLeftRadius: Math.max(0, shell.windowRadius - shell.rim)
-            color: Qt.alpha(look.surface, look.dark ? 0.78 : 0.74)
+            fill: Color.of(look.surface).alpha(look.dark ? 0.78 : 0.74)
             clip: true
             Accessible.role: Accessible.Section
             Accessible.name: t`Navigation`
@@ -279,9 +280,9 @@ Rectangle {
                 anchors.fill: parent
                 gradient: Gradient {
                     orientation: Gradient.Vertical
-                    GradientStop { position: 0.0; color: Qt.alpha(look.onCanvasStrong, look.dark ? 0.06 : 0.34) }
+                    GradientStop { position: 0.0; color: Color.of(look.onCanvasStrong).alpha(look.dark ? 0.06 : 0.34) }
                     GradientStop { position: 0.35; color: "transparent" }
-                    GradientStop { position: 1.0; color: Qt.alpha(look.stage, look.dark ? 0.16 : 0.08) }
+                    GradientStop { position: 1.0; color: Color.of(look.stage).alpha(look.dark ? 0.16 : 0.08) }
                 }
                 Accessible.ignored: true
             }
@@ -330,14 +331,14 @@ Rectangle {
                     Rectangle {
                         width: parent.width
                         height: 1
-                        color: Qt.alpha(look.divider, 0.8)
+                        fill: Color.of(look.divider).alpha(0.8)
                     }
 
                     Text {
                         text: t`SECTIONS`
                         color: look.textMuted
                         font.family: look.sans
-                        font.pixelSize: 11
+                        font.size: 11
                         font.weight: Font.DemiBold
                         font.letterSpacing: 0.9
                     }
@@ -359,7 +360,7 @@ Rectangle {
                 Rectangle {
                     width: parent.width
                     height: 1
-                    color: Qt.alpha(look.divider, 0.8)
+                    fill: Color.of(look.divider).alpha(0.8)
                 }
 
                 Text {
@@ -370,7 +371,7 @@ Rectangle {
                     text: shell.route
                     color: look.textMuted
                     font.family: look.mono
-                    font.pixelSize: 11
+                    font.size: 11
                 }
             }
 
@@ -379,7 +380,7 @@ Rectangle {
                 x: parent.width - 1
                 width: 1
                 height: parent.height
-                color: look.divider
+                fill: look.divider
             }
         }
 
@@ -394,7 +395,7 @@ Rectangle {
             bottomLeftRadius: shell.wide && !shell.sidebarOpen ? Math.max(0, shell.windowRadius - shell.rim) : 0
             topRightRadius: Math.max(0, shell.windowRadius - shell.rim)
             bottomRightRadius: Math.max(0, shell.windowRadius - shell.rim)
-            color: look.canvas
+            fill: look.canvas
 
             // Unified toolbar.
             Rectangle {
@@ -404,7 +405,7 @@ Rectangle {
                 height: shell.toolbarHeight
                 topLeftRadius: parent.topLeftRadius
                 topRightRadius: parent.topRightRadius
-                color: look.canvas
+                fill: look.canvas
                 Accessible.role: Accessible.Section
                 Accessible.name: "HAL-C2"
 
@@ -412,7 +413,7 @@ Rectangle {
                     y: parent.height - 1
                     width: parent.width
                     height: 1
-                    color: look.divider
+                    fill: look.divider
                 }
 
                 // Left side of toolbar.
@@ -425,50 +426,50 @@ Rectangle {
                     // Phone: menu trigger + compact brand.
                     Row {
                         visible: !shell.wide
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                         Slot { name: "site.menu" }
                     }
                     Row {
                         visible: !shell.wide
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                         Slot { name: "site.brand.small" }
                     }
 
                     // Desktop (sidebar collapsed): traffic lights, expand button, brand.
                     TrafficLights {
                         visible: shell.wide && !shell.sidebarOpen
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                     }
                     GlassButton {
                         visible: shell.wide && !shell.sidebarOpen
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                         iconName: "sidebar"
                         label: t`Show sidebar`
                         onPressed: shell.sidebarOpen = true
                     }
                     Row {
                         visible: shell.wide && !shell.sidebarOpen
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                         Slot { name: "site.brand.small" }
                     }
 
                     // Desktop (sidebar open): window title + quiet route chip.
                     Text {
                         visible: shell.wide && shell.sidebarOpen
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                         text: shell.routeTitle
                         color: look.text
                         font.family: look.sans
-                        font.pixelSize: 14
+                        font.size: 14
                         font.weight: Font.DemiBold
                     }
                     Rectangle {
                         visible: shell.wide && shell.sidebarOpen
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                         width: routePillText.implicitWidth + 14
                         height: 22
                         radius: 6
-                        color: look.surface
+                        fill: look.surface
                         border.width: 1
                         border.color: look.divider
 
@@ -478,7 +479,7 @@ Rectangle {
                             text: shell.route
                             color: look.textMuted
                             font.family: look.mono
-                            font.pixelSize: 11
+                            font.size: 11
                         }
                     }
                 }
@@ -492,27 +493,27 @@ Rectangle {
 
                     Row {
                         visible: shell.wide
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                         Slot { name: "site.switcher" }
                     }
                     Row {
                         visible: shell.wide
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                         Slot { name: "site.preferences" }
                     }
                     Row {
                         visible: shell.wide
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                         Slot { name: "site.github" }
                     }
                     Row {
                         visible: shell.wide
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                         Slot { name: "site.cta" }
                     }
                     Row {
                         visible: !shell.wide
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                         Slot { name: "site.switcher.compact" }
                     }
                 }
@@ -537,7 +538,7 @@ Rectangle {
             y: 1
             width: Math.max(0, parent.width - 2)
             height: 1
-            color: Qt.alpha(look.onCanvasStrong, look.dark ? 0.14 : 0.72)
+            fill: Color.of(look.onCanvasStrong).alpha(look.dark ? 0.14 : 0.72)
             Accessible.ignored: true
         }
     }
@@ -549,7 +550,7 @@ Rectangle {
         anchors.fill: parent
         visible: !shell.wide && (shell.menuOpen || opacity > 0)
         opacity: shell.menuOpen ? 1 : 0
-        color: look.scrim
+        fill: look.scrim
 
         Behavior on opacity {
             NumberAnimation {
@@ -558,7 +559,7 @@ Rectangle {
             }
         }
 
-        MouseArea {
+        PointerArea {
             anchors.fill: parent
             Accessible.ignored: true
             onClicked: if (shell.site) shell.site.menuOpen = false
@@ -577,7 +578,7 @@ Rectangle {
         topRightRadius: 18
         bottomRightRadius: 18
         visible: !shell.wide && (shell.menuOpen || phoneScrim.opacity > 0)
-        color: Qt.alpha(look.surface, look.dark ? 0.94 : 0.95)
+        fill: Color.of(look.surface).alpha(look.dark ? 0.94 : 0.95)
         border.width: 1
         border.color: look.stageEdge
         Accessible.role: Accessible.Section
@@ -593,7 +594,7 @@ Rectangle {
         Loader {
             anchors.fill: parent
             active: !shell.wide && (shell.menuOpen || phoneScrim.opacity > 0)
-            sourceComponent: Component {
+            component: Component {
                 Item {
                     anchors.fill: parent
 
@@ -621,7 +622,7 @@ Rectangle {
                             y: parent.height - 1
                             width: parent.width
                             height: 1
-                            color: look.divider
+                            fill: look.divider
                         }
                     }
 
@@ -644,7 +645,7 @@ Rectangle {
                                 text: t`SECTIONS`
                                 color: look.textMuted
                                 font.family: look.sans
-                                font.pixelSize: 11
+                                font.size: 11
                                 font.weight: Font.DemiBold
                                 font.letterSpacing: 0.9
                             }
@@ -657,7 +658,7 @@ Rectangle {
                             Rectangle {
                                 width: parent.width
                                 height: 1
-                                color: look.divider
+                                fill: look.divider
                             }
 
                             Row {

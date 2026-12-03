@@ -1,6 +1,7 @@
-import QtQuick
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Site
 import "../nav.js" as Nav
 
 // The name, a link to the front page: HAL-C2's avatar and its logotype,
@@ -28,7 +29,7 @@ Item {
     Accessible.name: t`HAL-C2, home`
     Accessible.onPressAction: () => Nav.go(home.href)
     Keys.onPressed: (event) => {
-        if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+        if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
             Nav.go(home.href);
             event.accepted = true;
         }
@@ -39,7 +40,7 @@ Item {
         height: home.logoHeight
         width: Math.round(height * Theme.avatarAspect)
         anchors.verticalCenter: parent.verticalCenter
-        textFormat: Text.RichText
+        format: Text.RichText
         text: Nav.picture(home.route, "/brand/hal-c2-avatar.svg", width, height, "")
         Accessible.ignored: true
     }
@@ -49,7 +50,7 @@ Item {
         height: home.wordHeight
         width: Math.round(height * Theme.logoAspect)
         anchors.verticalCenter: parent.verticalCenter
-        textFormat: Text.RichText
+        format: Text.RichText
         text: Nav.picture(home.route, "/brand/hal-c2-logotype.svg", width, height, "")
         Accessible.ignored: true
     }
@@ -59,14 +60,14 @@ Item {
         height: home.wordHeight
         width: Math.round(height * Theme.logoAspect)
         anchors.verticalCenter: parent.verticalCenter
-        textFormat: Text.RichText
+        format: Text.RichText
         text: Nav.picture(home.route, "/brand/hal-c2-logotype-light.svg", width, height, "")
         Accessible.ignored: true
     }
-    MouseArea {
+    PointerArea {
         anchors.fill: parent
         Accessible.ignored: true
-        cursorShape: Qt.PointingHandCursor
+        cursorShape: Cursor.PointingHand
         onClicked: Nav.go(home.href)
     }
 }

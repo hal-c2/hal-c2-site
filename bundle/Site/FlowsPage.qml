@@ -1,7 +1,8 @@
-import QtQuick
-import QtQuick.Shapes
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Ljos.Layout
+import Site
 import "FlowGraph.js" as Graph
 
 PageBase {
@@ -15,11 +16,11 @@ PageBase {
         case "trigger":
             return Theme.accent2;
         case "transform":
-            return Qt.tint(Theme.accent, Qt.alpha(Theme.accent2, 0.5));
+            return Color.of(Theme.accent).tint(Color.of(Theme.accent2).alpha(0.5));
         case "ai":
             return Theme.accent;
         case "read":
-            return Qt.tint(Theme.accent2, Qt.alpha(Theme.accent3, 0.45));
+            return Color.of(Theme.accent2).tint(Color.of(Theme.accent3).alpha(0.45));
         case "effect":
             return Theme.accent3;
         default:
@@ -27,7 +28,7 @@ PageBase {
         }
     }
 
-    readonly property var shortcuts: [
+    readonly property unknown shortcuts: [
         { keys: "Shift+A", action: t`Add a node from the catalogue` },
         { keys: "X / Delete", action: t`Remove selected nodes or wires` },
         { keys: "H", action: t`Collapse or expand a node card` },
@@ -76,7 +77,7 @@ PageBase {
                 width: newBadgeLabel.implicitWidth + 14
                 height: 24
                 radius: page.smallRadius
-                color: Qt.alpha(Theme.accent, Theme.dark ? 0.2 : 0.14)
+                fill: Color.of(Theme.accent).alpha(Theme.dark ? 0.2 : 0.14)
                 border.width: 1
                 border.color: Theme.accent
 
@@ -86,7 +87,7 @@ PageBase {
                     text: t`New`
                     color: Theme.link
                     font.family: Theme.mono
-                    font.pixelSize: 11
+                    font.size: 11
                     font.weight: Font.Bold
                 }
             }
@@ -95,7 +96,7 @@ PageBase {
                 width: Math.min(parent.width, editorBadgeLabel.implicitWidth + 18)
                 height: 24
                 radius: page.smallRadius
-                color: Theme.surfaceRaised
+                fill: Theme.surfaceRaised
                 border.width: 1
                 border.color: Theme.divider
 
@@ -105,7 +106,7 @@ PageBase {
                     text: t`The canvas node editor`
                     color: Theme.text
                     font.family: Theme.sans
-                    font.pixelSize: Theme.captionSize
+                    font.size: Theme.captionSize
                     font.weight: Font.DemiBold
                 }
             }
@@ -123,10 +124,10 @@ PageBase {
             text: t`Flows are graphs of typed nodes (triggers, agents, state and effects) that run on the MC, the server on your own machine. Wire them together, press Run, and inspect what every node did.`
             color: Theme.textMuted
             font.family: Theme.sans
-            font.pixelSize: page.wide ? Theme.subtitleSize : Theme.bodySize
+            font.size: page.wide ? Theme.subtitleSize : Theme.bodySize
             lineHeightMode: Text.FixedHeight
             lineHeight: page.wide ? Theme.subtitleLine : Theme.bodyLine
-            wrapMode: Text.WordWrap
+            wrap: Text.WordWrap
         }
     }
 
@@ -147,10 +148,10 @@ PageBase {
             text: t`Try it right here: drag nodes around, drag a wire between matching sockets (or try mismatched types), click a wire to disconnect it, press Shift+A to add a node, or click Run.`
             color: Theme.textMuted
             font.family: Theme.sans
-            font.pixelSize: Theme.captionSize
+            font.size: Theme.captionSize
             lineHeightMode: Text.FixedHeight
             lineHeight: Theme.captionLine
-            wrapMode: Text.WordWrap
+            wrap: Text.WordWrap
         }
     }
 
@@ -180,10 +181,10 @@ PageBase {
                     text: t`The full canvas node editor lives in the HAL-C2 desktop app — smooth bezier wires, typed sockets, and fast keyboard controls that stay out of your way.`
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.WordWrap
+                    wrap: Text.WordWrap
                 }
             }
 
@@ -203,7 +204,7 @@ PageBase {
                         model: page.shortcuts
 
                         delegate: Item {
-                            required property var modelData
+                            required property unknown modelData
                             width: shortcutGrid.cellW
                             height: Math.max(keyPill.height, actionText.implicitHeight) + 6
 
@@ -214,7 +215,7 @@ PageBase {
                                 width: Math.max(108, keyText.implicitWidth + 16)
                                 height: 26
                                 radius: page.smallRadius
-                                color: Theme.codeBg
+                                fill: Theme.codeBg
                                 border.width: 1
                                 border.color: Theme.divider
 
@@ -224,7 +225,7 @@ PageBase {
                                     text: modelData.keys
                                     color: Theme.codeFg
                                     font.family: Theme.mono
-                                    font.pixelSize: 11
+                                    font.size: 11
                                     font.weight: Font.DemiBold
                                 }
                             }
@@ -237,10 +238,10 @@ PageBase {
                                 text: modelData.action
                                 color: Theme.text
                                 font.family: Theme.sans
-                                font.pixelSize: Theme.uiSize
+                                font.size: Theme.uiSize
                                 lineHeightMode: Text.FixedHeight
                                 lineHeight: Theme.uiLine
-                                wrapMode: Text.WordWrap
+                                wrap: Text.WordWrap
                             }
                         }
                     }
@@ -275,10 +276,10 @@ PageBase {
                     text: t`Every node declares its typed inputs and outputs. Only matching ports connect, and the MC refuses loops before a run starts.`
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.WordWrap
+                    wrap: Text.WordWrap
                 }
             }
 
@@ -300,9 +301,9 @@ PageBase {
                             width: mcpTagText.implicitWidth + 14
                             height: 22
                             radius: page.smallRadius
-                            color: Qt.alpha(Theme.accent2, Theme.dark ? 0.24 : 0.16)
+                            fill: Color.of(Theme.accent2).alpha(Theme.dark ? 0.24 : 0.16)
                             border.width: 1
-                            border.color: Qt.alpha(Theme.accent2, 0.55)
+                            border.color: Color.of(Theme.accent2).alpha(0.55)
 
                             Text {
                                 id: mcpTagText
@@ -310,7 +311,7 @@ PageBase {
                                 text: t`MCP tool`
                                 color: Theme.text
                                 font.family: Theme.mono
-                                font.pixelSize: 11
+                                font.size: 11
                                 font.weight: Font.DemiBold
                             }
                         }
@@ -319,7 +320,7 @@ PageBase {
                             width: mcpIdText.implicitWidth + 14
                             height: 22
                             radius: page.smallRadius
-                            color: Theme.codeBg
+                            fill: Theme.codeBg
                             border.width: 1
                             border.color: Theme.divider
 
@@ -329,7 +330,7 @@ PageBase {
                                 text: t`trigger.mcpTool → tool.answer`
                                 color: Theme.codeFg
                                 font.family: Theme.mono
-                                font.pixelSize: 11
+                                font.size: 11
                             }
                         }
                     }
@@ -346,10 +347,10 @@ PageBase {
                         text: t`Start a flow with a Tool for agents node and it appears as an MCP tool any agent can call. A call runs the flow with the tool's arguments and returns whatever reaches Tool answer.`
                         color: Theme.textMuted
                         font.family: Theme.sans
-                        font.pixelSize: Theme.bodySize
+                        font.size: Theme.bodySize
                         lineHeightMode: Text.FixedHeight
                         lineHeight: Theme.bodyLine
-                        wrapMode: Text.WordWrap
+                        wrap: Text.WordWrap
                     }
                 }
             }
@@ -368,7 +369,7 @@ PageBase {
 
                     delegate: Panel {
                         id: catPanel
-                        required property var modelData
+                        required property unknown modelData
                         readonly property color catColour: page.colourForCategory(modelData.category)
 
                         width: catalogueGrid.cardW
@@ -384,18 +385,18 @@ PageBase {
                                 width: parent.width
 
                                 Rectangle {
-                                    anchors.verticalCenter: parent.verticalCenter
+                                    Layout.alignment: Align.VCenter
                                     width: 10
                                     height: 10
                                     radius: Theme.brackets ? 0 : 5
-                                    color: catPanel.catColour
+                                    fill: catPanel.catColour
                                 }
 
                                 Text {
                                     text: catPanel.modelData.title
                                     color: Theme.text
                                     font.family: Theme.sans
-                                    font.pixelSize: Theme.titleSize - 2
+                                    font.size: Theme.titleSize - 2
                                     font.weight: Font.DemiBold
                                 }
                             }
@@ -403,7 +404,7 @@ PageBase {
                             Rectangle {
                                 width: parent.width
                                 height: 2
-                                color: Qt.alpha(catPanel.catColour, 0.45)
+                                fill: Color.of(catPanel.catColour).alpha(0.45)
                             }
 
                             Column {
@@ -414,7 +415,7 @@ PageBase {
                                     model: catPanel.modelData.nodes
 
                                     delegate: Column {
-                                        required property var modelData
+                                        required property unknown modelData
                                         width: parent.width
                                         spacing: 2
 
@@ -426,7 +427,7 @@ PageBase {
                                                 text: modelData.label
                                                 color: Theme.text
                                                 font.family: Theme.sans
-                                                font.pixelSize: Theme.uiSize
+                                                font.size: Theme.uiSize
                                                 font.weight: Font.DemiBold
                                             }
 
@@ -434,7 +435,7 @@ PageBase {
                                                 text: modelData.type
                                                 color: Theme.textMuted
                                                 font.family: Theme.mono
-                                                font.pixelSize: Theme.captionSize
+                                                font.size: Theme.captionSize
                                             }
                                         }
 
@@ -443,10 +444,10 @@ PageBase {
                                             text: modelData.detail
                                             color: Theme.textMuted
                                             font.family: Theme.sans
-                                            font.pixelSize: Theme.captionSize
+                                            font.size: Theme.captionSize
                                             lineHeightMode: Text.FixedHeight
                                             lineHeight: Theme.captionLine
-                                            wrapMode: Text.WordWrap
+                                            wrap: Text.WordWrap
                                         }
                                     }
                                 }
@@ -493,10 +494,10 @@ PageBase {
                         text: t`A scheduled task in HAL-C2 is just a two-node flow under the hood — and agents can create them themselves with schedule_task.`
                         color: Theme.textMuted
                         font.family: Theme.sans
-                        font.pixelSize: Theme.bodySize
+                        font.size: Theme.bodySize
                         lineHeightMode: Text.FixedHeight
                         lineHeight: Theme.bodyLine
-                        wrapMode: Text.WordWrap
+                        wrap: Text.WordWrap
                     }
                 }
 
@@ -506,7 +507,7 @@ PageBase {
                     width: schedLayout.rightW
                     height: 118
                     radius: page.smallRadius
-                    color: Theme.stage
+                    fill: Theme.stage
                     border.width: 1
                     border.color: Theme.divider
                     clip: true
@@ -550,20 +551,20 @@ PageBase {
                             width: 158
                             height: 76
                             radius: page.smallRadius
-                            color: Theme.surfaceRaised
+                            fill: Theme.surfaceRaised
                             border.width: 1
                             border.color: Theme.divider
 
                             Rectangle {
                                 x: 1; y: 1; width: parent.width - 2; height: 25
-                                color: Qt.alpha(Theme.accent2, Theme.dark ? 0.24 : 0.16)
-                                Rectangle { x: 0; y: 0; width: parent.width; height: 2; color: Theme.accent2 }
+                                fill: Color.of(Theme.accent2).alpha(Theme.dark ? 0.24 : 0.16)
+                                Rectangle { x: 0; y: 0; width: parent.width; height: 2; fill: Theme.accent2 }
                                 Text {
                                     x: 10; anchors.verticalCenter: parent.verticalCenter
                                     text: t`On a schedule`
                                     color: Theme.text
                                     font.family: Theme.sans
-                                    font.pixelSize: 12
+                                    font.size: 12
                                     font.weight: Font.DemiBold
                                 }
                             }
@@ -573,7 +574,7 @@ PageBase {
                                 text: t`every 60m`
                                 color: Theme.textMuted
                                 font.family: Theme.mono
-                                font.pixelSize: 10
+                                font.size: 10
                             }
 
                             Text {
@@ -581,13 +582,13 @@ PageBase {
                                 text: t`Event`
                                 color: Theme.text
                                 font.family: Theme.sans
-                                font.pixelSize: 11
+                                font.size: 11
                             }
 
                             Rectangle {
                                 x: parent.width - 5; y: 51; width: 10; height: 10
                                 radius: Theme.brackets ? 0 : 5
-                                color: Theme.accent2
+                                fill: Theme.accent2
                                 border.width: 1.5; border.color: Theme.surfaceRaised
                             }
                         }
@@ -599,20 +600,20 @@ PageBase {
                             width: 158
                             height: 76
                             radius: page.smallRadius
-                            color: Theme.surfaceRaised
+                            fill: Theme.surfaceRaised
                             border.width: 1
                             border.color: Theme.divider
 
                             Rectangle {
                                 x: 1; y: 1; width: parent.width - 2; height: 25
-                                color: Qt.alpha(Theme.accent, Theme.dark ? 0.24 : 0.16)
-                                Rectangle { x: 0; y: 0; width: parent.width; height: 2; color: Theme.accent }
+                                fill: Color.of(Theme.accent).alpha(Theme.dark ? 0.24 : 0.16)
+                                Rectangle { x: 0; y: 0; width: parent.width; height: 2; fill: Theme.accent }
                                 Text {
                                     x: 10; anchors.verticalCenter: parent.verticalCenter
                                     text: t`Send a prompt`
                                     color: Theme.text
                                     font.family: Theme.sans
-                                    font.pixelSize: 12
+                                    font.size: 12
                                     font.weight: Font.DemiBold
                                 }
                             }
@@ -622,7 +623,7 @@ PageBase {
                                 text: t`schedule_task`
                                 color: Theme.textMuted
                                 font.family: Theme.mono
-                                font.pixelSize: 10
+                                font.size: 10
                             }
 
                             Text {
@@ -630,13 +631,13 @@ PageBase {
                                 text: t`Event`
                                 color: Theme.text
                                 font.family: Theme.sans
-                                font.pixelSize: 11
+                                font.size: 11
                             }
 
                             Rectangle {
                                 x: -5; y: 51; width: 10; height: 10
                                 radius: Theme.brackets ? 0 : 5
-                                color: Theme.accent2
+                                fill: Theme.accent2
                                 border.width: 1.5; border.color: Theme.surfaceRaised
                             }
                         }
@@ -677,10 +678,10 @@ PageBase {
                     text: t`Over SSH or in a terminal window, the TUI edits the exact same flows with pick lists and asks the MC to draw the graph as a text Picture.`
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.WordWrap
+                    wrap: Text.WordWrap
                 }
 
                 Text {
@@ -688,10 +689,10 @@ PageBase {
                     text: t`Plugins can register new node types and ship ready-made flows you can edit in place without losing your changes on update.`
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.WordWrap
+                    wrap: Text.WordWrap
                 }
 
                 LinkButton {
@@ -719,7 +720,7 @@ PageBase {
                             text: t`hal-c2 tui`
                             color: Theme.accent
                             font.family: Theme.mono
-                            font.pixelSize: 11
+                            font.size: 11
                             font.weight: Font.DemiBold
                         }
 
@@ -727,14 +728,14 @@ PageBase {
                             text: t`· Flows › Morning PR digest › Picture`
                             color: Theme.codeGutter
                             font.family: Theme.mono
-                            font.pixelSize: 11
+                            font.size: 11
                         }
                     }
 
                     Rectangle {
                         width: parent.width
                         height: 1
-                        color: Theme.divider
+                        fill: Theme.divider
                     }
 
                     Text {
@@ -742,7 +743,7 @@ PageBase {
                         text: page.asciiPicture
                         color: Theme.codeFg
                         font.family: Theme.mono
-                        font.pixelSize: page.wide ? 12 : 11
+                        font.size: page.wide ? 12 : 11
                         lineHeightMode: Text.FixedHeight
                         lineHeight: page.wide ? 16 : 15
                     }
@@ -778,10 +779,10 @@ PageBase {
                     text: t`Start the MC on your machine, then build and edit flows from the desktop or terminal client.`
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.WordWrap
+                    wrap: Text.WordWrap
                 }
 
                 Flow {

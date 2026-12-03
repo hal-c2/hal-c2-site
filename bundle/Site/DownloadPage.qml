@@ -1,6 +1,8 @@
-import QtQuick
-import Site
+pragma Scripts: JavaScript
+import Ljos.Ui
 import Ljos.Core
+import Ljos.Layout
+import Site
 import "excerpts.js" as Excerpts
 
 // /download/: an accurate, friendly guide to what exists today—single-file
@@ -31,15 +33,15 @@ PageBase {
                     text: t`DOWNLOAD`
                     color: Theme.accent
                     font.family: Theme.mono
-                    font.pixelSize: Theme.captionSize
+                    font.size: Theme.captionSize
                     font.weight: Font.DemiBold
                     font.letterSpacing: 1.2
-                    anchors.verticalCenter: parent.verticalCenter
+                    Layout.alignment: Align.VCenter
                 }
                 Rectangle {
                     width: 48
                     height: 1
-                    anchors.verticalCenter: parent.verticalCenter
+                    Layout.alignment: Align.VCenter
                     gradient: Gradient {
                         orientation: Gradient.Horizontal
                         GradientStop { position: 0.0; color: Theme.accent }
@@ -62,10 +64,10 @@ PageBase {
                 text: t`HAL-C2 is early and open source. Expect rough edges—the MC server ships as a single binary today, and the desktop, terminal, and phone clients build from source.`
                 color: Theme.textMuted
                 font.family: Theme.sans
-                font.pixelSize: page.wide ? Theme.subtitleSize : Theme.bodySize
+                font.size: page.wide ? Theme.subtitleSize : Theme.bodySize
                 lineHeightMode: Text.FixedHeight
                 lineHeight: page.wide ? Theme.subtitleLine : Theme.bodyLine
-                wrapMode: Text.Wrap
+                wrap: Text.Wrap
             }
 
             Flow {
@@ -99,17 +101,17 @@ PageBase {
                         text: t`STEP 01`
                         color: Theme.accent
                         font.family: Theme.mono
-                        font.pixelSize: Theme.captionSize
+                        font.size: Theme.captionSize
                         font.weight: Font.DemiBold
                         font.letterSpacing: 1.1
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                     }
                     Rectangle {
                         width: 28
                         height: 1
-                        color: Theme.accent
+                        fill: Theme.accent
                         opacity: 0.55
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                     }
                 }
 
@@ -123,14 +125,14 @@ PageBase {
 
                 Text {
                     width: Math.min(parent.width, Theme.measure)
-                    textFormat: Text.RichText
+                    format: Text.RichText
                     text: t`The MC (mission control) is the Elixir/OTP server that drives your agents and keeps threads in a local SQLite event log. Releases tagged <code>mc-v&lt;version&gt;</code> ship a self-contained binary alongside its <code>.sha256</code> checksum—no Erlang or Elixir needed.`
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.Wrap
+                    wrap: Text.Wrap
                 }
             }
 
@@ -193,10 +195,10 @@ PageBase {
                     text: t`Clients pair with the MC through that one-time link—locally, over your LAN, or over Tailscale.`
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.captionSize + 1
+                    font.size: Theme.captionSize + 1
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.captionLine + 2
-                    wrapMode: Text.Wrap
+                    wrap: Text.Wrap
                 }
             }
         }
@@ -222,17 +224,17 @@ PageBase {
                         text: t`STEP 02`
                         color: Theme.accent2Text
                         font.family: Theme.mono
-                        font.pixelSize: Theme.captionSize
+                        font.size: Theme.captionSize
                         font.weight: Font.DemiBold
                         font.letterSpacing: 1.1
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                     }
                     Rectangle {
                         width: 28
                         height: 1
-                        color: Theme.accent2
+                        fill: Theme.accent2
                         opacity: 0.65
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                     }
                 }
 
@@ -249,10 +251,10 @@ PageBase {
                     text: t`Install and sign in each provider CLI on the machine that runs the MC—that stays true even when you control it from a phone or another laptop.`
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.Wrap
+                    wrap: Text.Wrap
                 }
             }
 
@@ -286,7 +288,7 @@ PageBase {
                             ]
 
                             delegate: Column {
-                                required property var modelData
+                                required property unknown modelData
                                 width: authGrid.cellW
                                 spacing: 4
 
@@ -295,15 +297,15 @@ PageBase {
                                     text: modelData.name
                                     color: Theme.onCanvasStrong
                                     font.family: Theme.sans
-                                    font.pixelSize: Theme.bodySize - 1
+                                    font.size: Theme.bodySize - 1
                                     font.weight: Font.DemiBold
-                                    wrapMode: Text.Wrap
+                                    wrap: Text.Wrap
                                 }
                                 Rectangle {
                                     width: parent.width
                                     height: cmdText.implicitHeight + 12
                                     radius: Theme.radiusSmall
-                                    color: Theme.codeBg
+                                    fill: Theme.codeBg
                                     border.width: 1
                                     border.color: Theme.divider
 
@@ -315,10 +317,10 @@ PageBase {
                                         text: modelData.cmd
                                         color: Theme.codeFg
                                         font.family: Theme.mono
-                                        font.pixelSize: Theme.codeSize - 1
+                                        font.size: Theme.codeSize - 1
                                         lineHeightMode: Text.FixedHeight
                                         lineHeight: 20
-                                        wrapMode: Text.Wrap
+                                        wrap: Text.Wrap
                                     }
                                 }
                             }
@@ -355,17 +357,17 @@ PageBase {
                         text: t`STEP 03`
                         color: Theme.accent3
                         font.family: Theme.mono
-                        font.pixelSize: Theme.captionSize
+                        font.size: Theme.captionSize
                         font.weight: Font.DemiBold
                         font.letterSpacing: 1.1
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                     }
                     Rectangle {
                         width: 28
                         height: 1
-                        color: Theme.accent3
+                        fill: Theme.accent3
                         opacity: 0.55
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Align.VCenter
                     }
                 }
 
@@ -382,10 +384,10 @@ PageBase {
                     text: t`There is no packaged desktop, terminal, or phone installer yet. Clone the repository and build from source with mise—it pins Erlang, Elixir, Node, and Bun for you.`
                     color: Theme.textMuted
                     font.family: Theme.sans
-                    font.pixelSize: Theme.bodySize
+                    font.size: Theme.bodySize
                     lineHeightMode: Text.FixedHeight
                     lineHeight: Theme.bodyLine
-                    wrapMode: Text.Wrap
+                    wrap: Text.Wrap
                 }
             }
 
@@ -422,7 +424,7 @@ PageBase {
                             text: t`LINUX · MACOS`
                             color: Theme.accent
                             font.family: Theme.mono
-                            font.pixelSize: Theme.captionSize
+                            font.size: Theme.captionSize
                             font.weight: Font.DemiBold
                             font.letterSpacing: 1.0
                         }
@@ -435,14 +437,14 @@ PageBase {
                         }
                         Text {
                             width: parent.width
-                            textFormat: Text.RichText
+                            format: Text.RichText
                             text: t`Built on the Ljós Rust QML runtime. Run <code>mise run mc</code> and <code>mise run desktop</code> from a checkout, or <code>mise run release:install</code> to install both for your user. No packaged installer yet.`
                             color: Theme.textMuted
                             font.family: Theme.sans
-                            font.pixelSize: Theme.bodySize - 1
+                            font.size: Theme.bodySize - 1
                             lineHeightMode: Text.FixedHeight
                             lineHeight: Theme.bodyLine - 2
-                            wrapMode: Text.Wrap
+                            wrap: Text.Wrap
                         }
                     }
                 }
@@ -462,7 +464,7 @@ PageBase {
                             text: t`TERMINAL · SSH`
                             color: Theme.accent2Text
                             font.family: Theme.mono
-                            font.pixelSize: Theme.captionSize
+                            font.size: Theme.captionSize
                             font.weight: Font.DemiBold
                             font.letterSpacing: 1.0
                         }
@@ -475,14 +477,14 @@ PageBase {
                         }
                         Text {
                             width: parent.width
-                            textFormat: Text.RichText
+                            format: Text.RichText
                             text: t`QML rendered in your terminal with OpenTUI. Built from source and launched with <code>mise run tui</code> against a local or remote MC.`
                             color: Theme.textMuted
                             font.family: Theme.sans
-                            font.pixelSize: Theme.bodySize - 1
+                            font.size: Theme.bodySize - 1
                             lineHeightMode: Text.FixedHeight
                             lineHeight: Theme.bodyLine - 2
-                            wrapMode: Text.Wrap
+                            wrap: Text.Wrap
                         }
                     }
                 }
@@ -502,7 +504,7 @@ PageBase {
                             text: t`ANDROID FIRST`
                             color: Theme.accent3
                             font.family: Theme.mono
-                            font.pixelSize: Theme.captionSize
+                            font.size: Theme.captionSize
                             font.weight: Font.DemiBold
                             font.letterSpacing: 1.0
                         }
@@ -515,14 +517,14 @@ PageBase {
                         }
                         Text {
                             width: parent.width
-                            textFormat: Text.RichText
+                            format: Text.RichText
                             text: t`The desktop’s QML adapted for a phone layout, built from source. Compile and install to an attached device with <code>mise run mobile:android</code>.`
                             color: Theme.textMuted
                             font.family: Theme.sans
-                            font.pixelSize: Theme.bodySize - 1
+                            font.size: Theme.bodySize - 1
                             lineHeightMode: Text.FixedHeight
                             lineHeight: Theme.bodyLine - 2
-                            wrapMode: Text.Wrap
+                            wrap: Text.Wrap
                         }
                     }
                 }
@@ -543,7 +545,7 @@ PageBase {
                         text: t`NOT YET`
                         color: Theme.textMuted
                         font.family: Theme.mono
-                        font.pixelSize: Theme.captionSize
+                        font.size: Theme.captionSize
                         font.weight: Font.DemiBold
                         font.letterSpacing: 1.0
                         lineHeightMode: Text.FixedHeight
@@ -555,10 +557,10 @@ PageBase {
                         text: t`Windows and Intel Mac builds are not available yet.`
                         color: Theme.textMuted
                         font.family: Theme.sans
-                        font.pixelSize: Theme.bodySize - 1
+                        font.size: Theme.bodySize - 1
                         lineHeightMode: Text.FixedHeight
                         lineHeight: Theme.bodyLine - 2
-                        wrapMode: Text.Wrap
+                        wrap: Text.Wrap
                     }
                 }
             }
@@ -589,7 +591,7 @@ PageBase {
                         text: t`MIGRATION`
                         color: Theme.accent2Text
                         font.family: Theme.mono
-                        font.pixelSize: Theme.captionSize
+                        font.size: Theme.captionSize
                         font.weight: Font.DemiBold
                         font.letterSpacing: 1.1
                     }
@@ -604,14 +606,14 @@ PageBase {
 
                     Text {
                         width: Math.min(parent.width, Theme.measure)
-                        textFormat: Text.RichText
+                        format: Text.RichText
                         text: t`On its first run, HAL-C2 imports your projects, threads, and settings from <code>~/.t3</code>. Your existing T3 Code directory is only read, never modified, so T3 Code keeps working alongside it.`
                         color: Theme.textMuted
                         font.family: Theme.sans
-                        font.pixelSize: Theme.bodySize
+                        font.size: Theme.bodySize
                         lineHeightMode: Text.FixedHeight
                         lineHeight: Theme.bodyLine
-                        wrapMode: Text.Wrap
+                        wrap: Text.Wrap
                     }
                 }
             }
@@ -643,11 +645,11 @@ PageBase {
                         text: t`HAL-C2 is a fork of T3 Code, standing on the work of its contributors.`
                         color: Theme.onCanvasStrong
                         font.family: Theme.display
-                        font.pixelSize: page.wide ? 22 : 19
+                        font.size: page.wide ? 22 : 19
                         font.weight: Font.DemiBold
                         lineHeightMode: Text.FixedHeight
                         lineHeight: page.wide ? 30 : 26
-                        wrapMode: Text.Wrap
+                        wrap: Text.Wrap
                     }
 
                     Text {
@@ -655,10 +657,10 @@ PageBase {
                         text: t`Browse the repository, inspect the MC releases, or see how HAL-C2 works across multiple providers.`
                         color: Theme.textMuted
                         font.family: Theme.sans
-                        font.pixelSize: Theme.bodySize
+                        font.size: Theme.bodySize
                         lineHeightMode: Text.FixedHeight
                         lineHeight: Theme.bodyLine
-                        wrapMode: Text.Wrap
+                        wrap: Text.Wrap
                     }
 
                     Flow {

@@ -1,4 +1,6 @@
-import QtQuick
+pragma Scripts: JavaScript
+import Ljos.Ui
+import Ljos.Layout
 
 // QML-drawn wireframe mini-mock of a HAL-C2 shell layout in its own palette.
 // Supports: "hal", "minimal", "terminal", "glass", "glass-macos",
@@ -34,7 +36,7 @@ Rectangle {
     width: parent ? parent.width : 240
     height: compact ? 104 : 148
     radius: r
-    color: isDashboard ? bgChrome : bgCanvas
+    fill: isDashboard ? bgChrome : bgCanvas
     border.color: lineColor
     border.width: 1
     clip: true
@@ -47,14 +49,14 @@ Rectangle {
         y: 1
         width: Math.max(0, mock.width - 2)
         height: mock.topH
-        color: mock.isGlass ? "transparent" : mock.bgChrome
+        fill: mock.isGlass ? "transparent" : mock.bgChrome
 
         // Bottom hairline (accent gradient on HAL).
         Rectangle {
             y: parent.height - 1
             width: parent.width
             height: 1
-            color: mock.lineColor
+            fill: mock.lineColor
         }
         Rectangle {
             visible: mock.kind === "hal"
@@ -62,7 +64,7 @@ Rectangle {
             y: parent.height - 1
             width: Math.round(parent.width * 0.45)
             height: 1
-            color: mock.accentColor
+            fill: mock.accentColor
         }
 
         // Terminal status line: wordmark, prompt ❯, counts, model pill.
@@ -75,29 +77,29 @@ Rectangle {
             Rectangle {
                 width: 24
                 height: 6
-                anchors.verticalCenter: parent.verticalCenter
-                color: mock.inkColor
+                Layout.alignment: Align.VCenter
+                fill: mock.inkColor
                 opacity: 0.85
             }
             Text {
                 text: "❯"
                 color: mock.accent3Color
-                font.pixelSize: 10
-                font.bold: true
-                anchors.verticalCenter: parent.verticalCenter
+                font.size: 10
+                font.weight: Font.Bold
+                Layout.alignment: Align.VCenter
             }
             Rectangle {
                 width: 22
                 height: 5
-                anchors.verticalCenter: parent.verticalCenter
-                color: mock.accentColor
+                Layout.alignment: Align.VCenter
+                fill: mock.accentColor
             }
             Rectangle {
                 visible: !mock.compact
                 width: 28
                 height: 5
-                anchors.verticalCenter: parent.verticalCenter
-                color: mock.accent2Color
+                Layout.alignment: Align.VCenter
+                fill: mock.accent2Color
             }
         }
         // Terminal swatch chip on right.
@@ -112,7 +114,7 @@ Rectangle {
                     required property color modelData
                     width: 6
                     height: 6
-                    color: modelData
+                    fill: modelData
                 }
             }
         }
@@ -130,7 +132,7 @@ Rectangle {
                     width: 6
                     height: 6
                     radius: 3
-                    color: modelData
+                    fill: modelData
                     opacity: 0.9
                 }
             }
@@ -142,7 +144,7 @@ Rectangle {
             width: Math.round(mock.width * 0.28)
             height: 6
             radius: 3
-            color: mock.mutedColor
+            fill: mock.mutedColor
             opacity: 0.55
         }
         Rectangle {
@@ -152,7 +154,7 @@ Rectangle {
             width: 14
             height: 10
             radius: 3
-            color: mock.bgSurface
+            fill: mock.bgSurface
             border.color: mock.lineColor
             border.width: 1
         }
@@ -167,14 +169,14 @@ Rectangle {
                 width: 8
                 height: 8
                 radius: 2
-                color: mock.accentColor
+                fill: mock.accentColor
             }
             Rectangle {
                 width: mock.isFolders ? 52 : 34
                 height: 5
                 radius: 2
-                anchors.verticalCenter: parent.verticalCenter
-                color: mock.inkColor
+                Layout.alignment: Align.VCenter
+                fill: mock.inkColor
                 opacity: 0.8
             }
         }
@@ -185,7 +187,7 @@ Rectangle {
             width: 34
             height: 8
             radius: 3
-            color: mock.bgSurface
+            fill: mock.bgSurface
             border.color: mock.lineColor
             border.width: 1
         }
@@ -208,7 +210,7 @@ Rectangle {
             width: Math.max(16, mock.railW)
             height: Math.max(0, parent.height - 8)
             radius: Math.min(8, mock.r)
-            color: mock.bgSurface
+            fill: mock.bgSurface
             border.color: mock.lineColor
             border.width: 1
 
@@ -220,20 +222,20 @@ Rectangle {
                     width: 10
                     height: 10
                     radius: 5
-                    color: mock.accentColor
+                    fill: mock.accentColor
                 }
                 Rectangle {
                     width: 10
                     height: 10
                     radius: 3
-                    color: mock.accent2Color
+                    fill: mock.accent2Color
                     opacity: 0.75
                 }
                 Rectangle {
                     width: 10
                     height: 10
                     radius: 3
-                    color: mock.mutedColor
+                    fill: mock.mutedColor
                     opacity: 0.45
                 }
             }
@@ -247,7 +249,7 @@ Rectangle {
             width: mock.sideW
             height: mock.isDashboard ? Math.max(0, parent.height - 8) : parent.height
             radius: mock.isDashboard ? Math.min(8, mock.r) : 0
-            color: mock.bgSidebar
+            fill: mock.bgSidebar
             border.color: mock.isDashboard ? mock.lineColor : "transparent"
             border.width: mock.isDashboard ? 1 : 0
 
@@ -255,7 +257,7 @@ Rectangle {
             Rectangle {
                 visible: mock.isGlass
                 anchors.fill: parent
-                color: mock.accentColor
+                fill: mock.accentColor
                 opacity: mock.kind === "glass-macos" ? 0.1 : 0.06
             }
 
@@ -265,7 +267,7 @@ Rectangle {
                 x: parent.width - 1
                 width: 1
                 height: parent.height
-                color: mock.lineColor
+                fill: mock.lineColor
             }
 
             // Sidebar rows (threads or folder tree).
@@ -279,7 +281,7 @@ Rectangle {
                     width: parent.width
                     height: mock.compact ? 9 : 11
                     radius: mock.isTerminal ? 0 : 3
-                    color: mock.accentColor
+                    fill: mock.accentColor
                     opacity: 0.24
                     Rectangle {
                         x: 4
@@ -287,7 +289,7 @@ Rectangle {
                         width: Math.round(parent.width * 0.62)
                         height: 4
                         radius: mock.isTerminal ? 0 : 2
-                        color: mock.accentColor
+                        fill: mock.accentColor
                     }
                 }
                 Repeater {
@@ -302,15 +304,15 @@ Rectangle {
                             width: 5
                             height: 5
                             radius: 1
-                            anchors.verticalCenter: parent.verticalCenter
-                            color: index % 2 === 0 ? mock.accent2Color : mock.mutedColor
+                            Layout.alignment: Align.VCenter
+                            fill: index % 2 === 0 ? mock.accent2Color : mock.mutedColor
                         }
                         Rectangle {
                             width: Math.round((parent.width - (mock.isFolders ? 10 : 0)) * (index % 2 === 0 ? 0.8 : 0.6))
                             height: 4
                             radius: mock.isTerminal ? 0 : 2
-                            anchors.verticalCenter: parent.verticalCenter
-                            color: mock.mutedColor
+                            Layout.alignment: Align.VCenter
+                            fill: mock.mutedColor
                             opacity: 0.55
                         }
                     }
@@ -326,7 +328,7 @@ Rectangle {
             width: Math.max(0, parent.width - x - (mock.isDashboard ? 4 : 0))
             height: mock.isDashboard ? Math.max(0, parent.height - 8) : parent.height
             radius: mock.isDashboard ? Math.min(8, mock.r) : 0
-            color: mock.isDashboard ? mock.bgSurface : mock.bgCanvas
+            fill: mock.isDashboard ? mock.bgSurface : mock.bgCanvas
             border.color: mock.isDashboard ? mock.lineColor : "transparent"
             border.width: mock.isDashboard ? 1 : 0
 
@@ -341,7 +343,7 @@ Rectangle {
                     width: Math.round((parent.width - 5) * 0.52)
                     height: mock.compact ? 30 : 42
                     radius: Math.min(6, mock.r)
-                    color: mock.bgChrome
+                    fill: mock.bgChrome
                     opacity: 0.75
                     Rectangle {
                         x: 6
@@ -349,7 +351,7 @@ Rectangle {
                         width: Math.round(parent.width * 0.5)
                         height: 4
                         radius: 2
-                        color: mock.accentColor
+                        fill: mock.accentColor
                     }
                     Rectangle {
                         x: 6
@@ -357,7 +359,7 @@ Rectangle {
                         width: Math.round(parent.width * 0.7)
                         height: 4
                         radius: 2
-                        color: mock.inkColor
+                        fill: mock.inkColor
                         opacity: 0.65
                     }
                 }
@@ -365,15 +367,15 @@ Rectangle {
                     width: Math.round((parent.width - 5) * 0.48)
                     height: mock.compact ? 30 : 42
                     radius: Math.min(6, mock.r)
-                    color: mock.bgChrome
+                    fill: mock.bgChrome
                     opacity: 0.75
                     Row {
                         x: 6
-                        y: parent.height - 14
+                        y: parent.height - 16
                         spacing: 3
-                        Rectangle { width: 8; height: 8; radius: 2; color: mock.accentColor }
-                        Rectangle { width: 8; height: 6; radius: 2; y: 2; color: mock.accent2Color }
-                        Rectangle { width: 8; height: 10; radius: 2; y: -2; color: mock.accent3Color }
+                        Rectangle { width: 8; height: 8; radius: 2; Layout.alignment: Align.Bottom; fill: mock.accentColor }
+                        Rectangle { width: 8; height: 6; radius: 2; Layout.alignment: Align.Bottom; fill: mock.accent2Color }
+                        Rectangle { width: 8; height: 10; radius: 2; Layout.alignment: Align.Bottom; fill: mock.accent3Color }
                     }
                 }
             }
@@ -389,7 +391,7 @@ Rectangle {
                     width: Math.round(parent.width * 0.72)
                     height: mock.compact ? 10 : 14
                     radius: mock.isTerminal ? 0 : 4
-                    color: mock.bgSurface
+                    fill: mock.bgSurface
                     border.color: mock.lineColor
                     border.width: 1
                     Rectangle {
@@ -398,7 +400,7 @@ Rectangle {
                         width: Math.round(parent.width * 0.65)
                         height: 4
                         radius: mock.isTerminal ? 0 : 2
-                        color: mock.inkColor
+                        fill: mock.inkColor
                         opacity: 0.75
                     }
                 }
@@ -407,7 +409,7 @@ Rectangle {
                     width: Math.round(parent.width * 0.88)
                     height: 4
                     radius: mock.isTerminal ? 0 : 2
-                    color: mock.mutedColor
+                    fill: mock.mutedColor
                     opacity: 0.5
                 }
                 Rectangle {
@@ -415,7 +417,7 @@ Rectangle {
                     width: Math.round(parent.width * 0.64)
                     height: 4
                     radius: mock.isTerminal ? 0 : 2
-                    color: mock.mutedColor
+                    fill: mock.mutedColor
                     opacity: 0.4
                 }
             }
@@ -427,7 +429,7 @@ Rectangle {
                 width: Math.max(0, parent.width - 16)
                 height: mock.compact ? 16 : 20
                 radius: mock.isTerminal ? 0 : Math.min(6, mock.r)
-                color: mock.bgSurface
+                fill: mock.bgSurface
                 border.color: mock.lineColor
                 border.width: 1
 
@@ -437,7 +439,7 @@ Rectangle {
                     width: Math.round(parent.width * 0.42)
                     height: 4
                     radius: mock.isTerminal ? 0 : 2
-                    color: mock.mutedColor
+                    fill: mock.mutedColor
                     opacity: 0.45
                 }
                 Rectangle {
@@ -446,7 +448,7 @@ Rectangle {
                     width: 12
                     height: 10
                     radius: mock.isTerminal ? 0 : 3
-                    color: mock.accentColor
+                    fill: mock.accentColor
                 }
             }
         }
@@ -459,19 +461,19 @@ Rectangle {
         y: mock.height - mock.bottomH - 1
         width: Math.max(0, mock.width - 2)
         height: mock.bottomH
-        color: mock.bgChrome
+        fill: mock.bgChrome
 
         Rectangle {
             width: parent.width
             height: 1
-            color: mock.lineColor
+            fill: mock.lineColor
         }
         Row {
             x: 8
             anchors.verticalCenter: parent.verticalCenter
             spacing: 5
-            Rectangle { width: 22; height: 4; radius: 2; color: mock.inkColor; opacity: 0.75 }
-            Rectangle { width: 14; height: 4; radius: 2; color: mock.accentColor }
+            Rectangle { width: 22; height: 4; radius: 2; fill: mock.inkColor; opacity: 0.75 }
+            Rectangle { width: 14; height: 4; radius: 2; fill: mock.accentColor }
         }
         Row {
             x: parent.width - width - 8
@@ -483,7 +485,7 @@ Rectangle {
                     width: 5
                     height: 5
                     radius: 2.5
-                    color: mock.mutedColor
+                    fill: mock.mutedColor
                     opacity: 0.6
                 }
             }
