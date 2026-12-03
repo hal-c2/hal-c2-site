@@ -36,3 +36,5 @@ CodeBlock 1.0 CodeBlock.qml
 ProvidersCard 1.0 ProvidersCard.qml
 ProvidersWorkflows 1.0 ProvidersWorkflows.qml
 DownloadPlatformCard 1.0 DownloadPlatformCard.qml
+FlowNode 1.0 FlowNode.qml
+FlowEditor 1.0 FlowEditor.qml
