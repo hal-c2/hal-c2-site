@@ -36,8 +36,8 @@ CodeBlock 1.0 CodeBlock.qml
 ProvidersCard 1.0 ProvidersCard.qml
 ProvidersWorkflows 1.0 ProvidersWorkflows.qml
 DownloadPlatformCard 1.0 DownloadPlatformCard.qml
-FlowNode 1.0 FlowNode.qml
-FlowEditor 1.0 FlowEditor.qml
+LiveFlowEditor 1.0 LiveFlowEditor.qml
+ToolButton 1.0 ToolButton.qml
 GalleryCode 1.0 GalleryCode.qml
 GalleryMock 1.0 GalleryMock.qml
 GallerySwitcher 1.0 GallerySwitcher.qml

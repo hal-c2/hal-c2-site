@@ -3,7 +3,7 @@ import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
 import Site
-import "FlowGraph.js" as Graph
+import HalC2.Shell as Hal
 
 PageBase {
     id: page
@@ -34,8 +34,8 @@ PageBase {
         { keys: "H", action: t`Collapse or expand a node card` },
         { keys: "Home", action: t`Fit the whole graph into view` },
         { keys: "Box drag", action: t`Box-select multiple nodes on the canvas` },
-        { keys: "Scroll / Ctrl+0", action: t`Stepped zoom and reset view` },
-        { keys: "Ctrl+Z / Shift+Z", action: t`Undo and redo graph edits` },
+        { keys: "Scroll / + −", action: t`Zoom in steps` },
+        { keys: "Ctrl+Z / Ctrl+Shift+Z", action: t`Undo and redo graph edits` },
         { keys: "Drag input socket", action: t`Re-route or pull off an existing wire` }
     ]
 
@@ -132,20 +132,20 @@ PageBase {
     }
 
     // =========================================================================
-    // 2. Live Interactive Mini Node Editor
+    // 2. HAL-C2's own node editor, live (LiveFlowEditor)
     // =========================================================================
     Column {
         width: page.width
         spacing: Theme.s
 
-        FlowEditor {
+        LiveFlowEditor {
             id: liveEditor
             width: page.width
         }
 
         Text {
             width: page.width
-            text: t`Try it right here: drag nodes around, drag a wire between matching sockets (or try mismatched types), click a wire to disconnect it, press Shift+A to add a node, or click Run.`
+            text: Theme.narrow ? t`This is HAL-C2's own node editor, running in the page against a pretend MC. Tap a node to edit it, tap one socket then another to wire them, pinch to zoom, press and hold to add a node, or press Run.` : t`This is HAL-C2's own node editor, running in the page against a pretend MC. Drag nodes, drag a wire between sockets (mismatched types are refused), select one and press X to delete it, Shift+A to add a node, Ctrl+Z to undo, or press Run.`
             color: Theme.textMuted
             font.family: Theme.sans
             font.size: Theme.captionSize
@@ -178,7 +178,7 @@ PageBase {
 
                 Text {
                     width: parent.width
-                    text: t`The full canvas node editor lives in the HAL-C2 desktop app — smooth bezier wires, typed sockets, and fast keyboard controls that stay out of your way.`
+                    text: t`Smooth bezier wires, typed sockets, and keyboard controls that stay out of your way. The same keys work in the editor above and in the HAL-C2 app.`
                     color: Theme.textMuted
                     font.family: Theme.sans
                     font.size: Theme.bodySize
@@ -365,7 +365,7 @@ PageBase {
                 readonly property real cardW: cols === 2 ? Math.floor((width - spacing) / 2) : width
 
                 Repeater {
-                    model: Graph.CATALOGUE
+                    model: Hal.Shell.catalogue
 
                     delegate: Panel {
                         id: catPanel

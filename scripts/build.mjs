@@ -114,7 +114,7 @@ function files(directory, prefix = "") {
     entry.isDirectory() ? files(join(directory, entry.name), `${prefix}${entry.name}/`) : [`${prefix}${entry.name}`],
   );
 }
-const ownModules = ["Site", "Shells"];
+const ownModules = ["Site", "Shells", "HalC2.Shell", "HalC2.Bricks"];
 const paths = files(bundle).filter((path) => path !== "ljos-site.json").sort();
 const imports = new Set();
 for (const path of paths.filter((path) => path.endsWith(".qml"))) {
@@ -148,7 +148,7 @@ writeFileSync(
       ],
       files: paths.map((path) => ({ path, bytes: statSync(join(bundle, path)).size })),
       left_out: [],
-      modules: ownModules.map((module) => ({ module, qmldir: `${module}/qmldir` })),
+      modules: ownModules.map((module) => ({ module, qmldir: `${module.replaceAll(".", "/")}/qmldir` })),
       imports: [...imports].sort(),
       ljos_web: ljosWeb,
     },

@@ -45,11 +45,32 @@ should be none.
 | --- | --- |
 | `bundle/Main.qml` | The application: router, preferences, the page view and every `Contribution` the shells place. |
 | `bundle/Shells/` | The site's shells: `Hal.qml` (the default, every page is prerendered in it), `Terminal.qml`, `Glass.qml`, `Dashboard.qml`. Each is a root `Rectangle` with `objectName: "<name>Shell"`, a `property var site` and `Slot { name: "site.…" }` items where the site's pieces go. |
+| `bundle/HalC2/Bricks/` | HAL-C2's own QML (the node editor, its inspector and add menu, and what they use), copied at `hal-c2.sha` by `mise run vendor-hal-c2`. Do not edit: change it in HAL-C2 and copy it again. |
+| `bundle/HalC2/Shell/` | The site's stand-in for HAL-C2's `Shell` and `Theme` singletons: `flows.js` does what the MC does to one flow held in the page, `Theme` maps HAL-C2's colour roles onto the site's `Theme`. `nodeTypes.js` is generated with the bricks. |
 | `bundle/Site/` | Pages (`Landing`, `ProvidersPage`, `ShellsPage`, `PluginsPage`, `FlowsPage`, `DownloadPage`) and the pieces they share (`Theme`, `Heading`, `Panel`, `FeatureCard`, `LinkButton`, `Rise`, `PageBase`, `Footer`). |
 | `bundle/tokens.js` | Colour, type and shape tokens for each look (`hal`, `terminal`, `glass`, `dashboard`), light and dark. `Theme` reads the shown shell's. |
 | `bundle/assets/` | Brand, fonts, provider logos (`harnesses/`), screenshots (`shots/`), the page head and `looks.css`. |
 | `excerpts/` | Real source shown on the site: each file becomes `Excerpts.<camelName>` (see below). |
 | `scripts/build.mjs` | The build: titles and descriptions per route, manifest, head, sitemap, 404. |
+
+## HAL-C2's own QML
+
+`/flows/` runs HAL-C2's real node editor (`LiveFlowEditor` places it),
+not a drawing of one. The bricks are copied, unchanged, from a HAL-C2
+checkout at the commit `hal-c2.sha` names:
+
+```sh
+git -C ~/dev/hal-c2 rev-parse origin/main > hal-c2.sha   # or another branch
+mise run vendor-hal-c2                                   # HAL_C2_DIR names another checkout
+```
+
+It reads git objects only, so the checkout is left as it is, and the
+copies are committed, so a build (and CI) needs no HAL-C2. The bricks
+talk to `HalC2.Shell`: they read `Shell.state.flows` (the shape the MC's
+flows controller publishes) and send `Shell.dispatch("flow.…", payload)`.
+The stand-in answers those in `bundle/HalC2/Shell/flows.js`; when HAL-C2
+changes that protocol, change it there. The bricks are written in
+QtQuick's API, which builds beside the site's Ljós API.
 
 ## Writing QML for this site
 
