@@ -1,6 +1,6 @@
 import { join } from "node:path";
 import { createRequire } from "node:module";
-const require = createRequire(join(process.env.LJOS_WEB_DIR ?? join(process.env.HOME, "dev/ljos-web"), "packages/runtime/package.json"));
+const require = createRequire(join(process.env.LJOS_WEB_DIR ?? join(import.meta.dirname, "../.ljos-web"), "packages/runtime/package.json"));
 const { chromium } = require("@playwright/test");
 const [,, base, outDir, ...routes] = process.argv;
 const browser = await chromium.launch();

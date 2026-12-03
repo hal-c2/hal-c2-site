@@ -5,9 +5,9 @@
 // own example shells, wearing their themes.
 //
 // ljos-web is not a package this repository installs: it is a checkout
-// at the commit `ljos-web.sha` names, which LJOS_WEB_DIR points at
-// (~/dev/ljos-web by default), built once (`cargo build -p qmlc`, then
-// `vp install` there). CI checks it out at the pin.
+// at the commit `ljos-web.sha` names, in .ljos-web (`mise run ljos-web`
+// clones and builds it; `mise run build` runs that first), or wherever
+// LJOS_WEB_DIR points. CI checks it out at the pin.
 import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -16,9 +16,11 @@ import { basename, dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const ljos = resolve(process.env.LJOS_WEB_DIR ?? join(process.env.HOME ?? "", "dev/ljos-web"));
+// .ljos-web is the checkout `mise run ljos-web` keeps at the pin; LJOS_WEB_DIR
+// names another.
+const ljos = resolve(process.env.LJOS_WEB_DIR ?? join(here, ".ljos-web"));
 const runtime = join(ljos, "packages/runtime");
-if (!existsSync(join(runtime, "site.js"))) throw new Error(`hal-c2.ai: no ljos-web at ${ljos} (set LJOS_WEB_DIR)`);
+if (!existsSync(join(runtime, "site.js"))) throw new Error(`hal-c2.ai: no ljos-web at ${ljos} (run \`mise run ljos-web\`, or set LJOS_WEB_DIR)`);
 const { buildSite } = await import(pathToFileURL(join(runtime, "site.js")).href);
 const { highlight } = await import(pathToFileURL(join(runtime, "markdown.js")).href);
 
@@ -125,7 +127,13 @@ try {
   ljosWeb = execSync("git rev-parse HEAD", { cwd: ljos, encoding: "utf8" }).trim();
 } catch { /* a tarball: no commit to name */ }
 const pinned = existsSync(join(here, "ljos-web.sha")) ? readFileSync(join(here, "ljos-web.sha"), "utf8").trim() : "";
-if (pinned && pinned !== ljosWeb) console.warn(`hal-c2.ai: building with ljos-web ${ljosWeb.slice(0, 10)}, but ljos-web.sha pins ${pinned.slice(0, 10)}`);
+// Another commit of ljos-web can fail in ways that have nothing to do with
+// the site, so it is refused unless LJOS_WEB_DIR names it on purpose.
+if (pinned && pinned !== ljosWeb) {
+  const said = `hal-c2.ai: ljos-web at ${ljos} is at ${ljosWeb.slice(0, 10)}, but ljos-web.sha pins ${pinned.slice(0, 10)}`;
+  if (!process.env.LJOS_WEB_DIR) throw new Error(`${said} (run \`mise run ljos-web\`)`);
+  console.warn(`${said}: building with it, as LJOS_WEB_DIR asks`);
+}
 writeFileSync(
   join(bundle, "ljos-site.json"),
   `${JSON.stringify(

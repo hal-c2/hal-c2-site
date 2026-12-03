@@ -10,11 +10,19 @@ Dashboard from the header and the same page is reframed and restyled.
 ## Build
 
 ```sh
-# ljos-web checked out at the commit in ljos-web.sha, built once:
-#   cargo build --bin qmlc && mise run build:wasm-compiler && mise run build:kernel && pnpm install
-LJOS_WEB_DIR=~/dev/ljos-web npm run build        # -> dist/
-node scripts/serve.mjs dist 4533                  # http://127.0.0.1:4533/
+mise run build     # -> dist/
+mise run serve     # http://127.0.0.1:4533/
 ```
+
+The build runs on ljos-web at the commit `ljos-web.sha` names.
+`mise run build` first runs `mise run ljos-web`, which keeps a checkout
+at that commit in `.ljos-web/` and builds it (qmlc, the compiler in the
+page, the kernel, `pnpm install`). The first run clones (from
+`~/dev/ljos-web` when it is a clone, whatever branch it is on, otherwise
+GitHub; `LJOS_WEB_SOURCE` names another) and takes some minutes; after
+that it is a moment. To build on another ljos-web on purpose, set
+`LJOS_WEB_DIR`: the build then warns that it is not the pin instead of
+refusing.
 
 `LJOS_SITE_OUT` builds somewhere other than `dist/`. A build takes
 about 15 s and fails on any QML error, with the file and line.
@@ -25,7 +33,7 @@ a screen at a time and shoots each as `name-1.png`, `name-2.png`, …:
 
 ```sh
 SCHEMES=dark,light SHELL_PICK=glass STEPS=2 \
-  node scripts/shot.mjs http://127.0.0.1:4533 /tmp/shots / /shells/
+  node scripts/shot.mjs http://127.0.0.1:4533 /tmp/shots / /shells/   # or: mise run shots -- /tmp/shots /
 ```
 
 It prints the page's console errors and warnings under each file: there
