@@ -29,3 +29,8 @@ ShellsPage 1.0 ShellsPage.qml
 PluginsPage 1.0 PluginsPage.qml
 FlowsPage 1.0 FlowsPage.qml
 DownloadPage 1.0 DownloadPage.qml
+GalleryCode 1.0 GalleryCode.qml
+GalleryMock 1.0 GalleryMock.qml
+GallerySwitcher 1.0 GallerySwitcher.qml
+GalleryExampleCard 1.0 GalleryExampleCard.qml
+PluginSlotsDiagram 1.0 PluginSlotsDiagram.qml

@@ -1,0 +1,29 @@
+{
+  "id": "code-review",
+  "name": "Code Review",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "An agent reviews pull requests, and you decide what reaches GitHub.",
+  "icon": "assets/icon.svg",
+  "permissions": [
+    {
+      "id": "pullRequests:write",
+      "reason": "To post a review when you publish one, or automatically if you choose that."
+    },
+    {
+      "id": "threads:create",
+      "reason": "Each review is a thread in which your chosen agent reviews the pull request."
+    },
+    {
+      "id": "agentTools",
+      "reason": "The reviewing agent reports its verdict and comments through a tool of this plugin."
+    }
+  ],
+  "contributes": {
+    "pages": [{ "id": "reviews", "title": "Reviews", "qml": "ui/ReviewsPage.qml" }],
+    "threadKinds": [
+      { "kind": "review", "label": "Review", "header": "ui/ReviewHeader.qml" }
+    ],
+    "settingsPage": "ui/ReviewSettings.qml"
+  }
+}
