@@ -18,6 +18,15 @@ for (const scheme of schemes) for (const s of sizes) for (const r of routes) {
   await page.waitForTimeout(Number(process.env.WAIT ?? 2500));
   const name = `${outDir}/${(r.replaceAll("/", "_") || "_")}${shell ? "-" + shell : ""}-${s.name}-${scheme}.png`;
   await page.screenshot({ path: name, fullPage: process.env.FULL === "1" });
+  // The page scrolls inside the app, not the document: STEPS=n wheels down a
+  // screen at a time and shoots each, as name-1.png, name-2.png, ...
+  const steps = Number(process.env.STEPS ?? 0);
+  await page.mouse.move(s.width / 2, s.height / 2);
+  for (let i = 1; i <= steps; i++) {
+    await page.mouse.wheel(0, s.height - 120);
+    await page.waitForTimeout(900);
+    await page.screenshot({ path: name.replace(/\.png$/, `-${i}.png`) });
+  }
   console.log(name, errs.length ? "\n  " + errs.slice(0, 8).join("\n  ") : "");
   await ctx.close();
 }

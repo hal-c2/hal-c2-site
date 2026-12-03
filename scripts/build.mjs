@@ -42,12 +42,12 @@ const pages = [
   {
     route: "/",
     title: "HAL-C2 — the control plane for coding agents",
-    description: "HAL-C2 is an open-source desktop app for running coding agents side by side: every provider in one place, a shell you can rewrite live, plugins and a node editor for flows.",
+    description: "HAL-C2 is an open-source control plane for coding agents on your own machines: every provider you already pay for in one place, a desktop shell you can rewrite live, plugins, and flows with a node editor.",
   },
   {
     route: "/providers/",
     title: `Providers${after}`,
-    description: "Claude, Codex, Gemini, Cursor, OpenCode, Grok and more in one app: pick a provider and model per thread, delegate across them, keep every conversation in one place.",
+    description: "Claude Code, Codex, Cursor, Grok Build, OpenCode, Antigravity, Pi and any ACP Registry agent: pick per thread, switch mid-thread with a handoff, and delegate across providers.",
   },
   {
     route: "/shells/",
@@ -57,17 +57,17 @@ const pages = [
   {
     route: "/plugins/",
     title: `Plugins${after}`,
-    description: "Extend HAL-C2 with plugins: add pages, tools, panels and actions, with the same blocks the app is built from.",
+    description: "Extend HAL-C2 from a one-file QML widget up to server plugins that add pages, agent tools and flow nodes, each permission granted by you.",
   },
   {
     route: "/flows/",
     title: `Flows${after}`,
-    description: "The node editor: wire agents, tools and checks into flows you can see, run and change, right inside HAL-C2.",
+    description: "Flows are graphs of typed nodes that run on your machine: triggers, agents, state and effects, now with a Blender-style canvas node editor.",
   },
   {
     route: "/download/",
     title: `Download${after}`,
-    description: "Get HAL-C2 for Linux, macOS and Windows. Open source, free to use, and bring your own providers.",
+    description: "Get HAL-C2: the MC server for macOS (Apple Silicon) and Linux, and desktop, terminal and phone clients built from source. Open source and early.",
   },
 ];
 

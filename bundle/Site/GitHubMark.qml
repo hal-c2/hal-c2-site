@@ -24,7 +24,7 @@ Rectangle {
 
     activeFocusOnTab: true
     Accessible.role: Accessible.Link
-    Accessible.name: t`Ljós on GitHub`
+    Accessible.name: t`HAL-C2 on GitHub`
     Accessible.onPressAction: () => Nav.go(link.href)
     Keys.onPressed: (event) => {
         if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
