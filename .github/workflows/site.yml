@@ -1,0 +1,72 @@
+name: site
+
+# A pull request builds the site and never deploys. A push to main
+# builds it and deploys it to GitHub Pages at hal-c2.ai (the build
+# writes the CNAME). workflow_dispatch deploys main again by hand.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - id: ljos
+        run: echo "sha=$(tr -d '[:space:]' < ljos-web.sha)" >> "$GITHUB_OUTPUT"
+      # ljos-web at the commit the site is written against: its compiler
+      # (qmlc) prerenders every page, and its runtime runs them.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          repository: hal-c2/ljos-web
+          ref: ${{ steps.ljos.outputs.sha }}
+          path: ljos-web
+      - uses: jdx/mise-action@6612f0ef07ed2a736cd1e00a94a065522dd41195 # v5.2.5
+        with:
+          version: 2026.9.9
+          working_directory: ljos-web
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: ljos-web
+      - name: Build ljos-web (qmlc, the compiler in the page, the kernel)
+        working-directory: ljos-web
+        run: |
+          git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
+          cargo build --bin qmlc --locked
+          mise run build:wasm-compiler
+          mise run build:kernel
+          pnpm install --frozen-lockfile
+      - name: Build hal-c2.ai
+        run: node scripts/build.mjs
+        env:
+          LJOS_WEB_DIR: ${{ github.workspace }}/ljos-web
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

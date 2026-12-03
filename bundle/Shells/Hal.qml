@@ -25,6 +25,15 @@ Rectangle {
     readonly property bool menuOpen: site ? site.menuOpen && !wide : false
     // A page is this wide at most here: a front page has the room.
     readonly property int pageWidest: 1200
+    // Escape closes the phone menu: the shell takes focus when it opens.
+    onMenuOpenChanged: {
+        if (menuOpen)
+            shell.forceActiveFocus();
+    }
+    Keys.onEscapePressed: {
+        if (shell.menuOpen && shell.site)
+            shell.site.menuOpen = false;
+    }
     // The header's row stands over the page's column, so the name lines
     // up with the page's left edge and the choices with its right.
     readonly property int inset: !wide ? gutter : Math.max(gutter, Math.round((width - pageWidest) / 2))

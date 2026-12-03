@@ -19,11 +19,12 @@ node scripts/serve.mjs dist 4533                  # http://127.0.0.1:4533/
 `LJOS_SITE_OUT` builds somewhere other than `dist/`. A build takes
 about 15 s and fails on any QML error, with the file and line.
 
-Screenshots at 1440×900 and 390×844 (and optionally one shell, or full
-page):
+Screenshots at 1440×900 and 390×844 (and optionally one shell). The
+page scrolls inside the app, not the document, so `STEPS=n` wheels down
+a screen at a time and shoots each as `name-1.png`, `name-2.png`, …:
 
 ```sh
-SCHEMES=dark,light SHELL_PICK=glass FULL=1 \
+SCHEMES=dark,light SHELL_PICK=glass STEPS=2 \
   node scripts/shot.mjs http://127.0.0.1:4533 /tmp/shots / /shells/
 ```
 
@@ -79,4 +80,8 @@ should be none.
 
 ## Deploy
 
-GitHub Pages from `.github/workflows/site.yml`; `CNAME` is `hal-c2.ai`.
+GitHub Pages from `.github/workflows/site.yml`: a pull request builds,
+a push to `main` builds and deploys. The workflow checks out
+`hal-c2/ljos-web` at `ljos-web.sha` and builds it first. The build writes
+`CNAME` (`hal-c2.ai`, from `LJOS_SITE_ORIGIN`). To move the site to a
+newer ljos-web, change `ljos-web.sha` and check the build and shots.

@@ -1,0 +1,16 @@
+# The site's own tasks. ljos-web (LJOS_WEB_DIR, ~/dev/ljos-web by
+# default) brings its own tools; this only needs Node.
+[tools]
+node = "24.21.0"
+
+[tasks.build]
+description = "Build the site into dist/"
+run = "node scripts/build.mjs"
+
+[tasks.serve]
+description = "Serve dist/ at http://127.0.0.1:4533/"
+run = "node scripts/serve.mjs dist 4533"
+
+[tasks.shots]
+description = "Screenshot routes of a running site: mise run shots -- <out dir> / /shells/"
+run = "node scripts/shot.mjs http://127.0.0.1:4533"

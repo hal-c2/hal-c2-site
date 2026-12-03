@@ -233,9 +233,11 @@ var glassDark = {
     border: "#6c6c72",
     divider: "#2c2c2f",
     focus: "#409cff",
-    accent: "#0a84ff",
-    accentHover: "#3d9bff",
-    accentPressed: "#0070dc",
+    // #0a84ff is macOS's dark accent, but white on it is 3.6:1: a
+    // shade darker keeps button labels at 4.5:1 and still reads on the canvas.
+    accent: "#0073e6",
+    accentHover: "#0066d6",
+    accentPressed: "#005bbf",
     textOnAccent: "#ffffff",
     text: "#ececee",
     textMuted: "#a1a1a8",
