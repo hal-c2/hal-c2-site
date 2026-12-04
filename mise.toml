@@ -13,6 +13,11 @@ description = "Build the site into dist/"
 depends = ["ljos-web"]
 run = "node scripts/build.mjs"
 
+[tasks.check]
+description = "Run every page of dist/ in a browser; any error or console warning fails"
+depends = ["ljos-web"]
+run = "node scripts/check.mjs"
+
 [tasks.vendor-hal-c2]
 description = "Copy HAL-C2's node editor bricks and node types at hal-c2.sha into bundle/HalC2/ (reads ~/dev/hal-c2, or HAL_C2_DIR)"
 run = "node scripts/vendor-hal-c2.mjs"

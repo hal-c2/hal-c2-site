@@ -49,6 +49,16 @@ jobs:
         run: node scripts/build.mjs
         env:
           LJOS_WEB_DIR: ${{ github.workspace }}/ljos-web
+      # A page is written to HTML when it is built and only throws once it
+      # runs: every page runs in Chromium, and any error or console warning
+      # fails the build before anything deploys.
+      - name: Install Chromium
+        working-directory: ljos-web
+        run: pnpm --filter ljos-web exec playwright install --with-deps chromium
+      - name: Run every page in a browser
+        run: node scripts/check.mjs
+        env:
+          LJOS_WEB_DIR: ${{ github.workspace }}/ljos-web
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
