@@ -1,16 +1,11 @@
 import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
-import Ljos.Core as LjosCore
 import Site
 import Shells
 import Ljos.Blocks
 import "nav.js" as Nav
-import "shells.js" as Frames
-import "Shells/later.js" as Later
-import "Site/later.js" as SiteLater
 import "site.ts" as S
-import "kept.ts" as Kept
 
 // hal-c2.ai: the site's state and its pieces, and the shell that places
 // them. Which page is shown is Ljós's router's to say, starting at the
@@ -18,18 +13,11 @@ import "kept.ts" as Kept
 // page of HTML, and a link is a navigation to it.
 //
 // The state is blocks: the Router (where the reader is and how they
-// move) and the Preferences (scheme, motion, shell), and the page itself
-// (Site/PageView.qml). The pieces a shell shows (the name, where to go,
-// the page, the reader's choices) are contributions to slots named
-// `site.*`; the shell (Shells/) only says where each goes. That is
-// HAL-C2's own design: its shell.qml is swapped live and the app's
-// pieces move into the new one. So here too a shell is swapped live and
-// the page and the reader's place on it stay: the page is made once,
-// here, and moves into whichever shell is shown.
-//
-// Every page is written in the HAL shell, the one a reader with no
-// script gets; another kept shell is put in once the page has been
-// taken over (shells.js, assets/head.html).
+// move) and the Preferences (scheme, motion), and the page itself
+// (Site/PageView.qml). The pieces the shell shows (the name, where to
+// go, the page, the reader's choices) are contributions to slots named
+// `site.*`; the shell (Shells/Hal.qml) only says where each goes, as
+// HAL-C2's own shell.qml does.
 Rectangle {
     id: main
 
@@ -51,65 +39,9 @@ Rectangle {
     function closeMenu(): void {
         main.menuOpen = false;
     }
-    // How long the page took to be taken over, in ms (-1 until it has):
-    // what a status line says.
-    property int hydratedIn: -1
-    readonly property bool hydrated: hydratedIn >= 0
-    // How far down the page the reader is: a shell's status line or
-    // scroll gauge reads it.
-    readonly property real pageOffset: pageView.contentY
-    readonly property real pageLength: Math.max(1, pageView.contentHeight - pageView.height)
-
-    // Where the page is put: the item the shown shell's `site.page` slot
-    // holds; until a shell is in, this item itself.
+    // Where the page is put: the item the shell's `site.page` slot
+    // holds; until the shell is in, this item itself.
     property Item pageHost: main
-    // The shell framing the page, by name.
-    property string framed: "hal"
-    // A kept shell is put in once the page has been taken over; the page
-    // the head script held back is shown once it is (shells.js `shown`).
-    property bool revealing: false
-    // Which shell is in, by its name ("hal", "terminal", "glass",
-    // "dashboard"): said on the page's root (shells.js `showing`), so a
-    // stylesheet, a test or an agent driving the page knows what frames it.
-    readonly property string showing: loader.item !== null ? loader.item.objectName.replace(/Shell$/, "") : ""
-    // The page dresses in the look of the shell that frames it (Theme
-    // `shell`), and the HTML around it in that look's colours.
-    onShowingChanged: {
-        if (main.showing === "")
-            return;
-        Theme.shell = main.showing;
-        Frames.showing(main.showing);
-    }
-
-    // What a shell keeps of its own (a collapsed sidebar, a widget's
-    // tab), by its objectName: a shell made again on coming back to it
-    // puts it back.
-    function keep(name: string, state: unknown): void {
-        Kept.keep(name, state);
-    }
-    function kept(name: string): unknown {
-        return Kept.kept(name);
-    }
-
-    // The shell shown: as one view transition where the browser has
-    // them (a rise, a brief flicker for Terminal, or with reduced motion
-    // a crossfade), else faded in.
-    function frame(name: string): void {
-        if (!main.hydrated || name === main.framed) {
-            main.framed = name;
-            return;
-        }
-        const moved = Frames.swap((): bool => {
-            // Asked for again meanwhile: the later ask stands.
-            if (sitePreferences.shown !== name)
-                return false;
-            pageView.hold();
-            main.framed = name;
-            return true;
-        }, sitePreferences.calm ? "calm" : name === "terminal" ? "glitch" : "rich");
-        if (!moved)
-            fadeIn.armed = true;
-    }
 
     Router {
         id: siteRouter
@@ -124,61 +56,12 @@ Rectangle {
         // Set by the change, not by a Binding: every page would load
         // that type for this one property.
         onWideChanged: Theme.narrow = !sitePreferences.wide
-        onShownChanged: main.frame(sitePreferences.shown)
     }
 
     Component.onCompleted: {
         SiteState.site = main;
         Theme.narrow = !sitePreferences.wide;
         siteRouter.start();
-        Frames.whenHydrated((ms: number): void => {
-            main.hydratedIn = ms;
-            const kept = Frames.picked();
-            // The head's watchdog has shown the page as written already:
-            // the reader is reading the HAL shell, which stays on this
-            // page (the pick is still kept for the next).
-            if (kept !== "" && kept !== sitePreferences.shell && !Frames.late()) {
-                main.revealing = true;
-                sitePreferences.shell = kept;
-                Frames.whenLate((): void => main.late());
-            } else {
-                main.settle();
-            }
-        });
-    }
-
-    // A swap waiting for its shell to come is let go: the browser shows
-    // the page again (shells.js `swap`).
-    function letGo(): void {
-        Frames.arrive();
-    }
-    // The page is the reader's: shown, its kept shell in.
-    function settle(): void {
-        Frames.shown();
-    }
-    // The head's watchdog showed the page while the kept shell was still
-    // on its way: what the reader sees is the HAL shell, so the kept one
-    // is not put over it, which would be the very jump the page was held
-    // back to spare them.
-    function late(): void {
-        if (!main.revealing)
-            return;
-        main.letGo();
-        fadeIn.armed = false;
-        main.framed = "hal";
-        sitePreferences.shell = "hal";
-        main.revealing = false;
-    }
-
-    // Ljós's own controls draw in the site's colours (Site/ControlsLook.qml)
-    // from the first time the site shows one: another shell, or the
-    // shell choices. Once made it stays.
-    property bool controlsShown: false
-    readonly property bool framesControls: framed !== "hal"
-    onFramesControlsChanged: if (framesControls) controlsShown = true
-    Loader {
-        active: main.controlsShown
-        source: SiteLater.controlsLook
     }
 
     Keys.onEscapePressed: main.menuOpen = false
@@ -232,7 +115,7 @@ Rectangle {
         parent: main.pageHost
         router: siteRouter
         wide: sitePreferences.wide && pageView.width >= 720
-        widest: S.widestIn(loader.item) ?? Theme.pageWidth
+        widest: frame.pageWidest
     }
 
     // The pieces, by the slot each goes in. One that fills its place
@@ -347,25 +230,6 @@ Rectangle {
         }
     }
     Contribution {
-        slot: "site.switcher"
-        delegate: Component {
-            ShellSwitcher {
-                preferences: sitePreferences
-                onChoosing: main.controlsShown = true
-            }
-        }
-    }
-    Contribution {
-        slot: "site.switcher.compact"
-        delegate: Component {
-            ShellSwitcher {
-                compact: true
-                preferences: sitePreferences
-                onChoosing: main.controlsShown = true
-            }
-        }
-    }
-    Contribution {
         slot: "site.preferences"
         delegate: Component {
             Row {
@@ -386,64 +250,11 @@ Rectangle {
         }
     }
 
-    // The shells the site ships. HAL, the one every page is written in,
-    // is given the site here; the others come when first picked
-    // (Shells/later.js) and are given it once they are in. Ljós on the
-    // desktop takes a shell by its address alone.
-    readonly property unknown hal: App.platform.os === "wasm" ? halShell : LjosCore.url("Shells/Hal.qml")
-    Component {
-        id: halShell
-        Hal {
-            site: main
-        }
-    }
-
-    ShellLoader {
-        id: loader
+    // The shell: where each piece goes.
+    Hal {
+        id: frame
+        site: main
         width: main.width
         height: main.height
-        source: Later.source(main.framed, main.hal)
-        // A shell that does not come up gives way to the one every page
-        // is written in.
-        fallback: Later.source("hal", main.hal)
-
-        onItemChanged: {
-            if (loader.item === null)
-                return;
-            S.hand(loader.item, main);
-            main.letGo();
-            if (fadeIn.armed) {
-                fadeIn.armed = false;
-                fadeIn.target = loader.item;
-                fadeIn.restart();
-            }
-            if (main.revealing) {
-                main.revealing = false;
-                LjosCore.later(main.settle);
-            }
-        }
-    }
-
-    // A browser without view transitions: the new shell fades in, as
-    // with reduced motion; there is no picture of the last one to move.
-    NumberAnimation {
-        id: fadeIn
-        property bool armed: false
-        property: "opacity"
-        from: 0
-        to: 1
-        duration: Theme.enterPanel
-        easing.type: Easing.OutCubic
-    }
-
-    // Said once a swap is done, where a reader listens.
-    Connections {
-        target: sitePreferences
-        function onShellChanged(): void {
-            if (main.hydrated && !main.revealing) {
-                const shell = sitePreferences.labelOf(sitePreferences.shell);
-                Accessible.announce(t`Switched to ${shell}. Your place on the page is kept.`);
-            }
-        }
     }
 }

@@ -37,9 +37,3 @@ function pageOf(route) {
     }
     return "";
 }
-
-// Ljós's own controls in the site's colours (Site/ControlsLook.qml), and
-// the shell switcher's popover drawn with them: each comes the first time
-// it is wanted.
-var shellChoices = browser ? function () { return import("./ShellChoices.qml"); } : fileAt("ShellChoices");
-var controlsLook = browser ? function () { return import("./ControlsLook.qml"); } : fileAt("ControlsLook");

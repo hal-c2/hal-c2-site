@@ -661,11 +661,11 @@ export function catalogue(groups: readonly Group[]): readonly Catalogued[] {
     })).filter((g) => g.nodes.length > 0)
 }
 
-// Shell.state, as the bricks read it: only `flows` answers here.
+// Shell.state, as the bricks read it: `flows` from here, and the rest of
+// what the controllers publish from demo.ts.
 export interface State {
     readonly flows: Published
-    readonly layout: { readonly [key: string]: unknown }
-    readonly projectIcons: { readonly [key: string]: unknown }
+    readonly [slice: string]: unknown
 }
 
 // An action as the page sent it, for the page to show.
