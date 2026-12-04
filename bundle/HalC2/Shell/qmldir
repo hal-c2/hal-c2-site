@@ -1,3 +1,36 @@
 module HalC2.Shell
 singleton Shell 1.0 Shell.qml
 singleton Theme 1.0 Theme.qml
+singleton Terminals 1.0 Terminals.qml
+singleton Keybindings 1.0 Keybindings.qml
+singleton Settings 1.0 Settings.qml
+singleton Themes 1.0 Themes.qml
+singleton Threads 1.0 Threads.qml
+singleton Panel 1.0 Panel.qml
+singleton PaletteModel 1.0 PaletteModel.qml
+singleton Runtime 1.0 Runtime.qml
+DeviceScreen 1.0 DeviceScreen.qml
+CodeHighlighter 1.0 CodeHighlighter.qml
+ComposerHighlighter 1.0 ComposerHighlighter.qml
+singleton Spaces 1.0 Spaces.qml
+SpaceRows 1.0 SpaceRows.qml
+singleton Browser 1.0 Browser.qml
+singleton PreviewAutomation 1.0 PreviewAutomation.qml
+singleton Diagrams 1.0 Diagrams.qml
+LocalFolderModel 1.0 LocalFolderModel.qml
+BrowserPage 1.0 BrowserPage.qml
+ThreadDevices 1.0 ThreadDevices.qml
+DeviceTab 1.0 DeviceTab.qml
+DeviceTools 1.0 DeviceTools.qml
+singleton McPlugins 1.0 McPlugins.qml
+singleton Onboarding 1.0 Onboarding.qml
+TimelineModel 1.0 TimelineModel.qml
+AgentsModel 1.0 AgentsModel.qml
+DiffModel 1.0 DiffModel.qml
+ThreadPreviews 1.0 ThreadPreviews.qml
+ThreadPullRequests 1.0 ThreadPullRequests.qml
+PullRequestReview 1.0 PullRequestReview.qml
+PullRequestLinkPreviews 1.0 PullRequestLinkPreviews.qml
+PullRequestThreadLinks 1.0 PullRequestThreadLinks.qml
+ThreadDiff 1.0 ThreadDiff.qml
+WorkspaceFiles 1.0 WorkspaceFiles.qml

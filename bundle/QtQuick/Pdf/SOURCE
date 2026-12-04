@@ -1,0 +1,2 @@
+The site's stand-in for QtQuick.Pdf, which ljos-web does not provide:
+HAL-C2's document viewer compiles against it, and shows no pages.

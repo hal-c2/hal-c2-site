@@ -1,0 +1,4 @@
+HAL-C2 01c608f6a5537b20285927ee483069fea4532f05
+apps/mobile-qt/tests/imports/HalC2/Shell
+Copied by scripts/vendor-hal-c2.mjs; change them in HAL-C2, not here.
+All but Shell.qml, Theme.qml and the scripts beside them, which are the site's.

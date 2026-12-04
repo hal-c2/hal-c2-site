@@ -1,0 +1,59 @@
+import QtQuick
+import QtQuick.Controls.Basic
+import QtQuick.Layouts
+import HalC2.Shell
+
+// Frameless window chrome for rices that want a separate title row: drag
+// anywhere, double-click to maximize, window buttons on the platform's usual
+// side. DefaultShell folds these into its header strip instead.
+Rectangle {
+    id: bar
+
+    required property Window window
+
+    readonly property bool controlsOnLeft: Qt.platform.os === "osx"
+    readonly property color foreground: Theme.palette.color("text", "#e4e4e7")
+
+    implicitHeight: Theme.control.lg + Theme.space.xs
+    color: Theme.palette.color("chrome", "#141416")
+
+    DragHandler {
+        target: null
+        grabPermissions: PointerHandler.CanTakeOverFromAnything
+        onActiveChanged: if (active)
+            bar.window.startSystemMove()
+    }
+
+    TapHandler {
+        // ljos-allow(focus-pointer-only): a double click on the title bar is the pointer's shortcut for the window controls' Maximize button, which the keyboard reaches
+        onDoubleTapped: bar.window.visibility === Window.Maximized ? bar.window.showNormal() : bar.window.showMaximized()
+    }
+
+    RowLayout {
+        anchors.fill: parent
+        spacing: 0
+
+        WindowControls {
+            visible: bar.controlsOnLeft
+            window: bar.window
+            buttonHeight: bar.implicitHeight
+        }
+
+        Label {
+            Layout.fillWidth: true
+            Layout.leftMargin: Theme.space.md
+            Layout.rightMargin: Theme.space.md
+            text: bar.window.title
+            color: bar.foreground
+            font.pixelSize: Theme.type.meta.size
+            elide: Text.ElideRight
+            horizontalAlignment: Text.AlignHCenter
+        }
+
+        WindowControls {
+            visible: !bar.controlsOnLeft
+            window: bar.window
+            buttonHeight: bar.implicitHeight
+        }
+    }
+}
