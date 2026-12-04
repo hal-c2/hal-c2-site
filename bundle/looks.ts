@@ -77,5 +77,4 @@ export interface Look {
     readonly fonts: Fonts;
     readonly type: TypeSteps;
     readonly shape: Shape;
-    // A live device is a mission console (tokens.js says what that is).
 }

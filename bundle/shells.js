@@ -95,6 +95,9 @@ function alive(root) {
     return count;
 }
 
+// Swaps begun so far: the newest is the one whose `kind` the page wears.
+var swaps = 0;
+
 // Swaps the shell (`change()`, which sets what the loader shows) as one
 // view transition where the browser has them: the old shell's picture
 // gives way to the new one's, which the page's styles move (assets/
@@ -112,6 +115,7 @@ function swap(change, kind) {
         change();
         return false;
     }
+    var mine = ++swaps;
     root.dataset.ljosSwap = kind;
     var transition = document.startViewTransition(function () {
         if (change() === false)
@@ -132,11 +136,13 @@ function swap(change, kind) {
             };
         });
     });
-    transition.finished.then(function () {
-        delete root.dataset.ljosSwap;
-    }, function () {
-        delete root.dataset.ljosSwap;
-    });
+    // A later swap (even of the same kind) has set the page's kind for
+    // itself by the time this one is skipped or done; leave that one be.
+    function cleared() {
+        if (swaps === mine)
+            delete root.dataset.ljosSwap;
+    }
+    transition.finished.then(cleared, cleared);
     return true;
 }
 

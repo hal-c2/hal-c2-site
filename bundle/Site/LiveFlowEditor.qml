@@ -84,7 +84,7 @@ Rectangle {
                 ToolButton {
                     label: t`+ Add`
                     hint: "Shift+A"
-                    onActivated: editor.openAddMenu()
+                    onActivated: editor.openAddMenu(point(editor.width / 2, editor.height / 2))
                 }
                 ToolButton {
                     label: t`Undo`
