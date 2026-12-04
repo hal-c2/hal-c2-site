@@ -50,10 +50,8 @@ const HYDRATED = 30000;
 // What the pages are known to say, each with the issue it is fixed under:
 // told, and no failure. Anything else fails, and so does an entry here that
 // no page says any longer, so that the list cannot outlive its issue.
-const KNOWN = [
-  { said: /^warning: ljos-web: RowLayout is laid out again each time it is laid out/, issue: "https://github.com/hal-c2/hal-c2-site/issues/3" },
-  { said: /^warning: ljos-web: hydration mismatch: the page asks for an element for Text where the prerendered page has one for AbstractButton/, issue: "https://github.com/hal-c2/hal-c2-site/issues/3" },
-];
+// An entry is { said: /what the console says/, issue: "the issue's URL" }.
+const KNOWN = [];
 
 // The check's own server, or none: a port something else already holds
 // would have the check run whatever that serves.

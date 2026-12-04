@@ -106,11 +106,15 @@ Object {
     property Flows.Published flows: Flows.unpublished
     // Shell.state, published as HAL-C2's controllers publish it: a value
     // set when what it is made of changes, not worked out at each read.
+    // ShellBridge holds it key by key (a QQmlPropertyMap) and publishes a
+    // key only when its value changed, so a flow's run, say, leaves the
+    // sidebar's projects as they were: the scope menu's Instantiator keeps
+    // its rows. Demo.published does the same with the one value.
     property Flows.State state: shell.made()
     function made(): Flows.State {
         return Object.assign(Demo.state(demoWords, startedAt, chosen), { flows: flows });
     }
-    function publish(): void { state = made(); }
+    function publish(): void { state = Demo.published(state, made()); }
     onChosenChanged: publish()
     onFlowsChanged: publish()
     onDemoWordsChanged: publish()
