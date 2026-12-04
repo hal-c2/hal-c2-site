@@ -1,15 +1,14 @@
 // hal-c2.ai as prerendered Ljós pages: the bundle (bundle/) is a Ljós
 // application written in QML, compiled by ljos-web's site builder into
 // a Solid app, and every route prerendered for a phone and a desktop,
-// in light and dark. The shells the site swaps between are HAL-C2's
-// own example shells, wearing their themes.
+// in light and dark. The HAL-C2 it shows is HAL-C2's own QML
+// (bundle/HalC2, scripts/vendor-hal-c2.mjs) on stand-in controllers.
 //
 // ljos-web is not a package this repository installs: it is a checkout
 // at the commit `ljos-web.sha` names, in .ljos-web (`mise run ljos-web`
 // clones and builds it; `mise run build` runs that first), or wherever
 // LJOS_WEB_DIR points. CI checks it out at the pin.
 import { execSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, extname, join, resolve } from "node:path";
@@ -127,8 +126,12 @@ function files(directory, prefix = "") {
     entry.isDirectory() ? files(join(directory, entry.name), `${prefix}${entry.name}/`) : [`${prefix}${entry.name}`],
   );
 }
-const ownModules = ["Site", "Shells", "HalC2.Shell", "HalC2.Bricks"];
 const paths = files(bundle).filter((path) => path !== "ljos-site.json").sort();
+// The bundle's own modules: each folder whose qmldir names one.
+const ownModules = paths
+  .filter((path) => basename(path) === "qmldir")
+  .map((path) => /^module\s+(\S+)/m.exec(readFileSync(join(bundle, path), "utf8"))?.[1])
+  .filter(Boolean);
 const imports = new Set();
 for (const path of paths.filter((path) => path.endsWith(".qml"))) {
   for (const [, uri] of readFileSync(join(bundle, path), "utf8").matchAll(/^\s*import\s+([A-Za-z_][\w.]*)/gm)) {
@@ -171,21 +174,17 @@ writeFileSync(
 );
 
 // ---------------------------------------------------------------------
-// bundle/tokens.js's two tones and each look's, the table Site/Theme.qml reads.
+// bundle/tokens.js's two tones and its look, the table Site/Theme.qml reads.
 function tones() {
   const source = readFileSync(join(bundle, "tokens.js"), "utf8").replace(/^\.pragma library$/m, "");
-  return new Function(`${source}\nreturn { light, dark, looks };`)();
+  return new Function(`${source}\nreturn { light, dark, look };`)();
 }
-
-// The other shells' colours, which siteHead() names and the build
-// writes beside the pages.
-let looksSheet;
 
 // The site's head, with the colours of bundle/tokens.js written in as
 // CSS custom properties: one table, so the HTML around the app and the
 // app never disagree.
 function siteHead() {
-  const { light, dark, looks } = tones();
+  const { light, dark, look } = tones();
   const css = (name) => `--ljos-${name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`;
   // A colour with alpha is written as QML reads it, #AARRGGBB; CSS
   // reads eight digits as #RRGGBBAA, so it is turned round for the head.
@@ -208,30 +207,11 @@ function siteHead() {
       `--ljos-radius: ${look.shape.radius}px;`,
       `--ljos-radius-large: ${look.shape.radiusLarge}px;`,
     ].join(" ");
-  // Every page is written in the HAL shell (tokens.js's own light and
-  // dark), so its colours alone are in the head and decide the first
-  // paint. Each other shell's are under the name of the shell shown,
-  // in a stylesheet of their own the page asks for once a reader keeps
-  // or shows another shell (shells.js `dress`).
-  const scoped = (shell, tail = "", scheme = "") =>
-    `:root${scheme}[data-ljos-shell="${shell}"]:not([data-ljos-shell-showing])${tail}, :root${scheme}[data-ljos-shell-showing="${shell}"]${tail}`;
   const tokens = [
-    `  :root { ${declarations(light)} ${shape(looks.hal)} }`,
+    `  :root { ${declarations(light)} ${shape(look)} }`,
     `  @media (prefers-color-scheme: dark) { :root:not([data-ljos-scheme="light"]) { ${declarations(dark)} } }`,
     `  :root[data-ljos-scheme="dark"] { ${declarations(dark)} }`,
   ].join("\n");
-  const others = Object.entries(looks)
-    .filter(([shell]) => shell !== "hal")
-    .flatMap(([shell, look]) => [
-      `${scoped(shell)} { ${declarations(look.light)} ${shape(look)} }`,
-      `@media (prefers-color-scheme: dark) { ${scoped(shell, ':not([data-ljos-scheme="light"])')} { ${declarations(look.dark)} } }`,
-      `${scoped(shell, "", '[data-ljos-scheme="dark"]')} { ${declarations(look.dark)} }`,
-    ])
-    .join("\n");
-  // And what a shell does beyond its colours, as Terminal's scan.
-  const ways = readFileSync(join(bundle, "assets/looks.css"), "utf8").replace(/^[ \t]*\/\*[\s\S]*?\*\/\n/gm, "");
-  const sheet = `${others}\n${ways}`;
-  looksSheet = { name: `looks-${createHash("sha256").update(sheet).digest("hex").slice(0, 10)}.css`, text: sheet };
   // The site's own faces (bundle/assets/fonts, served at the base's
   // fonts/): DM Sans is fetched with the page, so its first lines are
   // set in it; JetBrains Mono comes when code or the terminal shows.
@@ -247,22 +227,14 @@ function siteHead() {
     .filter((face) => face.early)
     .map((face) => `<link rel="preload" href="${base}fonts/${face.file}" as="font" type="font/woff2" crossorigin />`)
     .join("\n");
-  // Where the app keeps the reader's scheme and shell, read from the
-  // scripts that keep them, so the head never disagrees with them.
+  // Where the app keeps the reader's scheme, read from the script that
+  // keeps it, so the head never disagrees with it.
   const scheme = readFileSync(join(bundle, "scheme.js"), "utf8").replace(/^\.pragma library$/m, "");
   const { key } = new Function(`${scheme}\nreturn { key };`)();
-  const shells = readFileSync(join(bundle, "shells.js"), "utf8").replace(/^\.(pragma library|import .*)$/gm, "");
-  const shellKey = new Function(`${shells}\nreturn key;`)();
-  // How long the head waits for a kept shell before it shows the page
-  // anyway: its fade's delay and its script's timer, one number.
-  const shellWait = 2500;
   return readFileSync(join(bundle, "assets/head.html"), "utf8")
     .replace(/^[ \t]*(?:<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/)\n/gm, "")
     .replace("%SCHEME_KEY%", () => JSON.stringify(key))
-    .replace("%SHELL_KEY%", () => JSON.stringify(shellKey))
-    .replaceAll("%SHELL_WAIT%", () => String(shellWait))
     .replace("%LJOS_TOKENS%", () => tokens)
-    .replace("%LOOKS_CSS%", () => `${base}${looksSheet.name}`)
     .replace("%FONT_FACES%", () => fontFaces)
     .replace("%FONT_PRELOADS%", () => preloads)
     .replaceAll("%LIGHT_CANVAS%", light.canvas)
@@ -307,8 +279,6 @@ try {
   rmSync(noQt, { recursive: true, force: true });
 }
 
-writeFileSync(join(out, looksSheet.name), looksSheet.text);
-
 // Each page is told the base it stands at, in its head, before
 // anything of the page runs.
 const htmlUnder = (directory) =>
@@ -343,7 +313,7 @@ writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${or
 
 // The page for an address the site has no page for: plain HTML, no
 // script, every address in it from the base (Pages serves it at any
-// depth), in the HAL shell's own colours.
+// depth), in the site's own colours.
 {
   const { light, dark } = tones();
   const notFound = `<!doctype html>
@@ -408,14 +378,12 @@ writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${or
   cpSync(join(assets, "brand/hal-c2-avatar.svg"), join(out, "favicon.svg"));
   for (const name of ["apple-touch-icon.png", "favicon.ico", "og-image.png"]) if (existsSync(join(assets, name))) cpSync(join(assets, name), join(out, name));
   for (const dir of ["fonts", "brand", "harnesses", "shots"]) if (existsSync(join(assets, dir))) cpSync(join(assets, dir), join(out, dir), { recursive: true });
-  // The header's GitHub mark, in each look's text colour for each scheme (Site/GitHubMark.qml).
+  // The header's GitHub mark, in the text colour of each scheme (Site/GitHubMark.qml).
   mkdirSync(join(out, "pictures"), { recursive: true });
   const githubMark = readFileSync(join(assets, "github-mark.svg"), "utf8");
-  for (const [look, toned] of Object.entries(tones().looks)) {
-    const name = look === "hal" ? "github-mark" : `github-mark-${look}`;
-    writeFileSync(join(out, "pictures", `${name}.svg`), githubMark.replace("%TEXT%", () => toned.light.text));
-    writeFileSync(join(out, "pictures", `${name}-dark.svg`), githubMark.replace("%TEXT%", () => toned.dark.text));
-  }
+  const { light, dark } = tones();
+  writeFileSync(join(out, "pictures", "github-mark.svg"), githubMark.replace("%TEXT%", () => light.text));
+  writeFileSync(join(out, "pictures", "github-mark-dark.svg"), githubMark.replace("%TEXT%", () => dark.text));
   // The domain GitHub Pages serves the site at.
   if (base === "/" && origin.startsWith("https://")) writeFileSync(join(out, "CNAME"), `${new URL(origin).host}\n`);
 }

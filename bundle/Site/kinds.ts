@@ -75,43 +75,23 @@ export interface Slider {
     readonly knob: number
 }
 
-// A provider the landing mock's composer can pick, and its colour.
-export interface Composer {
+// One of HAL-C2's shells as the live preview offers it (ShellPreview): the
+// folder of its example (bundle/HalC2/Examples), or "" for DefaultShell.
+export interface Shown {
+    readonly id: string
     readonly name: string
-    readonly dot: string
 }
 
-export const noComposer: Composer = { name: "", dot: "transparent" }
-
-// The colours of an example shell's theme.json, as its mini mock draws
-// them (GalleryMock), and its corners.
-export interface Mock {
-    readonly canvas: string
-    readonly chrome: string
-    readonly surface: string
-    readonly sidebar: string
-    readonly border: string
-    readonly text: string
-    readonly muted: string
-    readonly accent: string
-    readonly accent2: string
-    readonly accent3: string
-    readonly radius: number
-}
-
-// One of HAL-C2's example shells (ShellsPage, GalleryExampleCard): the
-// site's own shell it is like (`siteShell`, or ""), its palette, and its
-// shell.qml as the page quotes it.
+// One of HAL-C2's shells as the Shells page tells of it (ShellsPage): what
+// it is, and its shell.qml as the page quotes it ("" and no lines for
+// DefaultShell, which is built in).
 export interface Example {
     readonly id: string
     readonly name: string
-    readonly siteShell: string
     readonly summary: string
     readonly themeLabel: string
-    readonly swatches: readonly string[]
     readonly filePath: string
     readonly excerpt: Excerpt
-    readonly mock: Mock
 }
 
 // What a shell's QML may call on HAL-C2, and what it does (ShellsPage).
@@ -120,18 +100,10 @@ export interface Api {
     readonly about: string
 }
 
-// One of the site's shells as a tile shows it (GallerySwitcher).
-export interface ShellTile {
-    readonly name: string
-    readonly label: string
-    readonly note: string
-}
-
 // No example: what the page shows before it has one.
 export const noExample: Example = {
-    id: "", name: "", siteShell: "", summary: "", themeLabel: "", swatches: [], filePath: "",
+    id: "", name: "", summary: "", themeLabel: "", filePath: "",
     excerpt: { file: "", lang: "", lines: 0, code: "", html: "" },
-    mock: { canvas: "", chrome: "", surface: "", sidebar: "", border: "", text: "", muted: "", accent: "", accent2: "", accent3: "", radius: 0 },
 }
 
 // A provider by its logo, drawn at its own size (Landing).

@@ -16,6 +16,3 @@ export declare const flows: Source;
 export declare const download: Source;
 // The page a route is, or "" for none.
 export declare function pageOf(route: string): Source;
-// The shell switcher's popover, and Ljós's own controls in the site's colours.
-export declare const shellChoices: Source;
-export declare const controlsLook: Source;

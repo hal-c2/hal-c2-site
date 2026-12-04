@@ -8,12 +8,8 @@ import "../looks.ts" as Looks
 
 // The site's design system, in one place: colour roles, type, spacing,
 // shape and motion. Every page, demo frame and the code theme read it
-// from here, and never which shell frames them: each shell has a look
-// of its own (tokens.js `looks`), and the roles here are the look of
-// the shell shown, so a page dresses itself in whichever frames it. The
-// colours are tokens.js's, which the build also writes into each page's
-// head for the HTML around the app; tests/design.spec.js holds every
-// text/background pair to WCAG AA in every shell and both schemes.
+// from here. The colours are tokens.js's, which the build also writes
+// into each page's head for the HTML around the app.
 //
 // Light and dark are the reader's: the browser's
 // prefers-color-scheme, until they pick one in the header, which is
@@ -63,14 +59,10 @@ Object {
     }
     Component.onCompleted: Motion.mark(motion)
 
-    // The shell shown, by name (Main.qml says it as it changes), and its
-    // look; a shell the reader wrote, which names no look, wears the
-    // default one, HAL, which is what every page is written in.
-    property string shell: "hal"
-    readonly property string lookName: Tokens.looks[shell] !== undefined ? shell : "hal"
-    readonly property Looks.Look look: Tokens.looks[lookName] ?? Tokens.looks.hal
+    // The site's look (tokens.js).
+    readonly property Looks.Look look: Tokens.look
 
-    // Colour roles: the scheme's own in the shell's look, from the one
+    // Colour roles: the scheme's own, from the one
     // table both the pages and the page's head read (tokens.js).
     readonly property Looks.Tone tone: dark ? look.dark : look.light
     readonly property color canvas: tone.canvas

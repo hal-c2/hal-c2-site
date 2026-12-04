@@ -4,7 +4,7 @@ import Ljos.Layout
 import Ljos.Blocks
 import "../site.ts" as S
 
-// The HAL-C2 shell, and every page's as the build writes it: a header
+// The site's shell, every page's: a header
 // with the name, where to go and the reader's choices, the page under it
 // as wide as a front page wants. A hairline in the mark's colours runs
 // under the header, the one bright edge. Narrow, a phone's, the header
@@ -107,11 +107,6 @@ Rectangle {
             Row {
                 visible: shell.wide
                 Layout.alignment: Align.VCenter
-                Slot { name: "site.switcher" }
-            }
-            Row {
-                visible: shell.wide
-                Layout.alignment: Align.VCenter
                 Slot { name: "site.preferences" }
             }
             Row {
@@ -199,9 +194,6 @@ Rectangle {
                             spacing: 8
                             Slot { name: "site.github" }
                             Slot { name: "site.preferences" }
-                        }
-                        Row {
-                            Slot { name: "site.switcher" }
                         }
                         Row {
                             Slot { name: "site.cta" }

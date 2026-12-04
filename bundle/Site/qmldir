@@ -5,7 +5,7 @@ singleton Viewing 1.0 Viewing.qml
 singleton SiteState 1.0 SiteState.qml
 # block Router 1.0 Router.qml Site "Where the reader is on the site and how they move: route, pages, sections, go"
 Router 1.0 Router.qml
-# block Preferences 1.0 Preferences.qml Site "What the reader chose: colour scheme, reduced motion and the shell"
+# block Preferences 1.0 Preferences.qml Site "What the reader chose: colour scheme and reduced motion"
 Preferences 1.0 Preferences.qml
 PageView 1.0 PageView.qml
 SitePage 1.0 SitePage.qml
@@ -17,7 +17,6 @@ ThemeToggle 1.0 ThemeToggle.qml
 MotionToggle 1.0 MotionToggle.qml
 MenuButton 1.0 MenuButton.qml
 GitHubMark 1.0 GitHubMark.qml
-ShellSwitcher 1.0 ShellSwitcher.qml
 LinkButton 1.0 LinkButton.qml
 FeatureCard 1.0 FeatureCard.qml
 Footer 1.0 Footer.qml
@@ -31,7 +30,6 @@ ShellsPage 1.0 ShellsPage.qml
 PluginsPage 1.0 PluginsPage.qml
 FlowsPage 1.0 FlowsPage.qml
 DownloadPage 1.0 DownloadPage.qml
-LandingAppMock 1.0 LandingAppMock.qml
 LandingPillarCard 1.0 LandingPillarCard.qml
 LandingEssentials 1.0 LandingEssentials.qml
 CodeBlock 1.0 CodeBlock.qml
@@ -39,10 +37,9 @@ ProvidersCard 1.0 ProvidersCard.qml
 ProvidersWorkflows 1.0 ProvidersWorkflows.qml
 DownloadPlatformCard 1.0 DownloadPlatformCard.qml
 LiveFlowEditor 1.0 LiveFlowEditor.qml
+LiveShell 1.0 LiveShell.qml
+ShellPreview 1.0 ShellPreview.qml
 ToolButton 1.0 ToolButton.qml
 GalleryCode 1.0 GalleryCode.qml
-GalleryMock 1.0 GalleryMock.qml
-GallerySwitcher 1.0 GallerySwitcher.qml
-GalleryExampleCard 1.0 GalleryExampleCard.qml
 PluginSlotsDiagram 1.0 PluginSlotsDiagram.qml
 Glyph 1.0 Glyph.qml

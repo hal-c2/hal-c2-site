@@ -14,8 +14,7 @@ Rectangle {
     property int size: 20
     // The page it is on, which the picture's address is written from.
     property string route: "/"
-    // The default look's pictures carry no name: every page is written in it.
-    readonly property string picture: "/pictures/github-mark" + (Theme.lookName === "hal" ? "" : "-" + Theme.lookName)
+    readonly property string picture: "/pictures/github-mark"
 
     implicitWidth: Theme.target
     implicitHeight: Theme.target
