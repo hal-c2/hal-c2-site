@@ -1,0 +1,37 @@
+import QtQuick
+import QtQuick.Controls.Basic
+import QtQuick.Layouts
+import HalC2.Shell
+import HalC2.Bricks
+
+DefaultShell {
+    id: root
+
+    title: qsTr("%1 · folders").arg(appName)
+    property string browsePath: ""
+    navigationPanel: explorerComponent
+
+    Component {
+        id: explorerComponent
+        FolderExplorer {
+            rootPath: root.browsePath
+            onRootPathChanged: root.browsePath = rootPath
+        }
+    }
+
+    toolbar: Item {
+        implicitHeight: 48
+        RowLayout {
+            anchors.fill: parent
+            anchors.leftMargin: 16
+            anchors.rightMargin: 16
+            Label {
+                Layout.fillWidth: true
+                text: qsTr("Drop a local folder to open it as a project")
+                color: Theme.palette.color("textMuted", "#a1a1aa")
+                font.pixelSize: 12
+                elide: Text.ElideRight
+            }
+        }
+    }
+}

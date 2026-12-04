@@ -1,0 +1,188 @@
+import Ljos.Ui
+import Ljos.Layout
+import Site
+import "../nav.js" as Nav
+
+// One of the landing page's points: a heading and the words under it,
+// on a card of its own in the shell's look (Site/Panel.qml's: its
+// corners, hairline and depth, or Cyberpunk's brackets). A card that
+// leads somewhere lifts a little under the pointer.
+Item {
+    id: card
+
+    property string title: ""
+    property string body: ""
+    // Where the card leads, if anywhere: its title is then the link,
+    // and the whole card takes a press.
+    property string href: ""
+    // A small index over the title ("01"), in the mono face; none if empty.
+    property string mark: ""
+    readonly property int padding: Theme.l + Theme.xxs
+    // What the card's words hold, for a row of cards to share the
+    // tallest one's height.
+    readonly property real contentHeight: words.implicitHeight + 2 * padding
+    readonly property bool lifted: area.containsMouse
+    signal followed(string href)
+
+    height: contentHeight
+
+    RectangularShadow {
+        anchors.fill: face
+        visible: Theme.shadowBlur > 0
+        offset.y: card.lifted ? Theme.shadowY : Theme.shadowY / 2
+        blur: card.lifted ? Theme.shadowBlur : Theme.shadowBlur / 2
+        spread: -Theme.shadowBlur / 4
+        radius: face.radius
+        color: Theme.shadow
+        opacity: card.lifted ? 1 : 0.5
+        Accessible.ignored: true
+        Behavior on opacity {
+            NumberAnimation {
+                duration: Theme.moveSmall
+                easing.type: Easing.OutCubic
+            }
+        }
+    }
+    Rectangle {
+        id: face
+        anchors.fill: parent
+        radius: Theme.brackets ? 0 : Theme.radiusLarge
+        fill: card.lifted ? Theme.surfaceRaised : Theme.surface
+        border.color: Theme.brackets ? "transparent" : card.lifted ? Theme.border : Theme.divider
+        border.width: 1
+        Accessible.ignored: true
+    }
+    Repeater {
+        model: Theme.brackets ? 4 : 0
+        Item {
+            id: corner
+            required property int index
+            readonly property bool atRight: index % 2 === 1
+            readonly property bool atBottom: index > 1
+            x: atRight ? card.width - width : 0
+            y: atBottom ? card.height - height : 0
+            width: 14
+            height: 14
+            Accessible.ignored: true
+            Rectangle {
+                y: corner.atBottom ? parent.height - 2 : 0
+                width: parent.width
+                height: 2
+                fill: Theme.accent
+            }
+            Rectangle {
+                x: corner.atRight ? parent.width - 2 : 0
+                width: 2
+                height: parent.height
+                fill: Theme.accent
+            }
+        }
+    }
+
+    PointerArea {
+        id: area
+        anchors.fill: parent
+        enabled: card.href !== ""
+        hoverEnabled: card.href !== ""
+        cursorShape: card.href !== "" ? Cursor.PointingHand : Cursor.Arrow
+        Accessible.ignored: true
+        onClicked: card.followed(card.href)
+    }
+
+    Column {
+        id: words
+        x: card.padding
+        y: card.padding
+        width: parent.width - 2 * card.padding
+        spacing: Theme.s
+
+        // The mark, set large, and a hairline running from it to the
+        // card's edge: an index the eye finds before the words.
+        Item {
+            visible: card.mark !== ""
+            width: parent.width
+            height: visible ? markWords.implicitHeight + Theme.xs : 0
+            Accessible.ignored: true
+
+            Text {
+                id: markWords
+                text: card.mark
+                color: Theme.accent2Text
+                font.family: Theme.mono
+                font.size: Theme.subtitleSize
+                font.weight: Font.Medium
+                lineHeightMode: Text.FixedHeight
+                lineHeight: Theme.subtitleLine
+            }
+            Rectangle {
+                x: markWords.implicitWidth + Theme.s
+                anchors.verticalCenter: markWords.verticalCenter
+                width: parent.width - x
+                height: 1
+                fill: Theme.divider
+            }
+        }
+        Item {
+            id: titleLink
+            width: parent.width
+            implicitHeight: Math.max(titleTxt.implicitHeight, card.href !== "" ? (Theme.narrow ? Theme.target : 24) : 0)
+            height: implicitHeight
+            readonly property string href: card.href !== "" ? Nav.at(Content.base, card.href) : ""
+            activeFocusOnTab: card.href !== ""
+            Accessible.role: card.href !== "" ? Accessible.Link : Accessible.NoRole
+            Accessible.name: card.href !== "" ? card.title : ""
+            Accessible.onPressAction: () => { if (card.href !== "") card.followed(card.href); }
+            Keys.onPressed: (event) => {
+                if (card.href !== "" && (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space)) {
+                    card.followed(card.href);
+                    event.accepted = true;
+                }
+            }
+
+            Rectangle {
+                visible: titleLink.activeFocus
+                x: -4
+                y: -2
+                width: parent.width + 8
+                height: parent.height + 4
+                radius: Theme.radiusSmall
+                fill: "transparent"
+                border.width: 2
+                border.color: Theme.focusRing
+            }
+
+            Text {
+                id: titleTxt
+                y: Math.max(0, (parent.height - implicitHeight) / 2)
+                width: parent.width
+                text: card.title
+                color: card.href !== "" ? Theme.link : Theme.onCanvasStrong
+                font.family: Theme.sans
+                font.size: Theme.titleSize - 3
+                font.weight: Font.DemiBold
+                font.letterSpacing: -0.2
+                font.underline: card.href !== "" && (area.containsMouse || titleLink.activeFocus)
+                lineHeightMode: Text.FixedHeight
+                lineHeight: Theme.titleLine - 2
+                wrap: Text.Wrap
+                // A card stands under its section's heading.
+                readonly property int headingLevel: 3
+                // A heading still, inside the link when there is one.
+                Accessible.role: Accessible.Heading
+            }
+        }
+        Text {
+            width: parent.width
+            format: Text.RichText
+            text: Nav.linked(Content.base, card.body)
+            color: Theme.textMuted
+            linkColor: Theme.link
+            font.family: Theme.sans
+            font.size: Theme.bodySize - 1
+            lineHeightMode: Text.FixedHeight
+            lineHeight: Theme.bodyLine - 2
+            wrap: Text.Wrap
+            onLinkActivated: (link) => card.followed(link)
+        }
+    }
+}

@@ -1,0 +1,8 @@
+dist/
+node_modules/
+# Written by scripts/build.mjs each build.
+bundle/ljos-site.json
+bundle/Site/excerpts.ts
+.ljos-web/
+bundle/Audit_*.qml
+bundle/AuditPhone_*.qml

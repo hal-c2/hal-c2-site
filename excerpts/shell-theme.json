@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "id": "graphite-glass",
+  "name": "Graphite glass",
+  "appearance": "dark",
+  "colors": {
+    "canvas": "#1e1e1e",
+    "surface": "#262626",
+    "text": "#e6e6e6",
+    "textMuted": "#9a9a9a",
+    "border": "#ffffff14",
+    "accent": "#0a84ff",
+    "sidebar": "#202020b8",
+    "terminalBackground": "#171717"
+  },
+  "window": {
+    "opacity": 1,
+    "transparent": true,
+    "blur": true,
+    "frameless": true
+  },
+  "radius": "10px",
+  "fonts": {
+    "ui": "SF Pro Text, -apple-system, Inter, system-ui, sans-serif",
+    "mono": "SF Mono, JetBrains Mono, monospace"
+  }
+}

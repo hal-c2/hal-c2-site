@@ -1,0 +1,17 @@
+module HalC2.Bricks
+NodeAddMenu 1.0 NodeAddMenu.qml
+NodeEditor 1.0 NodeEditor.qml
+NodeInspector 1.0 NodeInspector.qml
+ProjectIcon 1.0 ProjectIcon.qml
+ShellButton 1.0 ShellButton.qml
+ShellChevron 1.0 ShellChevron.qml
+ShellComboBox 1.0 ShellComboBox.qml
+ShellIcon 1.0 ShellIcon.qml
+ShellMenu 1.0 ShellMenu.qml
+ShellMenuItem 1.0 ShellMenuItem.qml
+ShellPopover 1.0 ShellPopover.qml
+ShellPopoverSurface 1.0 ShellPopoverSurface.qml
+ShellScrollEdge 1.0 ShellScrollEdge.qml
+ShellSwitch 1.0 ShellSwitch.qml
+ShellTextArea 1.0 ShellTextArea.qml
+ShellTextField 1.0 ShellTextField.qml

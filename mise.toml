@@ -1,0 +1,26 @@
+# The site's own tasks. ljos-web is a checkout at ljos-web.sha in
+# .ljos-web/ (`mise run ljos-web` keeps it there and built), with its
+# own tools; this only needs Node.
+[tools]
+node = "24.21.0"
+
+[tasks.ljos-web]
+description = "Clone and build ljos-web at ljos-web.sha into .ljos-web/ (quick when it already is)"
+run = "node scripts/ljos-web.mjs"
+
+[tasks.build]
+description = "Build the site into dist/"
+depends = ["ljos-web"]
+run = "node scripts/build.mjs"
+
+[tasks.vendor-hal-c2]
+description = "Copy HAL-C2's node editor bricks and node types at hal-c2.sha into bundle/HalC2/ (reads ~/dev/hal-c2, or HAL_C2_DIR)"
+run = "node scripts/vendor-hal-c2.mjs"
+
+[tasks.serve]
+description = "Serve dist/ at http://127.0.0.1:4533/"
+run = "node scripts/serve.mjs dist 4533"
+
+[tasks.shots]
+description = "Screenshot routes of a running site: mise run shots -- <out dir> / /shells/"
+run = "node scripts/shot.mjs http://127.0.0.1:4533"
