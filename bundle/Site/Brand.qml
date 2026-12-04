@@ -1,15 +1,17 @@
 import Ljos.Ui
 import Ljos.Core
+import Ljos as L
 import Site
 import "../nav.js" as Nav
 
 // The name, a link to the front page: HAL-C2's avatar and its logotype,
-// in one link named for where it goes. Both are the brand's own files
+// in one link named for where it goes: a Ljós `Link`, so a press goes
+// home through Ljós's router. Both are the brand's own files
 // (assets/brand), never redrawn or set in a shell's type; the logotype
 // has a deeper twin for light grounds, so its amber and blue still read.
 // They are pictures in the page as written, so they stand before the
 // page runs and where it never does (Nav.picture).
-Item {
+L.Link {
     id: home
 
     property string route: "/"
@@ -19,18 +21,17 @@ Item {
     // Only the avatar, where a bar has no room for the word.
     property bool markOnly: false
     property string accessibleName: ""
-    readonly property string href: Nav.at(Content.base, "/")
     readonly property int wordHeight: Math.round(logoHeight * 0.52)
 
     implicitWidth: avatar.width + (markOnly ? 0 : Theme.xs + Math.round(wordHeight * Theme.logoAspect))
     implicitHeight: Math.max(logoHeight, Theme.target)
+    to: "/"
     activeFocusOnTab: true
-    Accessible.role: Accessible.Link
     Accessible.name: accessibleName.length > 0 ? accessibleName : t`HAL-C2, home`
-    Accessible.onPressAction: () => Nav.go(home.href)
+    Accessible.onPressAction: () => Nav.go(Nav.at(Content.base, home.to))
     Keys.onPressed: (event) => {
         if (event.key === Key.Return || event.key === Key.Enter || event.key === Key.Space) {
-            Nav.go(home.href);
+            Nav.go(Nav.at(Content.base, home.to));
             event.accepted = true;
         }
     }
@@ -75,11 +76,5 @@ Item {
         format: Text.RichText
         text: Nav.picture(home.route, "/brand/hal-c2-logotype-light.svg", width, height, "")
         Accessible.ignored: true
-    }
-    PointerArea {
-        anchors.fill: parent
-        Accessible.ignored: true
-        cursorShape: Cursor.PointingHand
-        onClicked: Nav.go(home.href)
     }
 }

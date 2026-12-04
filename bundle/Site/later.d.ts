@@ -7,6 +7,13 @@
 // ever given to a loader, never read.
 export type Source = string;
 
+// Each page's own module.
+export declare const landing: Source;
+export declare const providers: Source;
+export declare const shells: Source;
+export declare const plugins: Source;
+export declare const flows: Source;
+export declare const download: Source;
 // The page a route is, or "" for none.
 export declare function pageOf(route: string): Source;
 // The shell switcher's popover, and Ljós's own controls in the site's colours.

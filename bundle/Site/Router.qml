@@ -1,18 +1,26 @@
 import Ljos.Ui
 import Ljos.Core
+import Ljos as L
 import Site
 import "../nav.js" as Nav
 import "../site.ts" as S
 
 // Which page of the site is shown, and how a reader moves between them:
-// the route, the places the header names, and following a link. Its
-// state is the same whichever shell shows the page (Shells/), so a
-// shell only shows it and asks it to go.
+// the route, the places the header names, and following a link. Where
+// the reader is, and the history of where they were, is Ljós's router's
+// (`routes`, Site/PageView.qml), whose routes are the site's pages;
+// this is what the site says of them, the same whichever shell shows
+// the page (Shells/), so a shell only shows it and asks it to go.
 Object {
     id: router
 
-    // The route the build prerendered this page for, then the one shown.
-    property string route: "/"
+    // The route the build prerendered this page for, until Ljós's router
+    // is at one.
+    property string prerendered: "/"
+    // Ljós's router, and the route it is at as the site names it (ending
+    // in `/`, as each page's address does).
+    property L.Router routes
+    readonly property string route: S.given(routes) && routes.path !== "" ? (routes.path === "/" ? "/" : routes.path + "/") : prerendered
     // Where the page is read: the view whose scroll a reader's place is
     // (Site/PageView.qml).
     property PageView view
@@ -65,16 +73,29 @@ Object {
     function follow(href: string): void {
         Nav.go(href);
     }
+    // Ljós's router goes to a page of the site's (`to` is its route and
+    // a fragment); false for anything else, which the browser loads.
+    function navigate(to: string): bool {
+        const hash = to.indexOf("#");
+        const route = hash < 0 ? to : to.slice(0, hash);
+        if (!S.given(router.routes) || router.titleOf(route) === undefined)
+            return false;
+        router.routes.navigate(to);
+        return true;
+    }
 
-    // A route shown in place (Nav.follow): at `offset` when going back or
-    // forward to it, else at the top, as a page the browser loads.
-    function show(to: string, fragment: string, offset: number | undefined, reading: unknown): void {
-        if (to !== router.route)
-            router.route = to;
+    // Ljós's router showed a route: the tab says its title, and the page
+    // is where the reader left it when they came back or forward to it,
+    // else at the top, as a page the browser loads.
+    function arrived(): void {
         router.went();
+        // The router's own path: what is bound to it follows after.
+        const path = S.given(router.routes) ? router.routes.path : "/";
+        Nav.titled(router.titleOf(path === "/" ? "/" : path + "/"));
         const view = router.view;
         if (!S.given(view))
             return;
+        const offset = Nav.left();
         if (offset !== undefined)
             view.restore(offset);
         else
@@ -82,13 +103,6 @@ Object {
     }
 
     function start(): void {
-        Nav.follow(Content.base, {
-            title: (to: string): string | undefined => router.titleOf(to),
-            // No page reads anything beyond what it is built with.
-            reading: (to: string): unknown => undefined,
-            page: (): unknown => undefined,
-            show: (to: string, fragment: string, offset: number | undefined, reading: unknown): void => router.show(to, fragment, offset, reading),
-            offset: (): number => S.given(router.view) ? router.view.offset : 0
-        });
+        Nav.through(Content.base, (to: string): bool => router.navigate(to));
     }
 }

@@ -2,6 +2,7 @@ import Ljos.Ui
 import Ljos.Core
 import Ljos.Layout
 import Ljos.Core as LjosCore
+import Ljos as L
 import Site
 import "../nav.js" as Nav
 import "later.js" as Later
@@ -9,7 +10,8 @@ import "../site.ts" as S
 import "place.ts" as Place
 
 // The page the reader is on and the footer under it, in the view that
-// scrolls them. It is made once and moves from shell to shell (it is
+// scrolls them. Which page is Ljós's router's to say (`routes`): each
+// page of the site is one of its routes. It is made once and moves from shell to shell (it is
 // put in whichever `site.page` Slot the shell shown has), so what is on
 // it, a running example and what the reader did in it, and where they
 // are on it, are the reader's whatever frames the page.
@@ -17,6 +19,9 @@ Flickable {
     id: view
 
     property Router router
+    // Ljós's router, whose routes are the site's pages: where the reader
+    // is, and the history of where they were.
+    readonly property L.Router routes: pages
     property bool wide: true
     // How wide a page may grow: the shell's to say (the HAL shell's is
     // wider than a dashboard's middle column).
@@ -32,12 +37,31 @@ Flickable {
     contentHeight: column.height
     clip: true
 
-    // Once the page shown is laid out, so it is as tall as it was.
+    // Where the reader left the page gone back to, until the page is
+    // tall enough to be there (its parts come in as they load), or -1.
+    property real wanted: -1
     function restore(offset: real): void {
-        LjosCore.later(() => view.contentY = Math.max(0, Math.min(offset, view.contentHeight - view.height)));
+        view.wanted = offset;
+        giveUp.restart();
+        LjosCore.later(view.reach);
+    }
+    function reach(): void {
+        if (view.wanted < 0)
+            return;
+        const room = view.contentHeight - view.height;
+        view.contentY = Math.max(0, Math.min(view.wanted, room));
+        if (room >= view.wanted)
+            view.wanted = -1;
     }
     function top(): void {
+        view.wanted = -1;
         view.contentY = 0;
+    }
+    // A page that never grows so tall is left as far down as it goes.
+    Timer {
+        id: giveUp
+        interval: 3000
+        onTriggered: view.wanted = -1
     }
 
     // Where the reader is on the page, as a browser's scroll anchoring
@@ -55,6 +79,12 @@ Flickable {
     // each change, not only after the first.
     property bool placing: false
 
+    // An item among a block's children (a child that is not one, such as
+    // a Repeater's model holder, has no place to read).
+    function isItem(v: unknown): v is Item {
+        return typeof v === "object" && v !== null && "mapToItem" in v && "visible" in v && "height" in v;
+    }
+
     function mark(): void {
         const y = view.contentY;
         let at: Item | undefined = column;
@@ -65,7 +95,7 @@ Flickable {
         while (at !== undefined) {
             let next: Item | undefined = undefined;
             for (const kid of at.children) {
-                if (!kid.visible || kid.height <= 0)
+                if (!view.isItem(kid) || !kid.visible || kid.height <= 0)
                     continue;
                 const kidTop = Place.topOf(kid.mapToItem(column, 0, 0));
                 if (kidTop <= y && y < kidTop + kid.height) {
@@ -130,6 +160,7 @@ Flickable {
         Viewing.moved();
     }
     onContentHeightChanged: {
+        reach();
         place();
         Viewing.moved();
     }
@@ -157,7 +188,9 @@ Flickable {
         onTriggered: {
             if (!view.placing)
                 view.mark();
-            Nav.keep();
+            // Not while on the way to where the reader left it.
+            if (view.wanted < 0)
+                Nav.keep(view.offset);
         }
     }
 
@@ -172,29 +205,34 @@ Flickable {
 
         // The page's own content, between the shell above it and the
         // footer: the client area, which a reader is taken to as the
-        // page's main landmark, named for the page. Only this route's page
-        // is made, so the HTML the build writes for a route holds that page
-        // and no other; each page is a module of its own (later.js), which
-        // a page made at its route waits for before it is written or taken
-        // over (an awaited source).
+        // page's main landmark, named for the page. The router makes only
+        // the page of the route it is at, so the HTML the build writes for
+        // a route holds that page and no other. Each page is a module of
+        // its own (later.js): its route loads it before the page is shown,
+        // so a page the build writes, or one gone to, is whole at once.
         Column {
             width: view.width
             Accessible.role: Accessible.Client
-            Accessible.name: S.given(view.router) ? view.router.nameOf(pageLoader.route) : ""
+            Accessible.name: S.given(view.router) ? view.router.nameOf(view.router.route) : ""
 
-            Loader {
-                id: pageLoader
-                readonly property string route: S.given(view.router) ? view.router.route : "/"
-                onRouteChanged: view.placeBlock = view
+            L.Router {
+                id: pages
                 width: Math.min(view.measure, view.width - 2 * view.gutter)
+                // As tall as its page: a page is as tall as what it holds.
+                height: childrenRect.height
                 Layout.alignment: Align.HCenter
-                source: Later.pageOf(route)
-                onLoaded: {
-                    item.wide = bind(() => view.wide);
-                    // The whole width the page stands in, for a band that
-                    // runs edge to edge behind its column.
-                    item.room = bind(() => view.width);
+                onNavigated: {
+                    view.placeBlock = view;
+                    if (S.given(view.router))
+                        view.router.arrived();
                 }
+
+                L.Route { path: "/"; load: Later.landing; component: SitePage { view: view; source: Later.landing } }
+                L.Route { path: "/providers"; load: Later.providers; component: SitePage { view: view; source: Later.providers } }
+                L.Route { path: "/shells"; load: Later.shells; component: SitePage { view: view; source: Later.shells } }
+                L.Route { path: "/plugins"; load: Later.plugins; component: SitePage { view: view; source: Later.plugins } }
+                L.Route { path: "/flows"; load: Later.flows; component: SitePage { view: view; source: Later.flows } }
+                L.Route { path: "/download"; load: Later.download; component: SitePage { view: view; source: Later.download } }
             }
         }
 

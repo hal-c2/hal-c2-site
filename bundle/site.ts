@@ -22,15 +22,6 @@ export interface Link {
     readonly current: boolean
 }
 
-// What a page shown in place is told (nav.js `follow`).
-export interface Follower {
-    title(to: string): string | undefined
-    reading(to: string): unknown
-    page(): unknown
-    show(to: string, fragment: string, offset: number | undefined, reading: unknown): void
-    offset(): number
-}
-
 // Site/Router.qml.
 export interface Router {
     readonly route: string

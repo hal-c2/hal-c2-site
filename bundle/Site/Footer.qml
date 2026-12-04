@@ -99,9 +99,9 @@ Rectangle {
                         Accessible.ignored: true
                     }
                     NavLink { label: t`Download`; accessibleName: t`Download (footer)`; to: "/download/"; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
-                    NavLink { label: t`GitHub`; accessibleName: t`GitHub (footer)`; to: Content.github; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
-                    NavLink { label: t`Releases`; accessibleName: t`Releases (footer)`; to: Content.releases; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
-                    NavLink { label: t`Built with Ljós`; to: "https://ljos.dev/"; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
+                    OutLink { label: t`GitHub`; accessibleName: t`GitHub (footer)`; to: Content.github; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
+                    OutLink { label: t`Releases`; accessibleName: t`Releases (footer)`; to: Content.releases; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
+                    OutLink { label: t`Built with Ljós`; to: "https://ljos.dev/"; size: Theme.captionSize + 1; line: Theme.captionLine + 4 }
                 }
             }
         }

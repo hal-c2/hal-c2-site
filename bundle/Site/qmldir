@@ -8,8 +8,10 @@ Router 1.0 Router.qml
 # block Preferences 1.0 Preferences.qml Site "What the reader chose: colour scheme, reduced motion and the shell"
 Preferences 1.0 Preferences.qml
 PageView 1.0 PageView.qml
+SitePage 1.0 SitePage.qml
 Brand 1.0 Brand.qml
 NavLink 1.0 NavLink.qml
+OutLink 1.0 OutLink.qml
 IconButton 1.0 IconButton.qml
 ThemeToggle 1.0 ThemeToggle.qml
 MotionToggle 1.0 MotionToggle.qml

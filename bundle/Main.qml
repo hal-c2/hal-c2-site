@@ -13,9 +13,9 @@ import "site.ts" as S
 import "kept.ts" as Kept
 
 // hal-c2.ai: the site's state and its pieces, and the shell that places
-// them. Which page is shown is the `route` the build prerendered this
-// HTML for; each route is its own page of HTML, and a link is a
-// navigation to it.
+// them. Which page is shown is Ljós's router's to say, starting at the
+// `route` the build prerendered this HTML for; each route is its own
+// page of HTML, and a link is a navigation to it.
 //
 // The state is blocks: the Router (where the reader is and how they
 // move) and the Preferences (scheme, motion, shell), and the page itself
@@ -113,7 +113,8 @@ Rectangle {
 
     Router {
         id: siteRouter
-        route: main.route
+        prerendered: main.route
+        routes: pageView.routes
         view: pageView
         onWent: main.menuOpen = false
     }

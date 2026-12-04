@@ -1,14 +1,17 @@
 // What the files in Ljós's API read of the script beside it (docs/DIALECT.md §5.1, ts-boundary).
-import type { Follower } from "./site.ts";
-
 // `href` (a route, or another site's address) as a link's `href` holds it.
 export declare function at(base: string, href: string): string;
 // Each `href` of `html` at the site's `base`.
 export declare function linked(base: string, html: string): string;
-// Shows each route of the site's in place, as `given` says.
-export declare function follow(base: string, given: Follower): void;
+// The site goes to its own routes with `go` (a route and its fragment),
+// which says whether it did.
+export declare function through(base: string, go: (to: string) => boolean): void;
+// How far down the entry the browser is at was left, if it was.
+export declare function left(): number | undefined;
 // Keeps the offset the reader has come to rest at.
-export declare function keep(): void;
+export declare function keep(offset: number): void;
+// The tab says `title`.
+export declare function titled(title: string | undefined): void;
 export declare function go(address: string): void;
 export declare function fromPage(route: string, href: string): string;
 // A picture in rich text: `href` from the site's root.
