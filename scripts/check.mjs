@@ -6,8 +6,10 @@
 // to HTML when it is built, and only throws once it runs.
 //
 // `node scripts/check.mjs [dist] [port]`: serves the folder (dist/ when
-// unset) at the port (4620 when unset) while it runs. Playwright and its
-// Chromium are ljos-web's (LJOS_WEB_DIR, or .ljos-web/).
+// unset) at the port (4620 when unset) while it runs, at the base the build
+// was told (LJOS_SITE_BASE, `/` when unset). Playwright and its Chromium are
+// ljos-web's (LJOS_WEB_DIR, or .ljos-web/); `mise run check` installs that
+// Chromium first.
 import { spawn } from "node:child_process";
 import { readdirSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -16,6 +18,8 @@ import { join, relative, resolve } from "node:path";
 const here = resolve(import.meta.dirname, "..");
 const dist = resolve(process.argv[2] ?? join(here, "dist"));
 const port = Number(process.argv[3] ?? 4620);
+const siteBase = process.env.LJOS_SITE_BASE ?? "/";
+if (!siteBase.startsWith("/") || !siteBase.endsWith("/")) throw new Error(`check: LJOS_SITE_BASE must start and end with /, not ${siteBase}`);
 const ljos = resolve(process.env.LJOS_WEB_DIR ?? join(here, ".ljos-web"));
 const { chromium } = createRequire(join(ljos, "packages/runtime/package.json"))("@playwright/test");
 
@@ -53,22 +57,8 @@ const KNOWN = [
 
 // The check's own server, or none: a port something else already holds
 // would have the check run whatever that serves.
-const base = `http://127.0.0.1:${port}`;
-if (await fetch(base).then(() => true, () => false)) throw new Error(`check: something already answers at ${base}; name another port`);
-const server = spawn(process.execPath, [join(here, "scripts/serve.mjs"), dist, String(port)], { stdio: "ignore" });
-let ended = null;
-server.on("exit", (code) => (ended = code));
-for (let tries = 0; ; tries++) {
-  if (ended !== null) throw new Error(`check: the server for ${dist} stopped (${ended})`);
-  try {
-    await fetch(base);
-    break;
-  } catch (error) {
-    if (tries > 50) throw error;
-    await new Promise((done) => setTimeout(done, 100));
-  }
-}
-
+const origin = `http://127.0.0.1:${port}`;
+if (await fetch(origin).then(() => true, () => false)) throw new Error(`check: something already answers at ${origin}; name another port`);
 const problems = [];
 const known = new Map(KNOWN.map((entry) => [entry, 0]));
 // What a page said: known, or a problem.
@@ -77,8 +67,24 @@ function said(where, what) {
   if (entry) known.set(entry, known.get(entry) + 1);
   else problems.push(`${where}: ${what}`);
 }
-const browser = await chromium.launch();
+// From here on the server is stopped however the check ends, so that no
+// server of a failed check is left holding the port.
+const server = spawn(process.execPath, [join(here, "scripts/serve.mjs"), dist, String(port), siteBase], { stdio: "ignore" });
+let ended = null;
+server.on("exit", (code) => (ended = code));
+let browser;
 try {
+  for (let tries = 0; ; tries++) {
+    if (ended !== null) throw new Error(`check: the server for ${dist} stopped (${ended})`);
+    try {
+      await fetch(origin + siteBase);
+      break;
+    } catch (error) {
+      if (tries > 50) throw error;
+      await new Promise((done) => setTimeout(done, 100));
+    }
+  }
+  browser = await chromium.launch();
   for (const route of routes(dist)) {
     for (const size of SIZES) {
       for (const scheme of ["dark", "light"]) {
@@ -90,7 +96,7 @@ try {
         page.on("console", (message) => {
           if (message.type() === "error" || message.type() === "warning") said(`${where}, ${doing}`, `${message.type()}: ${message.text()}`);
         });
-        const response = await page.goto(base + route, { waitUntil: "networkidle" });
+        const response = await page.goto(origin + siteBase + route.slice(1), { waitUntil: "networkidle" });
         if (!response?.ok()) problems.push(`${where}: answered ${response?.status()}`);
         // The prerendered page is the page's once ljos-web has taken it over.
         doing = "hydrating";
@@ -118,8 +124,11 @@ try {
     }
   }
 } finally {
-  await browser.close();
-  server.kill();
+  try {
+    await browser?.close();
+  } finally {
+    server.kill();
+  }
 }
 
 for (const [entry, times] of known) {

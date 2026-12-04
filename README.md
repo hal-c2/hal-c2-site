@@ -34,6 +34,9 @@ passes can still be a blank page. `mise run check` (`scripts/check.mjs`)
 runs every route of `dist/` in Chromium at both sizes, dark and light,
 and on the pages with HAL-C2 in a window switches through every shell.
 Any error the page throws, and any console error or warning, fails it.
+It first installs ljos-web's Playwright Chromium (quick once it is
+there; `node scripts/check.mjs` alone expects it installed), and with
+`LJOS_SITE_BASE` set it checks the build at that base.
 CI runs it on every pull request and before every deploy. Check at the
 pin: a build with `LJOS_WEB_DIR` pointing at a local branch says nothing
 about what CI will deploy.
