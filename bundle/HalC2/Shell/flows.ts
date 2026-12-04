@@ -493,9 +493,13 @@ function call(owner: Flow, action: string, p: unknown, t: Words): Answer {
 }
 
 // What `flow.*` does to the flow, but a run: false where it changed nothing.
+// Any other action is not the flows controller's (FlowsController::handle
+// passes on it), so it leaves the flow and Shell.state.flows as they were:
+// layout.window, which the window sends as it is measured, would otherwise
+// publish the flows again each time.
 export function dispatch(action: string, payload: unknown, t: Words, at: string): boolean {
     const owner = flow
-    if (owner === undefined)
+    if (owner === undefined || !action.startsWith("flow."))
         return false
     if (action === "flow.runNow" || action === "flow.run.cancel")
         return false // the page plays runs (start, step)

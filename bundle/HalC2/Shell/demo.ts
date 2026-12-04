@@ -343,6 +343,42 @@ function panel(): Slice {
     }
 }
 
+// Whether two published values are the same value, as QVariant's == has
+// them: lists and maps by what is in them.
+export function same(one: unknown, other: unknown): boolean {
+    if (one === other)
+        return true;
+    if (Array.isArray(one) || Array.isArray(other)) {
+        if (!Array.isArray(one) || !Array.isArray(other) || one.length !== other.length)
+            return false;
+        return one.every((value, index) => same(value, other[index]));
+    }
+    if (one === null || other === null || typeof one !== "object" || typeof other !== "object")
+        return false;
+    const held = one as Slice;
+    const given = other as Slice;
+    const keys = Object.keys(held);
+    return keys.length === Object.keys(given).length && keys.every(key => key in given && same(held[key], given[key]));
+}
+
+// Shell.state once `next` is published over `held`, as ShellBridge::publish
+// does it, key by key: a key whose value is the same as before is not
+// published again, and keeps the value it has, so nothing that reads it
+// is told of a change. `held` itself when no key changed.
+export function published<T extends Slice>(held: T, next: T): T {
+    let changed = Object.keys(held).length !== Object.keys(next).length;
+    const kept: { [key: string]: unknown } = {};
+    for (const key of Object.keys(next)) {
+        if (key in held && same(held[key], next[key])) {
+            kept[key] = held[key];
+        } else {
+            kept[key] = next[key];
+            changed = true;
+        }
+    }
+    return changed ? kept as T : held;
+}
+
 // Shell.state, as the controllers publish it for the open thread.
 export function state(t: DemoWords, now: string, chosen: Chosen): Slice {
     return {
