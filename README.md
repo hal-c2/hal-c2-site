@@ -12,6 +12,7 @@ swap in the example shells HAL-C2 ships.
 
 ```sh
 mise run build     # -> dist/
+mise run check     # every page of dist/ in a browser
 mise run serve     # http://127.0.0.1:4533/
 ```
 
@@ -27,6 +28,18 @@ refusing.
 
 `LJOS_SITE_OUT` builds somewhere other than `dist/`. A build takes
 about 15 s and fails on any QML error, with the file and line.
+
+A page builds to HTML and only throws once it runs, so a build that
+passes can still be a blank page. `mise run check` (`scripts/check.mjs`)
+runs every route of `dist/` in Chromium at both sizes, dark and light,
+and on the pages with HAL-C2 in a window switches through every shell.
+Any error the page throws, and any console error or warning, fails it.
+It first installs ljos-web's Playwright Chromium (quick once it is
+there; `node scripts/check.mjs` alone expects it installed), and with
+`LJOS_SITE_BASE` set it checks the build at that base.
+CI runs it on every pull request and before every deploy. Check at the
+pin: a build with `LJOS_WEB_DIR` pointing at a local branch says nothing
+about what CI will deploy.
 
 Screenshots at 1440×900 and 390×844. The
 page scrolls inside the app, not the document, so `STEPS=n` wheels down
@@ -56,6 +69,7 @@ should be none.
 | `bundle/assets/` | Brand, fonts, provider logos (`harnesses/`), screenshots (`shots/`) and the page head. |
 | `excerpts/` | Real source shown on the site: each file becomes `Excerpts.<camelName>` (see below). |
 | `scripts/build.mjs` | The build: titles and descriptions per route, manifest, head, sitemap, 404. |
+| `scripts/check.mjs` | Runs every built page in a browser and fails on any error or console warning. |
 
 ## HAL-C2's own QML
 
@@ -209,5 +223,12 @@ What it still reports, on purpose:
 GitHub Pages from `.github/workflows/site.yml`: a pull request builds,
 a push to `main` builds and deploys. The workflow checks out
 `hal-c2/ljos-web` at `ljos-web.sha` and builds it first. The build writes
-`CNAME` (`hal-c2.ai`, from `LJOS_SITE_ORIGIN`). To move the site to a
-newer ljos-web, change `ljos-web.sha` and check the build and shots.
+`CNAME` (`hal-c2.ai`, from `LJOS_SITE_ORIGIN`). Before anything deploys,
+`scripts/check.mjs` runs every page, and a page that throws or warns fails
+the build. To move the site to a newer ljos-web, change `ljos-web.sha`,
+then build and check at that commit.
+
+The pin may name a commit that is not on ljos-web's main. When the site
+needs ljos-web work still in review, the open PRs are merged together on
+a branch of ljos-web (`site/hal-c2-ai`), and the pin names that merge. Once
+they are all on main, the pin moves to main again.
